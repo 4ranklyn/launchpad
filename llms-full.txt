@@ -94,8 +94,15 @@
 ### Universitas Sebelas Maret (UNS)
 - **Degree**: Bachelor of Computer Science (S.Kom.), Informatics Major, Humanized System Minor (Aug 2022 – Apr 2026)
 - **GPA**: 3.67 / 4.00
-- **Thesis Research**: *Swin Transformer and IndoBARTv2 on Indonesian Image Captioning* — evaluating hierarchical vision transformers coupled with sequence-to-sequence language models for localized semantic description.
 - **Teaching Assistant**: Data Structures & Algorithms in C++ (Department of Informatics).
+
+#### Published Undergraduate Thesis (IEEE, 2026) {#indonesian-image-captioning}
+- **Title**: *Swin Transformer and IndoBARTv2 for Indonesian Language Image Captioning*
+- **Publication URL**: [https://ieeexplore.ieee.org/document/11798906](https://ieeexplore.ieee.org/document/11798906)
+- **Authorship**: Jasson Franklyn Wang (Lead Author), Dewi Wardani (Supporting Author)
+- **Domain**: Deep Learning / Vision-Language Modeling
+- **Product Framing**: Addresses the low-resource Indonesian multimodal gap—where off-the-shelf English-centric captioning models degrade on localized context—by building an end-to-end Indonesian image-to-text pipeline suitable for accessibility, assistive discovery, and localized visual search.
+- **Deep Learning Architecture**: Couples a hierarchical **Swin Transformer** visual encoder (capturing multi-scale spatial features via shifted-window self-attention) with an **IndoBARTv2** sequence-to-sequence language decoder for fluent, semantically grounded Indonesian caption generation.
 
 ## Awards & Recognitions
 - **Samsung Galaxy Campus National Champion** (2024–2026): Fully funded international delegation to Vietnam.

@@ -110,7 +110,7 @@ const currentYear = new Date().getFullYear();
           "name": "jasson franklyn wang (personal site launchpad)",
           "description": "Official personal launchpad and portfolio of Jasson Franklyn Wang (franklynical).",
           "dateCreated": "2026-11-10T00:00:00+07:00",
-          "dateModified": "2026-11-11T15:00:00+07:00",
+          "dateModified": "2026-12-02T10:56:59+07:00",
           "mainEntity": {
             "@id": "https://franklyn.page/#person"
           }
@@ -230,6 +230,26 @@ const currentYear = new Date().getFullYear();
               }
             }
           ]
+        },
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://franklyn.page/#thesis",
+          "name": "Swin Transformer and IndoBARTv2 for Indonesian Language Image Captioning",
+          "headline": "Swin Transformer and IndoBARTv2 for Indonesian Language Image Captioning",
+          "url": "https://ieeexplore.ieee.org/document/11798906",
+          "datePublished": "2026",
+          "publisher": {
+            "@type": "Organization",
+            "name": "IEEE"
+          },
+          "author": [
+            { "@id": "https://franklyn.page/#person" },
+            {
+              "@type": "Person",
+              "name": "Dewi Wardani"
+            }
+          ],
+          "description": "IEEE-published undergraduate thesis addressing the low-resource Indonesian multimodal gap by coupling a hierarchical Swin Transformer visual encoder (shifted-window self-attention) with an IndoBARTv2 sequence-to-sequence language decoder for accessibility, assistive discovery, and localized visual search."
         },
         {
           "@type": "FAQPage",
@@ -552,8 +572,47 @@ const currentYear = new Date().getFullYear();
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Graduated with a 3.67 GPA in Computer Science (Informatics Major, Humanized System Minor).<br />
-                    Rigorous coursework across Systems Analysis &amp; Design, IT Project Management, Software Engineering, and AI/ML, culminating in an undergraduate thesis on <span class="editorial-slant">Swin Transformer and IndoBARTv2 on Indonesian Image Captioning</span>.<br />
+                    Rigorous coursework across Systems Analysis &amp; Design, IT Project Management, Software Engineering, and AI/ML, culminating in an IEEE-published undergraduate thesis.<br />
                     Also served as Teaching Assistant for Data Structures and Algorithms in C++.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Undergraduate Thesis Spotlight (Child) -->
+            <div class="group cursor-pointer py-1 pl-4 sm:pl-5 border-l-2 border-black/15 dark:border-white/20" data-expandable>
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+                <div class="flex items-baseline justify-between sm:justify-start gap-2 min-w-0">
+                  <h3 class="text-[0.9375rem] sm:text-[1.0625rem] md:text-[1.125rem] font-medium text-[var(--text-primary)] sm:shrink-0">
+                    <a
+                      href="https://ieeexplore.ieee.org/document/11798906"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                    >
+                      <span>Swin Transformer &amp; IndoBARTv2 for Indonesian Image Captioning</span>
+                      <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
+                        ↗
+                      </span>
+                    </a>
+                  </h3>
+                  <span class="metadata-tag text-[var(--text-secondary)] shrink-0 sm:hidden">IEEE · 2026</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 sm:justify-end">
+                  <span class="metadata-tag text-[var(--text-secondary)] shrink-0 hidden sm:inline mr-1">IEEE · 2026</span>
+                  <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Undergraduate Thesis</span>
+                  <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Deep Learning</span>
+                  <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Swin Transformer</span>
+                  <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">IndoBARTv2</span>
+                  <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Vision-Language</span>
+                </div>
+              </div>
+              <div class="expandable-drawer">
+                <div class="expandable-drawer-inner">
+                  <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
+                    Lead author (supporting author: Dewi Wardani) — <span class="editorial-slant">Swin Transformer and IndoBARTv2 for Indonesian Language Image Captioning</span> (IEEE, 2026).<br />
+                    Addresses the low-resource Indonesian multimodal gap—where English-centric captioning models degrade on localized context—by building an end-to-end Indonesian image-to-text pipeline for accessibility, assistive discovery, and localized visual search.<br />
+                    Couples a hierarchical Swin Transformer visual encoder (shifted-window self-attention for multi-scale spatial feature extraction) with an IndoBARTv2 sequence-to-sequence language decoder for fluent, semantically grounded Indonesian generation.
                   </p>
                 </div>
               </div>
