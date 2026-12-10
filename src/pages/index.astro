@@ -1165,8 +1165,10 @@ const currentYear = new Date().getFullYear();
     >
       <div class="pointer-events-auto flex items-center justify-between gap-3.5 px-4 py-3.5 rounded-xl border border-black/15 dark:border-white/20 bg-[var(--link-invert-bg)] text-[var(--link-invert-text)] shadow-2xl backdrop-blur-md">
         <div class="flex items-center gap-3 text-sm font-normal">
-          <svg class="w-5 h-5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          <svg class="w-5 h-5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4"/>
+            <path d="M12 8h.01"/>
           </svg>
           <span class="leading-snug">
             <strong class="font-semibold">Tip:</strong> Tap my name or any role, credential, or project to expand its details.
@@ -1178,7 +1180,7 @@ const currentYear = new Date().getFullYear();
           aria-label="Dismiss hint"
           class="shrink-0 p-2 -mr-1 rounded-lg hover:opacity-75 transition-opacity text-inherit"
         >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"/>
             <line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
@@ -1313,14 +1315,25 @@ const currentYear = new Date().getFullYear();
         });
       });
 
-      // Mobile visitor guide toast (shown on every page load/refresh)
-      const isMobileDevice = window.matchMedia('(max-width: 640px)').matches || ('ontouchstart' in window);
+      // Mobile visitor guide toast (shown once on mobile viewports until dismissed)
+      const TOUCH_HINT_STORAGE_KEY = 'launchpad_touch_hint_dismissed';
+      const mobileViewportQuery = window.matchMedia('(max-width: 639px)');
       const touchHint = document.getElementById('mobile-touch-hint');
       const dismissBtn = document.getElementById('dismiss-touch-hint');
 
-      if (isMobileDevice && touchHint) {
+      let hintAlreadyDismissed = false;
+      try {
+        hintAlreadyDismissed = window.localStorage.getItem(TOUCH_HINT_STORAGE_KEY) === '1';
+      } catch {
+        // Ignore storage errors (e.g. private browsing) and fall back to current page view
+      }
+
+      if (mobileViewportQuery.matches && touchHint && !hintAlreadyDismissed) {
+        let isDismissed = false;
+
         // Show after a brief delay so page stabilizes
         const showTimer = window.setTimeout(() => {
+          if (isDismissed || !mobileViewportQuery.matches) return;
           touchHint.inert = false;
           touchHint.removeAttribute('aria-hidden');
           touchHint.classList.remove('-translate-y-32', 'opacity-0', 'invisible');
@@ -1328,11 +1341,18 @@ const currentYear = new Date().getFullYear();
         }, 800);
 
         const dismiss = () => {
+          if (isDismissed) return;
+          isDismissed = true;
           window.clearTimeout(showTimer);
           touchHint.inert = true;
           touchHint.setAttribute('aria-hidden', 'true');
           touchHint.classList.remove('translate-y-0', 'opacity-100', 'visible');
           touchHint.classList.add('-translate-y-32', 'opacity-0', 'invisible');
+          try {
+            window.localStorage.setItem(TOUCH_HINT_STORAGE_KEY, '1');
+          } catch {
+            // Ignore storage errors (e.g. private browsing) and still dismiss for this view
+          }
         };
 
         if (dismissBtn) {
