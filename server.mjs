@@ -56,23 +56,81 @@ app.get('/healthz', (req, res) => {
   res.status(200).send('OK');
 });
 
-// Serve static assets from dist
-app.use(express.static(distDir, {
-  extensions: ['html'],
-  maxAge: '1h'
+const IMMUTABLE_MAX_AGE_MS = 31536000 * 1000; // 1 year (365d)
+const MEDIA_CACHE_CONTROL = 'public, max-age=604800'; // 7 days
+const HTML_CACHE_CONTROL = 'public, max-age=0, must-revalidate';
+const DEFAULT_STATIC_CACHE_CONTROL = 'public, max-age=3600'; // 1 hour
+const MEDIA_EXTENSIONS = new Set([
+  '.webp',
+  '.svg',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.ico',
+  '.avif',
+  '.woff2',
+]);
+
+// Serve .well-known discovery files explicitly (express.static ignores dotfiles by default)
+app.use('/.well-known', express.static(path.join(distDir, '.well-known'), {
+  maxAge: '1h',
+  redirect: false,
 }));
 
-// Clean URL / fallback routing
+// Hashed Astro build assets: cache immutably for 1 year
+app.use('/_astro', express.static(path.join(distDir, '_astro'), {
+  maxAge: IMMUTABLE_MAX_AGE_MS,
+  immutable: true,
+  redirect: false,
+}));
+
+// Serve static assets from dist with differentiated cache headers
+app.use(express.static(distDir, {
+  extensions: ['html'],
+  redirect: false,
+  setHeaders(res, filePath) {
+    const ext = path.extname(filePath).toLowerCase();
+    if (ext === '.html') {
+      res.setHeader('Cache-Control', HTML_CACHE_CONTROL);
+    } else if (MEDIA_EXTENSIONS.has(ext)) {
+      res.setHeader('Cache-Control', MEDIA_CACHE_CONTROL);
+    } else {
+      res.setHeader('Cache-Control', DEFAULT_STATIC_CACHE_CONTROL);
+    }
+  },
+}));
+
+// Clean URL routing and HTTP 404 handling
 app.use((req, res) => {
-  const possibleHtml = path.join(distDir, req.path, 'index.html');
-  if (fs.existsSync(possibleHtml)) {
-    return res.sendFile(possibleHtml);
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    let decodedPath;
+    try {
+      decodedPath = decodeURIComponent(req.path);
+    } catch {
+      decodedPath = null;
+    }
+
+    if (decodedPath) {
+      const relativePath = decodedPath.replace(/^\/+/, '');
+      const possibleHtml = path.resolve(distDir, relativePath, 'index.html');
+      if (possibleHtml.startsWith(distDir + path.sep) && fs.existsSync(possibleHtml)) {
+        res.setHeader('Cache-Control', HTML_CACHE_CONTROL);
+        return res.sendFile(possibleHtml);
+      }
+    }
   }
-  const notFound = path.join(distDir, '404.html');
-  if (fs.existsSync(notFound)) {
-    return res.status(404).sendFile(notFound);
+
+  res.setHeader('Cache-Control', 'no-cache');
+  const notFoundCandidates = [
+    path.join(distDir, '404.html'),
+    path.join(distDir, '404', 'index.html'),
+  ];
+  for (const candidate of notFoundCandidates) {
+    if (fs.existsSync(candidate)) {
+      return res.status(404).sendFile(candidate);
+    }
   }
-  return res.sendFile(path.join(distDir, 'index.html'));
+  return res.status(404).type('text/plain; charset=utf-8').send('Not Found');
 });
 
 app.listen(port, '0.0.0.0', () => {
