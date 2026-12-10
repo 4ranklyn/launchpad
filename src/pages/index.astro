@@ -309,7 +309,7 @@ const currentYear = new Date().getFullYear();
                 id="social-trigger"
                 role="button"
                 tabindex="0"
-                aria-haspopup="dialog"
+                aria-controls="social-tray"
                 aria-expanded="false"
                 class="sliding-link hero-wordmark cursor-pointer select-text text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] leading-[1.12] lowercase inline-block"
               >
@@ -320,7 +320,10 @@ const currentYear = new Date().getFullYear();
             <!-- Social Tray: Pops Up Below the Name with Fluid Sliding Logic -->
             <div
               id="social-tray"
-              role="tooltip"
+              role="region"
+              aria-label="Social links"
+              aria-hidden="true"
+              inert
               class="wordmark-social-tray"
             >
               <span
@@ -1156,7 +1159,9 @@ const currentYear = new Date().getFullYear();
       id="mobile-touch-hint"
       role="status"
       aria-live="polite"
-      class="fixed top-4 left-4 right-4 sm:hidden z-50 transform -translate-y-32 opacity-0 transition-all duration-300 pointer-events-none"
+      aria-hidden="true"
+      inert
+      class="fixed top-4 left-4 right-4 sm:hidden z-50 transform -translate-y-32 opacity-0 invisible transition-all duration-300 pointer-events-none"
     >
       <div class="pointer-events-auto flex items-center justify-between gap-3.5 px-4 py-3.5 rounded-xl border border-black/15 dark:border-white/20 bg-[var(--link-invert-bg)] text-[var(--link-invert-text)] shadow-2xl backdrop-blur-md">
         <div class="flex items-center gap-3 text-sm font-normal">
@@ -1189,16 +1194,19 @@ const currentYear = new Date().getFullYear();
       const trigger = document.getElementById('social-trigger');
 
       if (anchor && tray && trigger) {
-        let timer: number | null = null;
         let isOpen = false;
 
         const setOpen = (open: boolean) => {
           isOpen = open;
           if (open) {
+            tray.inert = false;
+            tray.removeAttribute('aria-hidden');
             tray.classList.add('is-open');
             trigger.classList.add('active');
             trigger.setAttribute('aria-expanded', 'true');
           } else {
+            tray.inert = true;
+            tray.setAttribute('aria-hidden', 'true');
             tray.classList.remove('is-open');
             trigger.classList.remove('active');
             trigger.setAttribute('aria-expanded', 'false');
@@ -1253,6 +1261,22 @@ const currentYear = new Date().getFullYear();
           }
         });
 
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && isOpen) {
+            e.preventDefault();
+            setOpen(false);
+            trigger.focus();
+          }
+        });
+
+        anchor.addEventListener('focusout', (e) => {
+          if (!isOpen) return;
+          const nextFocused = e.relatedTarget as Node | null;
+          if (!nextFocused || !anchor.contains(nextFocused)) {
+            setOpen(false);
+          }
+        });
+
         document.addEventListener('pointerdown', (e) => {
           if (!isOpen) return;
           if (!anchor.contains(e.target as Node)) {
@@ -1297,14 +1321,18 @@ const currentYear = new Date().getFullYear();
       if (isMobileDevice && touchHint) {
         // Show after a brief delay so page stabilizes
         const showTimer = window.setTimeout(() => {
-          touchHint.classList.remove('-translate-y-32', 'opacity-0');
-          touchHint.classList.add('translate-y-0', 'opacity-100');
+          touchHint.inert = false;
+          touchHint.removeAttribute('aria-hidden');
+          touchHint.classList.remove('-translate-y-32', 'opacity-0', 'invisible');
+          touchHint.classList.add('translate-y-0', 'opacity-100', 'visible');
         }, 800);
 
         const dismiss = () => {
           window.clearTimeout(showTimer);
-          touchHint.classList.remove('translate-y-0', 'opacity-100');
-          touchHint.classList.add('-translate-y-32', 'opacity-0');
+          touchHint.inert = true;
+          touchHint.setAttribute('aria-hidden', 'true');
+          touchHint.classList.remove('translate-y-0', 'opacity-100', 'visible');
+          touchHint.classList.add('-translate-y-32', 'opacity-0', 'invisible');
         };
 
         if (dismissBtn) {
