@@ -23,6 +23,11 @@ interface Props {
 
 const { thought, nextThought } = Astro.props;
 const currentYear = new Date().getFullYear();
+const canonicalUrl = `https://franklyn.page/thoughts/${thought.slug}`;
+const normalizedExternalUrl = thought.externalUrl?.trim().replace(/\/+$/, '');
+const showExternalLink = Boolean(
+  normalizedExternalUrl && normalizedExternalUrl !== canonicalUrl
+);
 ---
 <!doctype html>
 <html lang="en">
@@ -132,7 +137,7 @@ const currentYear = new Date().getFullYear();
             <h1 class="section-heading text-3xl sm:text-4xl md:text-5xl tracking-tight text-[var(--text-primary)] leading-[1.15]">
               {thought.title}
             </h1>
-            {thought.externalUrl && (
+            {showExternalLink && (
               <a
                 href={thought.externalUrl}
                 target="_blank"
