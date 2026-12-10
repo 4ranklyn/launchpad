@@ -6,6 +6,8 @@ export interface ThoughtBlock {
   alt?: string;
   caption?: string;
   size?: 'wide' | 'compact';
+  width?: number;
+  height?: number;
 }
 
 export interface ThoughtEntry {
@@ -22,6 +24,8 @@ export interface ThoughtEntry {
     src: string;
     alt: string;
     caption?: string;
+    width?: number;
+    height?: number;
   };
   contentBlocks?: ThoughtBlock[];
   disclaimer?: string;
@@ -145,7 +149,9 @@ export const thoughts: ThoughtEntry[] = [
     coverImage: {
       src: '/thoughts/what-mountain-view-taught-me/touchdown-golden-gate.webp',
       alt: 'Memo from The Valley: When Young Local Ambition Met the Core of All Tech',
-      caption: "Touchdown! We're at the legendary Golden Gate!"
+      caption: "Touchdown! We're at the legendary Golden Gate!",
+      width: 1280,
+      height: 720
     },
     contentBlocks: [
       {
@@ -161,7 +167,9 @@ export const thoughts: ThoughtEntry[] = [
         src: '/thoughts/what-mountain-view-taught-me/7-ambassadors-delegates.webp',
         alt: '7 Google Indonesian Ambassador Delegates',
         caption: '7 Google Indonesian Ambassador Delegates',
-        size: 'compact'
+        size: 'compact',
+        width: 1000,
+        height: 1000
       },
       {
         type: 'h3',
@@ -192,7 +200,9 @@ export const thoughts: ThoughtEntry[] = [
         src: '/thoughts/what-mountain-view-taught-me/presenting-makansini.webp',
         alt: 'presenting my MakanSini prototype (read: EatHere)',
         caption: 'presenting my MakanSini prototype (read: EatHere)',
-        size: 'wide'
+        size: 'wide',
+        width: 1448,
+        height: 1000
       },
       {
         type: 'p',
@@ -215,7 +225,9 @@ export const thoughts: ThoughtEntry[] = [
         src: '/thoughts/what-mountain-view-taught-me/winning-ten-dragons.webp',
         alt: 'the winning Ten Dragons!',
         caption: 'the winning Ten Dragons!',
-        size: 'compact'
+        size: 'compact',
+        width: 1000,
+        height: 1000
       },
       {
         type: 'h2',
@@ -230,7 +242,9 @@ export const thoughts: ThoughtEntry[] = [
         src: '/thoughts/what-mountain-view-taught-me/final-photo-together.webp',
         alt: 'final photo together!',
         caption: 'final photo together!',
-        size: 'wide'
+        size: 'wide',
+        width: 1488,
+        height: 882
       },
       {
         type: 'p',
@@ -265,7 +279,9 @@ export const thoughts: ThoughtEntry[] = [
         src: '/thoughts/what-mountain-view-taught-me/job-applications-3-months.webp',
         alt: 'Job Application Tracker',
         caption: 'no words needed (this is in 3 months)',
-        size: 'wide'
+        size: 'wide',
+        width: 1212,
+        height: 704
       },
       {
         type: 'p',
@@ -276,7 +292,9 @@ export const thoughts: ThoughtEntry[] = [
         src: '/thoughts/what-mountain-view-taught-me/ship-has-set-for-land.webp',
         alt: 'the ship has set for land after 3 months',
         caption: 'the ship has set for land after 3 months',
-        size: 'compact'
+        size: 'compact',
+        width: 1160,
+        height: 1000
       },
       {
         type: 'p',

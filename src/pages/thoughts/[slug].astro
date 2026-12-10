@@ -169,6 +169,8 @@ const showExternalLink = Boolean(
               <img
                 src={thought.coverImage.src}
                 alt={thought.coverImage.alt}
+                width={thought.coverImage.width}
+                height={thought.coverImage.height}
                 class="w-full h-auto max-h-[560px] object-cover"
                 loading="eager"
                 fetchpriority="high"
@@ -225,6 +227,8 @@ const showExternalLink = Boolean(
                       <img
                         src={block.src}
                         alt={block.alt ?? ''}
+                        width={block.width}
+                        height={block.height}
                         loading="lazy"
                         decoding="async"
                         class={`w-full h-auto object-cover ${isCompact ? 'max-h-[460px]' : 'max-h-[540px]'}`}
