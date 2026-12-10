@@ -81,10 +81,10 @@ const currentYear = new Date().getFullYear();
       <article class="max-w-2xl md:max-w-3xl mx-auto w-full space-y-12 sm:space-y-14 text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] leading-[1.65]">
         
         <!-- Navigation Back (Static Typography, No Sliding Underline) -->
-        <nav>
+        <nav aria-label="Back to launchpad">
           <a
             href="/"
-            class="text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5"
+            class="min-w-6 min-h-6 py-0.5 text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5"
           >
             ← back to launchpad
           </a>
@@ -133,10 +133,10 @@ const currentYear = new Date().getFullYear();
         </section>
 
         <!-- In-Article Bottom Navigation -->
-        <nav class="pt-8 border-t border-black/10 dark:border-white/15">
+        <nav aria-label="Bottom navigation" class="pt-8 border-t border-black/10 dark:border-white/15">
           <a
             href="/"
-            class="text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5"
+            class="min-w-6 min-h-6 py-0.5 text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5"
           >
             ← back to launchpad
           </a>
@@ -144,7 +144,7 @@ const currentYear = new Date().getFullYear();
       </article>
 
       <footer class="max-w-2xl md:max-w-3xl mx-auto w-full pt-14 sm:pt-20 text-xs text-[var(--text-secondary)] select-none">
-        <p class="metadata-tag opacity-75">the frank&apos;s launchpad · {currentYear}</p>
+        <p class="metadata-tag">the frank&apos;s launchpad · {currentYear}</p>
       </footer>
     </main>
   </body>
