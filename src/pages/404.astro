@@ -25,10 +25,10 @@ const currentYear = new Date().getFullYear();
   <body class="antialiased body-prose">
     <main class="min-h-screen px-6 sm:px-10 pt-10 sm:pt-14 md:pt-16 pb-16 sm:pb-24 flex flex-col justify-between">
       <article class="max-w-2xl md:max-w-3xl mx-auto w-full space-y-8 text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] leading-[1.65]">
-        <nav>
+        <nav aria-label="Back to launchpad">
           <a
             href="/"
-            class="text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5"
+            class="min-w-6 min-h-6 py-0.5 text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5"
           >
             ← back to launchpad
           </a>
@@ -47,13 +47,13 @@ const currentYear = new Date().getFullYear();
         <div class="flex flex-wrap items-center gap-6 pt-2 text-sm sm:text-base">
           <a
             href="/"
-            class="sliding-underline text-[var(--text-primary)] font-medium"
+            class="sliding-underline min-w-6 min-h-6 py-0.5 inline-flex items-center text-[var(--text-primary)] font-medium"
           >
             go to launchpad ↗
           </a>
           <a
             href="/thoughts"
-            class="sliding-underline text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            class="sliding-underline min-w-6 min-h-6 py-0.5 inline-flex items-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             read thoughts ↗
           </a>
@@ -61,7 +61,7 @@ const currentYear = new Date().getFullYear();
       </article>
 
       <footer class="max-w-2xl md:max-w-3xl mx-auto w-full pt-14 sm:pt-20 text-xs text-[var(--text-secondary)] select-none">
-        <p class="metadata-tag opacity-75">the frank&apos;s launchpad · {currentYear}</p>
+        <p class="metadata-tag">the frank&apos;s launchpad · {currentYear}</p>
       </footer>
     </main>
   </body>

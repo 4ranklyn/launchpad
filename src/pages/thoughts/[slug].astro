@@ -107,17 +107,17 @@ const showExternalLink = Boolean(
       <article class="max-w-2xl md:max-w-3xl mx-auto w-full space-y-10 sm:space-y-12">
         
         <!-- Breadcrumb Navigation (Static typography, no sliding animation) -->
-        <nav class="flex items-center gap-3 text-sm text-[var(--text-secondary)]">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-3 text-sm text-[var(--text-secondary)]">
           <a
             href="/"
-            class="hover:text-[var(--text-primary)] transition-colors"
+            class="min-w-6 min-h-6 py-0.5 inline-flex items-center hover:text-[var(--text-primary)] transition-colors"
           >
             ← launchpad
           </a>
-          <span class="opacity-30">/</span>
+          <span class="opacity-30" aria-hidden="true">/</span>
           <a
             href="/thoughts"
-            class="hover:text-[var(--text-primary)] transition-colors"
+            class="min-w-6 min-h-6 py-0.5 inline-flex items-center hover:text-[var(--text-primary)] transition-colors"
           >
             thoughts
           </a>
@@ -144,9 +144,9 @@ const showExternalLink = Boolean(
                 rel="noopener noreferrer"
                 title="Open original publication"
                 aria-label="Open original publication"
-                class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-transform hover:scale-110 shrink-0 pt-2"
+                class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-transform hover:scale-110 shrink-0 min-w-6 min-h-6 inline-flex items-center justify-center p-1.5 mt-0.5"
               >
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                   <polyline points="15 3 21 3 21 9"></polyline>
                   <line x1="10" y1="14" x2="21" y2="3"></line>
@@ -248,11 +248,11 @@ const showExternalLink = Boolean(
         </section>
 
         <!-- Post Navigation & Up Next -->
-        <nav class="pt-10 border-t border-black/10 dark:border-white/15">
+        <nav aria-label="Article navigation" class="pt-10 border-t border-black/10 dark:border-white/15">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
             <a
               href="/thoughts"
-              class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              class="min-w-6 min-h-6 py-0.5 inline-flex items-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
             >
               ← back to all thoughts
             </a>
@@ -260,7 +260,7 @@ const showExternalLink = Boolean(
             {nextThought && nextThought.slug !== thought.slug && (
               <a
                 href={`/thoughts/${nextThought.slug}`}
-                class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors text-right"
+                class="min-w-6 min-h-6 py-0.5 inline-flex items-center sm:justify-end text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors text-right"
               >
                 next: {nextThought.title} →
               </a>
@@ -270,7 +270,7 @@ const showExternalLink = Boolean(
       </article>
 
       <footer class="max-w-2xl md:max-w-3xl mx-auto w-full pt-14 sm:pt-20 text-xs text-[var(--text-secondary)] select-none">
-        <p class="metadata-tag opacity-75">the frank&apos;s launchpad · {currentYear}</p>
+        <p class="metadata-tag">the frank&apos;s launchpad · {currentYear}</p>
       </footer>
     </main>
   </body>

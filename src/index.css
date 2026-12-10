@@ -285,8 +285,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body,
+  .sliding-underline,
+  .sliding-link,
+  .sliding-link::before,
+  .wordmark-social-tray,
   .expandable-drawer,
   .expand-chevron-icon {
     transition: none;
+  }
+
+  .wordmark-social-tray {
+    transform: none;
   }
 }
