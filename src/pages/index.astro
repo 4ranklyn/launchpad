@@ -437,21 +437,27 @@ const currentYear = new Date().getFullYear();
           <div class="space-y-2.5">
             <!-- Privy -->
             <div class="group cursor-pointer py-1" data-expandable>
-              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+              <button
+                type="button"
+                data-expand-trigger
+                aria-expanded="false"
+                aria-controls="drawer-privy"
+                class="expand-trigger w-full text-left cursor-pointer min-h-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 rounded-sm"
+              >
                 <span class="entity-title text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] text-[var(--text-primary)] shrink-0">
                   Privy
                 </span>
-                <div class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
+                <span class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
                   <span class="role-tag text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors">
                     Product Manager Intern
                   </span>
-                  <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
+                  <span class="text-[var(--text-secondary)] opacity-30 select-none" aria-hidden="true">·</span>
                   <span class="metadata-tag text-[var(--text-secondary)] shrink-0">
                     Sep 26 - Now
                   </span>
-                </div>
-              </div>
-              <div class="expandable-drawer">
+                </span>
+              </button>
+              <div id="drawer-privy" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Orchestrating personal Product OS to stress test feature hypotheses and author production-grade PRDs.<br />
@@ -464,21 +470,27 @@ const currentYear = new Date().getFullYear();
 
             <!-- Google -->
             <div class="group cursor-pointer py-1" data-expandable>
-              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+              <button
+                type="button"
+                data-expand-trigger
+                aria-expanded="false"
+                aria-controls="drawer-google"
+                class="expand-trigger w-full text-left cursor-pointer min-h-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 rounded-sm"
+              >
                 <span class="entity-title text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] text-[var(--text-primary)] shrink-0">
                   Google
                 </span>
-                <div class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
+                <span class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
                   <span class="role-tag text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors">
                     Student Ambassador &amp; I/O Delegate
                   </span>
-                  <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
+                  <span class="text-[var(--text-secondary)] opacity-30 select-none" aria-hidden="true">·</span>
                   <span class="metadata-tag text-[var(--text-secondary)] shrink-0">
                     Sep 25 - Jun 26
                   </span>
-                </div>
-              </div>
-              <div class="expandable-drawer">
+                </span>
+              </button>
+              <div id="drawer-google" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Selected as 1 of 7 national delegates from 800+ candidates (0.875% acceptance rate) to represent Indonesia at Google I/O 2026 in Mountain View, pitching the winning GTM campaign in the global Dragons&apos; Den challenge for Gemini back-to-school activation.<br />
@@ -490,21 +502,27 @@ const currentYear = new Date().getFullYear();
 
             <!-- UNS Hospital -->
             <div class="group cursor-pointer py-1" data-expandable>
-              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+              <button
+                type="button"
+                data-expand-trigger
+                aria-expanded="false"
+                aria-controls="drawer-uns-hospital"
+                class="expand-trigger w-full text-left cursor-pointer min-h-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 rounded-sm"
+              >
                 <span class="entity-title text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] text-[var(--text-primary)] shrink-0">
                   UNS Hospital
                 </span>
-                <div class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
+                <span class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
                   <span class="role-tag text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors">
                     Project Management Intern
                   </span>
-                  <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
+                  <span class="text-[var(--text-secondary)] opacity-30 select-none" aria-hidden="true">·</span>
                   <span class="metadata-tag text-[var(--text-secondary)] shrink-0">
                     Apr 25 - Dec 25
                   </span>
-                </div>
-              </div>
-              <div class="expandable-drawer">
+                </span>
+              </button>
+              <div id="drawer-uns-hospital" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Constructed a prioritized 4-phase MVP roadmap across 15+ clinical workflows by conducting structured user discovery with 7 clinical department heads, securing 100% stakeholder sign-off.<br />
@@ -517,21 +535,27 @@ const currentYear = new Date().getFullYear();
 
             <!-- Bangkit Academy -->
             <div class="group cursor-pointer py-1" data-expandable>
-              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+              <button
+                type="button"
+                data-expand-trigger
+                aria-expanded="false"
+                aria-controls="drawer-bangkit-academy"
+                class="expand-trigger w-full text-left cursor-pointer min-h-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 rounded-sm"
+              >
                 <span class="entity-title text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] text-[var(--text-primary)] shrink-0">
                   Bangkit Academy
                 </span>
-                <div class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
+                <span class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
                   <span class="role-tag text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors">
                     Capstone PM Lead &amp; ML Apprentice
                   </span>
-                  <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
+                  <span class="text-[var(--text-secondary)] opacity-30 select-none" aria-hidden="true">·</span>
                   <span class="metadata-tag text-[var(--text-secondary)] shrink-0">
                     Sep 24 - Dec 24
                   </span>
-                </div>
-              </div>
-              <div class="expandable-drawer">
+                </span>
+              </button>
+              <div id="drawer-bangkit-academy" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Directed a 6-engineer cross-functional squad across ML, Cloud, and Mobile tracks to ship CeKulit&apos;s skin diagnostic MVP 100% on schedule within an 8-week gate.<br />
@@ -554,21 +578,27 @@ const currentYear = new Date().getFullYear();
           <div class="space-y-2.5">
             <!-- Universitas Sebelas Maret -->
             <div class="group cursor-pointer py-1" data-expandable>
-              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+              <button
+                type="button"
+                data-expand-trigger
+                aria-expanded="false"
+                aria-controls="drawer-uns-education"
+                class="expand-trigger w-full text-left cursor-pointer min-h-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 rounded-sm"
+              >
                 <span class="entity-title text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] text-[var(--text-primary)] shrink-0">
                   Universitas Sebelas Maret
                 </span>
-                <div class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
+                <span class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
                   <span class="role-tag text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors">
                     B.Cs. (S.Kom.), Computer Science
                   </span>
-                  <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
+                  <span class="text-[var(--text-secondary)] opacity-30 select-none" aria-hidden="true">·</span>
                   <span class="metadata-tag text-[var(--text-secondary)] shrink-0">
                     Aug 22 - Apr 26
                   </span>
-                </div>
-              </div>
-              <div class="expandable-drawer">
+                </span>
+              </button>
+              <div id="drawer-uns-education" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Graduated with a 3.67 GPA in Computer Science (Informatics Major, Humanized System Minor).<br />
@@ -582,20 +612,34 @@ const currentYear = new Date().getFullYear();
             <!-- Undergraduate Thesis Spotlight (Child) -->
             <div class="group cursor-pointer py-1 pl-4 sm:pl-5 border-l-2 border-black/15 dark:border-white/20" data-expandable>
               <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
-                <div class="flex items-baseline justify-between sm:justify-start gap-2 min-w-0">
-                  <h3 class="text-[0.9375rem] sm:text-[1.0625rem] md:text-[1.125rem] font-medium text-[var(--text-primary)] sm:shrink-0">
-                    <a
-                      href="https://ieeexplore.ieee.org/document/11798906"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <h3 class="text-[0.9375rem] sm:text-[1.0625rem] md:text-[1.125rem] font-medium text-[var(--text-primary)] sm:shrink-0">
+                      <a
+                        href="https://ieeexplore.ieee.org/document/11798906"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                      >
+                        <span>Swin Transformer &amp; IndoBARTv2 for Indonesian Image Captioning</span>
+                        <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none" aria-hidden="true">
+                          ↗
+                        </span>
+                      </a>
+                    </h3>
+                    <button
+                      type="button"
+                      data-expand-trigger
+                      aria-expanded="false"
+                      aria-controls="drawer-thesis"
+                      aria-label="Toggle Undergraduate Thesis details"
+                      class="expand-trigger inline-flex items-center justify-center shrink-0 w-7 h-7 min-w-7 min-h-7 rounded-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors cursor-pointer"
                     >
-                      <span>Swin Transformer &amp; IndoBARTv2 for Indonesian Image Captioning</span>
-                      <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
-                        ↗
-                      </span>
-                    </a>
-                  </h3>
+                      <svg class="expand-chevron-icon w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
                   <span class="metadata-tag text-[var(--text-secondary)] shrink-0 sm:hidden">IEEE · 2026</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 sm:justify-end">
@@ -607,7 +651,7 @@ const currentYear = new Date().getFullYear();
                   <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Vision-Language</span>
                 </div>
               </div>
-              <div class="expandable-drawer">
+              <div id="drawer-thesis" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Lead author (supporting author: Dewi Wardani) — <span class="editorial-slant">Swin Transformer and IndoBARTv2 for Indonesian Language Image Captioning</span> (IEEE, 2026).<br />
@@ -688,20 +732,34 @@ const currentYear = new Date().getFullYear();
             <!-- WriteFrankly -->
             <div class="group cursor-pointer py-1" data-expandable>
               <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
-                <div class="flex items-baseline justify-between sm:justify-start gap-2 min-w-0">
-                  <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
-                    <a
-                      href="https://writefrankly.ai.studio/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
+                      <a
+                        href="https://writefrankly.ai.studio/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                      >
+                        <span>WriteFrankly</span>
+                        <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none" aria-hidden="true">
+                          ↗
+                        </span>
+                      </a>
+                    </h3>
+                    <button
+                      type="button"
+                      data-expand-trigger
+                      aria-expanded="false"
+                      aria-controls="drawer-writefrankly"
+                      aria-label="Toggle WriteFrankly details"
+                      class="expand-trigger inline-flex items-center justify-center shrink-0 w-7 h-7 min-w-7 min-h-7 rounded-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors cursor-pointer"
                     >
-                      <span>WriteFrankly</span>
-                      <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
-                        ↗
-                      </span>
-                    </a>
-                  </h3>
+                      <svg class="expand-chevron-icon w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
                   <span class="metadata-tag text-[var(--text-secondary)] shrink-0 sm:hidden">Aug 2026</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 sm:justify-end">
@@ -714,7 +772,7 @@ const currentYear = new Date().getFullYear();
                   <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Web Crypto</span>
                 </div>
               </div>
-              <div class="expandable-drawer">
+              <div id="drawer-writefrankly" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Private journaling companion for unvarnished reflection without performance or fear of consequence.<br />
@@ -727,20 +785,34 @@ const currentYear = new Date().getFullYear();
             <!-- MakanSini 2.0 -->
             <div class="group cursor-pointer py-1" data-expandable>
               <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
-                <div class="flex items-baseline justify-between sm:justify-start gap-2 min-w-0">
-                  <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
-                    <a
-                      href="https://github.com/4ranklyn/MakanSiniv2"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
+                      <a
+                        href="https://github.com/4ranklyn/MakanSiniv2"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                      >
+                        <span>MakanSini 2.0</span>
+                        <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none" aria-hidden="true">
+                          ↗
+                        </span>
+                      </a>
+                    </h3>
+                    <button
+                      type="button"
+                      data-expand-trigger
+                      aria-expanded="false"
+                      aria-controls="drawer-makansini"
+                      aria-label="Toggle MakanSini 2.0 details"
+                      class="expand-trigger inline-flex items-center justify-center shrink-0 w-7 h-7 min-w-7 min-h-7 rounded-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors cursor-pointer"
                     >
-                      <span>MakanSini 2.0</span>
-                      <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
-                        ↗
-                      </span>
-                    </a>
-                  </h3>
+                      <svg class="expand-chevron-icon w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
                   <span class="metadata-tag text-[var(--text-secondary)] shrink-0 sm:hidden">May 2026</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 sm:justify-end">
@@ -753,7 +825,7 @@ const currentYear = new Date().getFullYear();
                   <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Docker</span>
                 </div>
               </div>
-              <div class="expandable-drawer">
+              <div id="drawer-makansini" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Mapped user story journeys to ship a cross-platform culinary intelligence MVP in 7 days.<br />
@@ -766,20 +838,34 @@ const currentYear = new Date().getFullYear();
             <!-- VeraGate -->
             <div class="group cursor-pointer py-1" data-expandable>
               <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
-                <div class="flex items-baseline justify-between sm:justify-start gap-2 min-w-0">
-                  <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
-                    <a
-                      href="https://github.com/4ranklyn/veragate"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
+                      <a
+                        href="https://github.com/4ranklyn/veragate"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                      >
+                        <span>VeraGate</span>
+                        <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none" aria-hidden="true">
+                          ↗
+                        </span>
+                      </a>
+                    </h3>
+                    <button
+                      type="button"
+                      data-expand-trigger
+                      aria-expanded="false"
+                      aria-controls="drawer-veragate"
+                      aria-label="Toggle VeraGate details"
+                      class="expand-trigger inline-flex items-center justify-center shrink-0 w-7 h-7 min-w-7 min-h-7 rounded-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors cursor-pointer"
                     >
-                      <span>VeraGate</span>
-                      <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
-                        ↗
-                      </span>
-                    </a>
-                  </h3>
+                      <svg class="expand-chevron-icon w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
                   <span class="metadata-tag text-[var(--text-secondary)] shrink-0 sm:hidden">Feb 2026</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 sm:justify-end">
@@ -792,7 +878,7 @@ const currentYear = new Date().getFullYear();
                   <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">SSE</span>
                 </div>
               </div>
-              <div class="expandable-drawer">
+              <div id="drawer-veragate" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Architected an autonomous multimodal forensic audit engine leveraging Gemini 3 (Watcher &amp; Auditor dual-agent architecture) to detect spatial, temporal, and specification contradictions between video evidence and technical PDF documentation.<br />
@@ -805,20 +891,34 @@ const currentYear = new Date().getFullYear();
             <!-- CeKulit -->
             <div class="group cursor-pointer py-1" data-expandable>
               <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
-                <div class="flex items-baseline justify-between sm:justify-start gap-2 min-w-0">
-                  <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
-                    <a
-                      href="https://github.com/4ranklyn/cekulit-ml"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
+                      <a
+                        href="https://github.com/4ranklyn/cekulit-ml"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                      >
+                        <span>CeKulit</span>
+                        <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none" aria-hidden="true">
+                          ↗
+                        </span>
+                      </a>
+                    </h3>
+                    <button
+                      type="button"
+                      data-expand-trigger
+                      aria-expanded="false"
+                      aria-controls="drawer-cekulit"
+                      aria-label="Toggle CeKulit details"
+                      class="expand-trigger inline-flex items-center justify-center shrink-0 w-7 h-7 min-w-7 min-h-7 rounded-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors cursor-pointer"
                     >
-                      <span>CeKulit</span>
-                      <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
-                        ↗
-                      </span>
-                    </a>
-                  </h3>
+                      <svg class="expand-chevron-icon w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
                   <span class="metadata-tag text-[var(--text-secondary)] shrink-0 sm:hidden">Sep 24 - Dec 24</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 sm:justify-end">
@@ -830,7 +930,7 @@ const currentYear = new Date().getFullYear();
                   <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Python</span>
                 </div>
               </div>
-              <div class="expandable-drawer">
+              <div id="drawer-cekulit" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Directed a 6-engineer cross-functional squad across ML, Cloud, and Mobile tracks to deliver an AI skin diagnostic MVP on schedule.<br />
@@ -941,16 +1041,28 @@ const currentYear = new Date().getFullYear();
                     class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
                   >
                     <span>How AI Has Enabled LARP Culture (A Google Ambassador Case)</span>
-                    <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
+                    <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none" aria-hidden="true">
                       ↗
                     </span>
                   </a>
                 </h3>
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center gap-1.5 shrink-0">
                   <span class="metadata-tag text-[var(--text-secondary)]">Perspective · Nov 2026</span>
+                  <button
+                    type="button"
+                    data-expand-trigger
+                    aria-expanded="false"
+                    aria-controls="drawer-thought-larp"
+                    aria-label="Toggle summary for How AI Has Enabled LARP Culture"
+                    class="expand-trigger inline-flex items-center justify-center shrink-0 w-7 h-7 min-w-7 min-h-7 rounded-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors cursor-pointer"
+                  >
+                    <svg class="expand-chevron-icon w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
                 </div>
               </div>
-              <div class="expandable-drawer">
+              <div id="drawer-thought-larp" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     Generative AI didn't just lower the barrier to create; it lowered the cost of institutional LARPing to zero. When vanity metrics reign supreme, synthetic confidence beats quiet competence.
@@ -967,16 +1079,28 @@ const currentYear = new Date().getFullYear();
                     class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
                   >
                     <span>Memo from The Valley: When Young Local Ambition Met the Core of All Tech</span>
-                    <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
+                    <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none" aria-hidden="true">
                       ↗
                     </span>
                   </a>
                 </h3>
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center gap-1.5 shrink-0">
                   <span class="metadata-tag text-[var(--text-secondary)]">Memo · Oct 2026</span>
+                  <button
+                    type="button"
+                    data-expand-trigger
+                    aria-expanded="false"
+                    aria-controls="drawer-thought-valley"
+                    aria-label="Toggle summary for Memo from The Valley"
+                    class="expand-trigger inline-flex items-center justify-center shrink-0 w-7 h-7 min-w-7 min-h-7 rounded-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors cursor-pointer"
+                  >
+                    <svg class="expand-chevron-icon w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
                 </div>
               </div>
-              <div class="expandable-drawer">
+              <div id="drawer-thought-valley" class="expandable-drawer">
                 <div class="expandable-drawer-inner">
                   <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
                     It has been a while since I lived a short life in Mountain View, California. Travelling 20,000 miles to witness the future of agentic AI, and navigating what happens when the high Valley meets steep local reality.
@@ -1137,16 +1261,31 @@ const currentYear = new Date().getFullYear();
         });
       }
 
-      // Universal Click / Tap Expansion for all devices without redirect collision
+      // Universal Click / Tap / Keyboard Expansion for all devices without redirect collision
       const expandableItems = document.querySelectorAll('[data-expandable]');
       expandableItems.forEach((item) => {
+        const toggleBtn = item.querySelector<HTMLButtonElement>('[data-expand-trigger]');
+        const setExpanded = (expanded: boolean) => {
+          item.classList.toggle('is-expanded', expanded);
+          if (toggleBtn) {
+            toggleBtn.setAttribute('aria-expanded', String(expanded));
+          }
+        };
+
         item.addEventListener('click', (e) => {
           const target = e.target as HTMLElement | null;
-          // If clicking an explicit anchor link or interactive control, allow default navigation
+          // If clicking an explicit anchor link, allow default navigation
           if (target && target.closest('a')) {
             return;
           }
-          item.classList.toggle('is-expanded');
+          // Ignore accidental card clicks while selecting text outside the trigger button
+          if (!target || !target.closest('[data-expand-trigger]')) {
+            const selection = window.getSelection();
+            if (selection && selection.toString().trim().length > 0) {
+              return;
+            }
+          }
+          setExpanded(!item.classList.contains('is-expanded'));
         });
       });
 
