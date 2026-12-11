@@ -78,14 +78,12 @@
   /* Z-1 Floating Chrome Tint */
   --z1-chrome-bg: rgba(247, 247, 248, 0.84);
 
-  /* Z-2 Hardware Surface Gradients & Bevels */
-  --z2-keycap-bg: linear-gradient(180deg, #FFFFFF 0%, #EFEFF1 100%);
-  --z2-keycap-bg-hover: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 100%);
-  --z2-keycap-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(10, 10, 10, 0.08);
-  --z2-primary-bg: linear-gradient(180deg, #FFD633 0%, #FFCC00 100%);
-  --z2-primary-bg-hover: linear-gradient(180deg, #FFDF5C 0%, #F5C400 100%);
-  --z2-primary-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1.5px 0 rgba(10, 10, 10, 0.18);
-  --z2-well-shadow: inset 0 1px 2px rgba(10, 10, 10, 0.12);
+  /* Z-2 Hardware Surface Tokens (Strictly Primary CTA & Theme Toggle — Whisper-Subtle) */
+  --z2-primary-bg: #FFCC00;
+  --z2-primary-bg-hover: #F5C400;
+  --z2-primary-border: var(--color-outline-control);
+  --z2-primary-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --z2-thumb-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 
   /* Motion Tokens */
   --duration-spatial-spring: 360ms;
@@ -123,14 +121,12 @@
   /* Z-1 Floating Chrome Tint */
   --z1-chrome-bg: rgba(20, 20, 23, 0.84);
 
-  /* Z-2 Hardware Surface Gradients & Bevels */
-  --z2-keycap-bg: linear-gradient(180deg, #27272D 0%, #1C1C21 100%);
-  --z2-keycap-bg-hover: linear-gradient(180deg, #303038 0%, #222228 100%);
-  --z2-keycap-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
-  --z2-primary-bg: linear-gradient(180deg, #FFD633 0%, #FFCC00 100%);
-  --z2-primary-bg-hover: linear-gradient(180deg, #FFDF5C 0%, #F5C400 100%);
-  --z2-primary-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1.5px 0 rgba(10, 10, 10, 0.25);
-  --z2-well-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+  /* Z-2 Hardware Surface Tokens (Strictly Primary CTA & Theme Toggle — Whisper-Subtle) */
+  --z2-primary-bg: #FFCC00;
+  --z2-primary-bg-hover: #F5C400;
+  --z2-primary-border: rgba(255, 255, 255, 0.14);
+  --z2-primary-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --z2-thumb-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -158,10 +154,8 @@
     --color-error-container: #690005;
     --color-on-error-container: #FFDAD6;
     --z1-chrome-bg: rgba(20, 20, 23, 0.84);
-    --z2-keycap-bg: linear-gradient(180deg, #27272D 0%, #1C1C21 100%);
-    --z2-keycap-bg-hover: linear-gradient(180deg, #303038 0%, #222228 100%);
-    --z2-keycap-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
-    --z2-well-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+    --z2-primary-border: rgba(255, 255, 255, 0.14);
+    --z2-thumb-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 }
 
@@ -415,11 +409,53 @@
 .z0-meta-tag {
   display: inline-flex;
   align-items: center;
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--color-outline);
   color: var(--color-on-surface-variant);
-  background-color: transparent;
+}
+
+.z0-meta-tag:not(:last-child)::after {
+  content: '·';
+  margin-left: 0.45rem;
+  color: var(--color-outline-control);
+}
+
+.z0-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color var(--duration-tactile-snap) var(--ease-tactile-snap);
+}
+
+.z0-icon-btn:hover,
+.group:hover .z0-icon-btn,
+.group.is-expanded .z0-icon-btn {
+  color: var(--color-on-surface);
+}
+
+.z0-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--duration-tactile-snap) var(--ease-tactile-snap);
+}
+
+.z0-icon-link:hover {
+  transform: translate(1px, -1px);
 }
 
 /* ==========================================================================
@@ -434,7 +470,8 @@
 }
 
 /* ==========================================================================
-   Z-2 Hardware Controls (Bevels, Subtle Gradients, 1.5px Press, 160ms Snap)
+   Z-2 Hardware Controls (Strictly 2 Controls: Primary CTA & Theme Toggle)
+   Whisper-subtle hairline border & inner bevel, 1.5px press, 160ms snap
    ========================================================================== */
 .z2-cta-primary {
   display: inline-flex;
@@ -444,54 +481,27 @@
   min-width: 44px;
   padding: 0 18px;
   border-radius: 8px;
-  background: var(--z2-primary-bg);
+  background-color: var(--z2-primary-bg);
   color: var(--color-on-primary);
-  border: 1px solid var(--color-outline-strong);
+  border: 1px solid var(--z2-primary-border);
   box-shadow: var(--z2-primary-bevel);
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
   transition: transform var(--duration-tactile-snap) var(--ease-tactile-snap),
-              background var(--duration-tactile-snap) var(--ease-tactile-snap);
+              background-color var(--duration-tactile-snap) var(--ease-tactile-snap);
 }
 
 .z2-cta-primary:hover {
-  background: var(--z2-primary-bg-hover);
+  background-color: var(--z2-primary-bg-hover);
 }
 
 .z2-cta-primary:active {
   transform: translateY(1.5px);
 }
 
-.z2-keycap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  min-width: 44px;
-  border-radius: 8px;
-  background: var(--z2-keycap-bg);
-  color: var(--color-on-surface);
-  border: 1px solid var(--color-outline-control);
-  box-shadow: var(--z2-keycap-bevel);
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: transform var(--duration-tactile-snap) var(--ease-tactile-snap),
-              background var(--duration-tactile-snap) var(--ease-tactile-snap),
-              border-color var(--duration-tactile-snap) var(--ease-tactile-snap);
-}
-
-.z2-keycap:hover {
-  background: var(--z2-keycap-bg-hover);
-  border-color: var(--color-outline-strong);
-}
-
-.z2-keycap:active {
-  transform: translateY(1.5px);
-}
-
-/* Z-2 Recessed Hardware Theme Toggle */
+/* Z-2 Minimal Hardware Theme Toggle */
 .z2-theme-toggle {
   position: relative;
   display: inline-flex;
@@ -515,9 +525,8 @@
   height: 28px;
   padding: 2px;
   border-radius: 9999px;
-  background-color: var(--color-surface-container);
+  background-color: var(--color-surface-container-low);
   border: 1px solid var(--color-outline-control);
-  box-shadow: var(--z2-well-shadow);
   transition: border-color var(--duration-tactile-snap) var(--ease-tactile-snap);
 }
 
@@ -532,10 +541,10 @@
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: var(--z2-keycap-bg);
+  background-color: var(--color-surface);
   color: var(--color-on-surface);
-  border: 1px solid var(--color-outline-control);
-  box-shadow: var(--z2-keycap-bevel);
+  border: 1px solid var(--color-outline);
+  box-shadow: var(--z2-thumb-bevel);
   transform: translateX(0);
   transition: transform var(--duration-tactile-snap) var(--ease-tactile-snap);
 }
@@ -596,15 +605,14 @@
   }
 }
 
-.z2-tray-well {
+.z0-tray-bar {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px;
-  border-radius: 12px;
-  background-color: var(--color-surface-container-low);
-  border: 1px solid var(--color-outline-control);
-  box-shadow: var(--z2-well-shadow);
+  gap: 2px;
+  padding: 2px 4px;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline);
   white-space: nowrap;
 }
 
@@ -655,11 +663,10 @@
 .hw-status-badge-error {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 4px;
   background-color: var(--color-error-container);
   color: var(--color-on-error-container);
-  border: 1px solid var(--color-error);
 }
 
 /* ==========================================================================
@@ -676,8 +683,8 @@
   }
 
   .z2-cta-primary:active,
-  .z2-keycap:active,
   .z2-theme-toggle:active .z2-theme-thumb,
+  .z0-icon-link:hover,
   .wordmark-social-tray {
     transform: none !important;
   }
