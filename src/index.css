@@ -1,222 +1,573 @@
 @import "tailwindcss";
 
-:root {
-  --bg-primary: #ffffff;
-  --text-primary: #111827;
-  --text-secondary: #52525b; /* Contrast ratio 6.8:1 on #ffffff - exceeds WCAG AAA 4.5:1 */
-  --link-invert-bg: #111827;
-  --link-invert-text: #ffffff;
-  --selection-bg: #111827;
-  --selection-text: #ffffff;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ==========================================================================
+   Exposed Hardware (v2) — Design Tokens (Tailwind v4 @theme + CSS Variables)
+   ========================================================================== */
+@theme {
+  /* Fonts */
+  --font-sans: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-editorial: 'Oranienbaum', Georgia, 'Times New Roman', serif;
+
+  /* Shared Semantic Colors */
+  --color-primary: #FFCC00;
+  --color-on-primary: #0A0A0A;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+
+  /* Spacing Tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Radius Tokens */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Motion Timing Functions */
+  --ease-spatial-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --ease-tactile-snap: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Shared Tokens */
+  --color-primary: #FFCC00;
+  --color-on-primary: #0A0A0A;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+
+  /* Light Mode Tokens */
+  --color-accent: #005FCC;
+  --color-on-accent: #FFFFFF;
+  --color-accent-container: #D4E3FF;
+  --color-on-accent-container: #001C39;
+  --color-focus-ring: #005FCC;
+  --color-primary-container: #FFE08B;
+  --color-on-primary-container: #241A00;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #0A0A0A;
+  --color-on-surface-variant: #525252;
+  --color-surface-container-low: #F7F7F8;
+  --color-surface-container: #EFEFF1;
+  --color-surface-container-high: #E4E4E7;
+  --color-outline: #D4D4D8;
+  --color-outline-control: #71717A;
+  --color-outline-strong: #18181B;
+  --color-inverse-surface: #111111;
+  --color-inverse-on-surface: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  /* Z-1 Floating Chrome Tint */
+  --z1-chrome-bg: rgba(247, 247, 248, 0.84);
+
+  /* Z-2 Hardware Surface Gradients & Bevels */
+  --z2-keycap-bg: linear-gradient(180deg, #FFFFFF 0%, #EFEFF1 100%);
+  --z2-keycap-bg-hover: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 100%);
+  --z2-keycap-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(10, 10, 10, 0.08);
+  --z2-primary-bg: linear-gradient(180deg, #FFD633 0%, #FFCC00 100%);
+  --z2-primary-bg-hover: linear-gradient(180deg, #FFDF5C 0%, #F5C400 100%);
+  --z2-primary-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1.5px 0 rgba(10, 10, 10, 0.18);
+  --z2-well-shadow: inset 0 1px 2px rgba(10, 10, 10, 0.12);
+
+  /* Motion Tokens */
+  --duration-spatial-spring: 360ms;
+  --ease-spatial-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --duration-tactile-snap: 160ms;
+  --ease-tactile-snap: cubic-bezier(0.2, 0, 0, 1);
+  --duration-surface-exit: 140ms;
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-accent: #4FA0FF;
+  --color-on-accent: #001C39;
+  --color-accent-container: #00315D;
+  --color-on-accent-container: #D4E3FF;
+  --color-focus-ring: #4FA0FF;
+  --color-primary-container: #3D2F00;
+  --color-on-primary-container: #FFE08B;
+  --color-surface: #0D0D0F;
+  --color-on-surface: #F4F4F5;
+  --color-on-surface-variant: #A1A1AA;
+  --color-surface-container-low: #141417;
+  --color-surface-container: #1C1C21;
+  --color-surface-container-high: #27272D;
+  --color-outline: #2E2E36;
+  --color-outline-control: #8E8E98;
+  --color-outline-strong: #E4E4E7;
+  --color-inverse-surface: #F4F4F5;
+  --color-inverse-on-surface: #0D0D0F;
+  --color-error-container: #690005;
+  --color-on-error-container: #FFDAD6;
+
+  /* Z-1 Floating Chrome Tint */
+  --z1-chrome-bg: rgba(20, 20, 23, 0.84);
+
+  /* Z-2 Hardware Surface Gradients & Bevels */
+  --z2-keycap-bg: linear-gradient(180deg, #27272D 0%, #1C1C21 100%);
+  --z2-keycap-bg-hover: linear-gradient(180deg, #303038 0%, #222228 100%);
+  --z2-keycap-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --z2-primary-bg: linear-gradient(180deg, #FFD633 0%, #FFCC00 100%);
+  --z2-primary-bg-hover: linear-gradient(180deg, #FFDF5C 0%, #F5C400 100%);
+  --z2-primary-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1.5px 0 rgba(10, 10, 10, 0.25);
+  --z2-well-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg-primary: #0f0f11;
-    --text-primary: #f4f4f5;
-    --text-secondary: #a1a1aa; /* Contrast ratio 7.8:1 on #0f0f11 - exceeds WCAG AAA 4.5:1 */
-    --link-invert-bg: #f4f4f5;
-    --link-invert-text: #0f0f11;
-    --selection-bg: #f4f4f5;
-    --selection-text: #0f0f11;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-accent: #4FA0FF;
+    --color-on-accent: #001C39;
+    --color-accent-container: #00315D;
+    --color-on-accent-container: #D4E3FF;
+    --color-focus-ring: #4FA0FF;
+    --color-primary-container: #3D2F00;
+    --color-on-primary-container: #FFE08B;
+    --color-surface: #0D0D0F;
+    --color-on-surface: #F4F4F5;
+    --color-on-surface-variant: #A1A1AA;
+    --color-surface-container-low: #141417;
+    --color-surface-container: #1C1C21;
+    --color-surface-container-high: #27272D;
+    --color-outline: #2E2E36;
+    --color-outline-control: #8E8E98;
+    --color-outline-strong: #E4E4E7;
+    --color-inverse-surface: #F4F4F5;
+    --color-inverse-on-surface: #0D0D0F;
+    --color-error-container: #690005;
+    --color-on-error-container: #FFDAD6;
+    --z1-chrome-bg: rgba(20, 20, 23, 0.84);
+    --z2-keycap-bg: linear-gradient(180deg, #27272D 0%, #1C1C21 100%);
+    --z2-keycap-bg-hover: linear-gradient(180deg, #303038 0%, #222228 100%);
+    --z2-keycap-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+    --z2-well-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
   }
 }
 
+/* ==========================================================================
+   Z-0 Canvas Base Layer & Global Accessibility
+   ========================================================================== */
 @layer base {
-  :root {
+  html {
     font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    font-weight: 460;
-    font-variation-settings: 'wght' 460, 'wdth' 100, 'opsz' 15;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    font-weight: 460;
-    font-variation-settings: 'wght' 460, 'wdth' 100, 'opsz' 15;
-    line-height: 1.65;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    transition: background-color 0.25s ease, color 0.25s ease;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0px;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    margin: 0;
   }
 
   ::selection {
-    background-color: var(--selection-bg);
-    color: var(--selection-text);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  /* Global 2px solid focus-visible ring with 2px offset on every interactive control */
+  :where(a, button, [role="button"], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
   }
 }
 
-/* 1. Hero Title / Wordmark: Massive, Sculptural, Architectural (Benchmark - Preserved) */
-.hero-wordmark {
+/* ==========================================================================
+   Typography Scale (DESIGN.md — Google Sans Flex + Oranienbaum)
+   ========================================================================== */
+
+/* Display Large: mobile 44/48/-1.1 -> desktop up to 96/100/-2.4 (sized to keep proof above fold) */
+.type-display-lg {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 850;
-  font-variation-settings: 'wght' 850, 'wdth' 125, 'opsz' 72;
-  letter-spacing: -0.04em;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -1.1px;
 }
 
-/* 2. Entity / Company / University Titles: Bold, Architectural Anchor */
-.entity-title {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 650;
-  font-variation-settings: 'wght' 650, 'wdth' 106, 'opsz' 20;
-  letter-spacing: -0.015em;
+@media (min-width: 640px) {
+  .type-display-lg {
+    font-size: 56px;
+    line-height: 60px;
+    letter-spacing: -1.4px;
+  }
 }
 
-/* 3. Section Headings: Structural, Semi-Expanded Architecture */
-.section-heading {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 680;
-  font-variation-settings: 'wght' 680, 'wdth' 108, 'opsz' 36;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+@media (min-width: 1024px) {
+  .type-display-lg {
+    font-size: 72px;
+    line-height: 76px;
+    letter-spacing: -1.8px;
+  }
 }
 
-/* 4. Metadata & Technical Badges: Ultra-Condensed, Precision Technical Spec */
-.metadata-tag {
+.type-headline-lg {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.5px;
+}
+
+@media (min-width: 640px) {
+  .type-headline-lg {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.6px;
+  }
+}
+
+.type-headline-md {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.4px;
+}
+
+/* Oranienbaum: Strictly scoped to editorial headlines & pull-quotes, Regular 400 only, no synthesis */
+.type-editorial-headline {
+  font-family: 'Oranienbaum', Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 38px;
+  letter-spacing: -0.2px;
+  font-synthesis: none;
+}
+
+@media (min-width: 640px) {
+  .type-editorial-headline {
+    font-size: 44px;
+    line-height: 50px;
+    letter-spacing: -0.3px;
+  }
+}
+
+.type-editorial-accent {
+  font-family: 'Oranienbaum', Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+  font-synthesis: none;
+}
+
+@media (min-width: 640px) {
+  .type-editorial-accent {
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: -0.2px;
+  }
+}
+
+.type-editorial-sub {
+  font-family: 'Oranienbaum', Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+  font-synthesis: none;
+}
+
+.type-title-lg {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+}
+
+.type-title-md {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.1px;
+}
+
+.type-body-lg {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0px;
+}
+
+.type-body-md {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0px;
+}
+
+.type-body-sm {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+}
+
+.type-label-lg {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+}
+
+/* label-md & label-sm: strictly non-essential micro-metadata (indices, timestamps, secondary tags) */
+.type-label-md {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+}
+
+.type-label-sm {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 11px;
-  font-weight: 550;
-  font-variation-settings: 'wght' 550, 'wdth' 75, 'opsz' 9;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.1px;
 }
 
-/* 5. Role / Job Titles: Refined Geometric Stance */
-.role-tag {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 440;
-  font-variation-settings: 'wght' 440, 'wdth' 102, 'opsz' 16;
-  letter-spacing: -0.005em;
-}
-
-/* 6. Tagline / Editorial Subtitle */
-.hero-tagline {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 430;
-  font-variation-settings: 'wght' 430, 'wdth' 102, 'opsz' 16;
-  letter-spacing: -0.008em;
-}
-
-/* 7. Numeric Callout / Tabular Data Figures */
-.numeric-callout {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 600;
-  font-variation-settings: 'wght' 600, 'wdth' 88, 'opsz' 14;
-  font-feature-settings: 'tnum' 1;
-}
-
-/* 8. Body & Essays: High-Legibility Variable Rhythm */
-.body-prose {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 400;
-  font-variation-settings: 'wght' 400, 'wdth' 100, 'opsz' 15;
-  line-height: 1.68;
-}
-
-/* 9. Emphasis / Kinetic Editorial Accent: Slanted Light */
-.editorial-slant {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 320;
-  font-style: oblique 10deg;
-  font-variation-settings: 'slnt' -10, 'wght' 320, 'wdth' 95, 'opsz' 16;
-  letter-spacing: -0.01em;
-}
-
-/* 5. Sliding Underline for Builds & Thoughts (Tight, Snappy Baseline Hug Across Multi-Line Wraps) */
-.sliding-underline {
-  display: inline;
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 calc(100% - 2px);
-  background-repeat: no-repeat;
-  background-size: 0% 1.25px;
-  transition: background-size 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-.group.is-expanded .sliding-underline,
-.sliding-underline:focus-visible {
-  background-size: 100% 1.25px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .group:hover .sliding-underline,
-  .group:focus-within .sliding-underline,
-  .sliding-underline:hover {
-    background-size: 100% 1.25px;
-  }
-}
-
-/* Fluid Sliding Highlight Effect */
-.sliding-link {
-  position: relative;
-  display: inline-block;
-  color: var(--text-primary);
+/* ==========================================================================
+   Z-0 Flat Links & Hairline Structure
+   ========================================================================== */
+.z0-link {
+  color: var(--color-accent);
   text-decoration: underline;
-  text-underline-offset: 2.5px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--duration-tactile-snap) var(--ease-tactile-snap);
+}
+
+.z0-link:hover,
+.z0-link:focus-visible,
+.group.is-expanded .z0-link {
+  text-decoration-color: currentColor;
+}
+
+.z0-link-always {
+  color: var(--color-accent);
+  text-decoration: underline;
   text-decoration-thickness: 1.25px;
-  padding: 0 2px;
-  margin: 0 -1px;
-  z-index: 1;
+  text-underline-offset: 3px;
+}
+
+.z0-wordmark-trigger {
+  color: var(--color-on-surface);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--color-outline);
+  transition: text-decoration-color var(--duration-tactile-snap) var(--ease-tactile-snap),
+              color var(--duration-tactile-snap) var(--ease-tactile-snap);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.24s cubic-bezier(0.16, 1, 0.3, 1), text-decoration-color 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.sliding-link::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0%;
-  height: 100%;
-  background-color: var(--link-invert-bg);
-  z-index: -1;
-  transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+.z0-wordmark-trigger:hover,
+.z0-wordmark-trigger.active {
+  text-decoration-color: var(--color-accent);
 }
 
-.sliding-link:focus-visible::before,
-.sliding-link.active::before {
-  width: 100%;
+.z0-hairline-top {
+  border-top: 1px solid var(--color-outline);
 }
 
-.sliding-link:focus-visible,
-.sliding-link.active {
-  color: var(--link-invert-text);
-  text-decoration-color: transparent;
+.z0-hairline-bottom {
+  border-bottom: 1px solid var(--color-outline);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .sliding-link:hover::before,
-  .group:hover .sliding-link::before {
-    width: 100%;
-  }
-
-  .sliding-link:hover,
-  .group:hover .sliding-link {
-    color: var(--link-invert-text);
-    text-decoration-color: transparent;
-  }
+.z0-meta-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--color-outline);
+  color: var(--color-on-surface-variant);
+  background-color: transparent;
 }
 
-.sliding-link:focus-visible {
-  outline: 2px solid var(--text-primary);
-  outline-offset: 3px;
+/* ==========================================================================
+   Z-1 Floating Chrome (Capped at 1 Frosted Pill for Primary Nav)
+   ========================================================================== */
+.z1-nav-pill {
+  background-color: var(--z1-chrome-bg);
+  border: 1px solid var(--color-outline);
+  border-radius: 9999px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
-/* Social Tray Pop-up: Seamless Hit Bridge, Stays Visible & Active while Approaching Icons */
+/* ==========================================================================
+   Z-2 Hardware Controls (Bevels, Subtle Gradients, 1.5px Press, 160ms Snap)
+   ========================================================================== */
+.z2-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: var(--z2-primary-bg);
+  color: var(--color-on-primary);
+  border: 1px solid var(--color-outline-strong);
+  box-shadow: var(--z2-primary-bevel);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--duration-tactile-snap) var(--ease-tactile-snap),
+              background var(--duration-tactile-snap) var(--ease-tactile-snap);
+}
+
+.z2-cta-primary:hover {
+  background: var(--z2-primary-bg-hover);
+}
+
+.z2-cta-primary:active {
+  transform: translateY(1.5px);
+}
+
+.z2-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 8px;
+  background: var(--z2-keycap-bg);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline-control);
+  box-shadow: var(--z2-keycap-bevel);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--duration-tactile-snap) var(--ease-tactile-snap),
+              background var(--duration-tactile-snap) var(--ease-tactile-snap),
+              border-color var(--duration-tactile-snap) var(--ease-tactile-snap);
+}
+
+.z2-keycap:hover {
+  background: var(--z2-keycap-bg-hover);
+  border-color: var(--color-outline-strong);
+}
+
+.z2-keycap:active {
+  transform: translateY(1.5px);
+}
+
+/* Z-2 Recessed Hardware Theme Toggle */
+.z2-theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 9999px;
+  touch-action: manipulation;
+}
+
+.z2-theme-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 52px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline-control);
+  box-shadow: var(--z2-well-shadow);
+  transition: border-color var(--duration-tactile-snap) var(--ease-tactile-snap);
+}
+
+.z2-theme-toggle:hover .z2-theme-track {
+  border-color: var(--color-outline-strong);
+}
+
+.z2-theme-thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--z2-keycap-bg);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline-control);
+  box-shadow: var(--z2-keycap-bevel);
+  transform: translateX(0);
+  transition: transform var(--duration-tactile-snap) var(--ease-tactile-snap);
+}
+
+[data-theme="dark"] .z2-theme-thumb {
+  transform: translateX(24px);
+}
+
+.z2-theme-toggle:active .z2-theme-thumb {
+  transform: translateX(0) translateY(1.5px);
+}
+
+[data-theme="dark"] .z2-theme-toggle:active .z2-theme-thumb {
+  transform: translateX(24px) translateY(1.5px);
+}
+
+/* ==========================================================================
+   Social Tray & Unboxed Expandable Drawer
+   ========================================================================== */
 .wordmark-social-tray {
   position: absolute;
-  top: calc(100% - 4px);
+  top: calc(100% - 2px);
   left: 0;
-  padding-top: 8px; /* Hit area bridge connecting trigger to popup with zero dead gap */
-  transform: translateY(-4px) scale(0.96);
+  padding-top: 8px;
+  transform: translateY(-4px);
   transform-origin: top left;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  z-index: 50;
-  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 40;
+  transition: opacity var(--duration-tactile-snap) var(--ease-tactile-snap),
+              transform var(--duration-spatial-spring) var(--ease-spatial-spring);
 }
 
 .wordmark-social-tray::before {
@@ -233,7 +584,7 @@
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
-  transform: translateY(0) scale(1) !important;
+  transform: translateY(0) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -241,28 +592,35 @@
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
-    transform: translateY(0) scale(1) !important;
+    transform: translateY(0) !important;
   }
+}
+
+.z2-tray-well {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-control);
+  box-shadow: var(--z2-well-shadow);
+  white-space: nowrap;
 }
 
 /* Unboxed Expandable Drawer Transition */
 .expandable-drawer {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+  transition: grid-template-rows var(--duration-spatial-spring) var(--ease-spatial-spring),
+              opacity var(--duration-tactile-snap) var(--ease-tactile-snap);
   opacity: 0;
-}
-
-.expand-trigger:focus-visible {
-  outline: 2px solid var(--text-primary);
-  outline-offset: 3px;
 }
 
 .group.is-expanded .expand-chevron-icon {
   transform: rotate(180deg);
 }
 
-/* Expand smoothly on hover for desktop */
 @media (hover: hover) and (pointer: fine) {
   .group:hover .expandable-drawer {
     grid-template-rows: 1fr;
@@ -274,7 +632,6 @@
   }
 }
 
-/* Universal Click/Tap Pinning & Toggle (.is-expanded works cross-device without redirect) */
 .group.is-expanded .expandable-drawer {
   grid-template-rows: 1fr !important;
   opacity: 1 !important;
@@ -284,18 +641,48 @@
   overflow: hidden;
 }
 
+/* ==========================================================================
+   Explicit Empty, Loading, and Error States (Apple HIG Ergonomics)
+   ========================================================================== */
+.hw-state-empty,
+.hw-state-loading,
+.hw-state-error {
+  border-top: 1px solid var(--color-outline);
+  border-bottom: 1px solid var(--color-outline);
+  padding: 24px 0;
+}
+
+.hw-status-badge-error {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border: 1px solid var(--color-error);
+}
+
+/* ==========================================================================
+   Reduced Motion (Disable spring overshoot, shape morphs & keycap travel)
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  body,
-  .sliding-underline,
-  .sliding-link,
-  .sliding-link::before,
-  .wordmark-social-tray,
-  .expandable-drawer,
-  .expand-chevron-icon {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 
+  .z2-cta-primary:active,
+  .z2-keycap:active,
+  .z2-theme-toggle:active .z2-theme-thumb,
   .wordmark-social-tray {
-    transform: none;
+    transform: none !important;
+  }
+
+  [data-theme="dark"] .z2-theme-toggle:active .z2-theme-thumb {
+    transform: translateX(24px) !important;
   }
 }

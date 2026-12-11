@@ -1,6 +1,8 @@
 ---
 import '../../index.css';
 import { thoughts } from '../../data/thoughts';
+import ThemeHead from '../../components/ThemeHead.astro';
+import FloatingNav from '../../components/FloatingNav.astro';
 
 export const prerender = true;
 
@@ -44,18 +46,12 @@ const currentYear = new Date().getFullYear();
     <meta name="twitter:creator" content="@franklynical" />
     <meta name="twitter:title" content="thoughts · jasson franklyn wang" />
     <meta
-      name="twitter:description"
+      property="twitter:description"
       content="Written perspectives on product management, agentic engineering, and modern software craft by Jasson Franklyn Wang."
     />
     <meta name="twitter:image" content="https://franklyn.page/og-image.svg" />
 
-    <!-- Google Sans Flex Full Multi-Axis Variable Delivery -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@6..144,-10..0,25..151,100..1000&display=swap"
-    />
+    <ThemeHead />
 
     <!-- Schema.org CollectionPage JSON-LD -->
     <script type="application/ld+json" is:inline>
@@ -76,75 +72,83 @@ const currentYear = new Date().getFullYear();
     }
     </script>
   </head>
-  <body class="antialiased body-prose">
-    <main class="min-h-screen px-6 sm:px-10 pt-10 sm:pt-14 md:pt-16 pb-16 sm:pb-24 flex flex-col justify-between">
-      <article class="max-w-2xl md:max-w-3xl mx-auto w-full space-y-12 sm:space-y-14 text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] leading-[1.65]">
-        
-        <!-- Navigation Back (Static Typography, No Sliding Underline) -->
+  <body class="type-body-lg">
+    <FloatingNav active="thoughts" />
+    <main class="min-h-screen px-6 sm:px-8 pt-20 sm:pt-24 pb-16 flex flex-col justify-between">
+      <article class="max-w-3xl mx-auto w-full space-y-10">
+        <!-- Navigation Back -->
         <nav aria-label="Back to launchpad">
           <a
             href="/"
-            class="min-w-6 min-h-6 py-0.5 text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5"
+            class="z0-link type-body-md min-h-[44px] inline-flex items-center gap-1.5"
           >
             ← back to launchpad
           </a>
         </nav>
 
         <!-- Header -->
-        <header class="space-y-2">
-          <h1 class="section-heading text-3xl sm:text-4xl md:text-5xl tracking-tight text-[var(--text-primary)]">
+        <header class="space-y-2 pb-6 z0-hairline-bottom">
+          <h1 class="type-headline-lg text-[var(--color-on-surface)]">
             My Thoughts
           </h1>
-          <p class="editorial-slant text-sm sm:text-base text-[var(--text-secondary)]">
+          <p class="type-editorial-sub text-[var(--color-on-surface-variant)]">
             (experience, public phenomenon, etc)
           </p>
         </header>
 
-        <!-- Thoughts Directory Linking to Individual Entries -->
-        <section class="space-y-8 sm:space-y-10">
-          {thoughts.map((thought) => (
-            <article class="space-y-2.5 pt-1">
-              <div class="group block space-y-2">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6">
-                  <h2 class="text-xl sm:text-2xl font-medium text-[var(--text-primary)] min-w-0">
-                    <a
-                      href={`/thoughts/${thought.slug}`}
-                      class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
-                    >
-                      <span>{thought.title}</span>
-                      <span class="inline-block text-base text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
-                        ↗
-                      </span>
-                    </a>
-                  </h2>
-                  <div class="flex items-center gap-2 text-xs shrink-0 whitespace-nowrap pt-0.5 sm:pt-0">
-                    <span class="metadata-tag text-[var(--text-secondary)] shrink-0">{thought.category} · {thought.date}</span>
-                    <span class="text-[var(--text-secondary)] opacity-40">·</span>
-                    <span class="metadata-tag text-[var(--text-secondary)] opacity-80 shrink-0">{thought.readTime}</span>
+        <!-- Thoughts Directory (Borderless Z-0 Hairline Feed) -->
+        {thoughts.length > 0 ? (
+          <section aria-label="Essay list" class="divide-y divide-[var(--color-outline)]">
+            {thoughts.map((thought) => (
+              <article class="py-6 first:pt-0">
+                <div class="group block space-y-2">
+                  <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
+                    <h2 class="type-title-lg min-w-0">
+                      <a
+                        href={`/thoughts/${thought.slug}`}
+                        class="z0-link min-h-[44px] inline-flex items-center gap-1.5"
+                      >
+                        <span>{thought.title}</span>
+                        <span class="inline-block select-none" aria-hidden="true">
+                          ↗
+                        </span>
+                      </a>
+                    </h2>
+                    <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                      <span class="type-label-md text-[var(--color-on-surface-variant)]">{thought.category} · {thought.date}</span>
+                      <span class="text-[var(--color-on-surface-variant)]" aria-hidden="true">·</span>
+                      <span class="type-label-md text-[var(--color-on-surface-variant)]">{thought.readTime}</span>
+                    </div>
                   </div>
-                </div>
 
-                <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20">
-                  {thought.summary}
-                </p>
-              </div>
-            </article>
-          ))}
-        </section>
+                  <p class="type-body-md text-[var(--color-on-surface-variant)] pl-3 border-l border-[var(--color-outline)]">
+                    {thought.summary}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </section>
+        ) : (
+          <section class="hw-state-empty" role="status" aria-live="polite">
+            <p class="type-body-md text-[var(--color-on-surface-variant)]">
+              No essays published yet.
+            </p>
+          </section>
+        )}
 
         <!-- In-Article Bottom Navigation -->
-        <nav aria-label="Bottom navigation" class="pt-8 border-t border-black/10 dark:border-white/15">
+        <nav aria-label="Bottom navigation" class="pt-6 z0-hairline-top">
           <a
             href="/"
-            class="min-w-6 min-h-6 py-0.5 text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5"
+            class="z0-link type-body-md min-h-[44px] inline-flex items-center gap-1.5"
           >
             ← back to launchpad
           </a>
         </nav>
       </article>
 
-      <footer class="max-w-2xl md:max-w-3xl mx-auto w-full pt-14 sm:pt-20 text-xs text-[var(--text-secondary)] select-none">
-        <p class="metadata-tag">the frank&apos;s launchpad · {currentYear}</p>
+      <footer class="max-w-3xl mx-auto w-full pt-12 mt-12 z0-hairline-top text-[var(--color-on-surface-variant)] select-none">
+        <p class="type-label-md">the frank&apos;s launchpad · {currentYear}</p>
       </footer>
     </main>
   </body>
