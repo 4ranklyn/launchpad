@@ -12,19 +12,6 @@ const currentYear = new Date().getFullYear();
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script is:inline>
-      (function() {
-        try {
-          var _f = window.fetch;
-          Object.defineProperty(window, 'fetch', {
-            get: function() { return _f; },
-            set: function(val) { _f = val; },
-            configurable: true,
-            enumerable: true
-          });
-        } catch (_) {}
-      })();
-    </script>
     <title>jasson franklyn wang (personal site launchpad)</title>
     <meta
       name="description"

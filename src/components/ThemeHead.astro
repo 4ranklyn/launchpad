@@ -17,6 +17,18 @@
 <script is:inline>
   (function() {
     try {
+      var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+      if (desc && desc.get && !desc.set && desc.configurable) {
+        var currentFetch = window.fetch;
+        Object.defineProperty(window, 'fetch', {
+          value: currentFetch,
+          writable: true,
+          configurable: true,
+          enumerable: desc.enumerable !== false,
+        });
+      }
+    } catch (_) {}
+    try {
       var stored = window.localStorage.getItem('launchpad_theme');
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       var theme = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'light');
