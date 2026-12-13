@@ -129,17 +129,21 @@
   background-position: 0 calc(100% - 2px);
   background-repeat: no-repeat;
   background-size: 0% 1.25px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background-size 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
 .group.is-expanded .sliding-underline,
-.sliding-underline:focus-visible {
+.sliding-underline:focus-visible,
+.sliding-underline:active,
+a.group:active .sliding-underline {
   background-size: 100% 1.25px;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
   .group:hover .sliding-underline,
   .group:focus-within .sliding-underline,
   .sliding-underline:hover {
@@ -176,17 +180,19 @@
 }
 
 .sliding-link:focus-visible::before,
+.sliding-link:active::before,
 .sliding-link.active::before {
   width: 100%;
 }
 
 .sliding-link:focus-visible,
+.sliding-link:active,
 .sliding-link.active {
   color: var(--link-invert-text);
   text-decoration-color: transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
   .sliding-link:hover::before,
   .group:hover .sliding-link::before {
     width: 100%;
@@ -216,7 +222,7 @@
   visibility: hidden;
   pointer-events: none;
   z-index: 50;
-  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.24s;
 }
 
 .wordmark-social-tray::before {
@@ -234,14 +240,16 @@
   visibility: visible !important;
   pointer-events: auto !important;
   transform: translateY(0) scale(1) !important;
+  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
   .group:hover .wordmark-social-tray:not([inert]) {
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
     transform: translateY(0) scale(1) !important;
+    transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
   }
 }
 
@@ -251,6 +259,11 @@
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
   opacity: 0;
+}
+
+.expand-trigger {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .expand-trigger:focus-visible {
@@ -263,7 +276,7 @@
 }
 
 /* Expand smoothly on hover for desktop */
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
   .group:hover .expandable-drawer {
     grid-template-rows: 1fr;
     opacity: 1;
@@ -292,7 +305,7 @@
   .wordmark-social-tray,
   .expandable-drawer,
   .expand-chevron-icon {
-    transition: none;
+    transition: none !important;
   }
 
   .wordmark-social-tray {

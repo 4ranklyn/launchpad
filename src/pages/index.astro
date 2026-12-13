@@ -1207,15 +1207,40 @@ const currentYear = new Date().getFullYear();
           setOpen(false);
         };
 
-        // Desktop mouse hover
-        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          anchor.addEventListener('mouseenter', openBar);
-          anchor.addEventListener('mouseleave', closeBar);
-        }
+        // Desktop mouse/pen hover (works reliably across hybrid/touch-capable desktops and previews)
+        anchor.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'touch') {
+            openBar();
+          }
+        });
+        anchor.addEventListener('pointerleave', (e) => {
+          if (e.pointerType !== 'touch') {
+            closeBar();
+          }
+        });
 
         // Fast response touch / click toggle:
         // On touch screens, pointerup fires reliably on the first physical tap without waiting for 300ms click delay
         let touchHandled = false;
+        let touchHandledTimer: number | undefined;
+        let pointerDownInAnchor = false;
+        let pointerDownResetTimer: number | undefined;
+
+        anchor.addEventListener('pointerdown', () => {
+          pointerDownInAnchor = true;
+          window.clearTimeout(pointerDownResetTimer);
+        });
+
+        const clearPointerDownInAnchor = () => {
+          window.clearTimeout(pointerDownResetTimer);
+          pointerDownResetTimer = window.setTimeout(() => {
+            pointerDownInAnchor = false;
+          }, 0);
+        };
+
+        document.addEventListener('pointerup', clearPointerDownInAnchor);
+        document.addEventListener('pointercancel', clearPointerDownInAnchor);
+
         trigger.addEventListener('pointerup', (e) => {
           if (e.pointerType === 'touch') {
             const selection = window.getSelection();
@@ -1224,7 +1249,8 @@ const currentYear = new Date().getFullYear();
             e.stopPropagation();
             touchHandled = true;
             setOpen(!isOpen);
-            setTimeout(() => { touchHandled = false; }, 350);
+            window.clearTimeout(touchHandledTimer);
+            touchHandledTimer = window.setTimeout(() => { touchHandled = false; }, 350);
           }
         });
 
@@ -1258,6 +1284,7 @@ const currentYear = new Date().getFullYear();
         anchor.addEventListener('focusout', (e) => {
           if (!isOpen) return;
           const nextFocused = e.relatedTarget as Node | null;
+          if (!nextFocused && pointerDownInAnchor) return;
           if (!nextFocused || !anchor.contains(nextFocused)) {
             setOpen(false);
           }
