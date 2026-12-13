@@ -129,13 +129,17 @@
   background-position: 0 calc(100% - 2px);
   background-repeat: no-repeat;
   background-size: 0% 1.25px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background-size 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
 .group.is-expanded .sliding-underline,
-.sliding-underline:focus-visible {
+.sliding-underline:focus-visible,
+.sliding-underline:active,
+a.group:active .sliding-underline {
   background-size: 100% 1.25px;
 }
 
@@ -176,11 +180,13 @@
 }
 
 .sliding-link:focus-visible::before,
+.sliding-link:active::before,
 .sliding-link.active::before {
   width: 100%;
 }
 
 .sliding-link:focus-visible,
+.sliding-link:active,
 .sliding-link.active {
   color: var(--link-invert-text);
   text-decoration-color: transparent;
@@ -253,6 +259,11 @@
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
   opacity: 0;
+}
+
+.expand-trigger {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .expand-trigger:focus-visible {
