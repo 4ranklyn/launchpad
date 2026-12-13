@@ -1207,11 +1207,17 @@ const currentYear = new Date().getFullYear();
           setOpen(false);
         };
 
-        // Desktop mouse hover
-        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          anchor.addEventListener('mouseenter', openBar);
-          anchor.addEventListener('mouseleave', closeBar);
-        }
+        // Desktop mouse/pen hover (works reliably across hybrid/touch-capable desktops and previews)
+        anchor.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'touch') {
+            openBar();
+          }
+        });
+        anchor.addEventListener('pointerleave', (e) => {
+          if (e.pointerType !== 'touch') {
+            closeBar();
+          }
+        });
 
         // Fast response touch / click toggle:
         // On touch screens, pointerup fires reliably on the first physical tap without waiting for 300ms click delay
