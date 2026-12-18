@@ -210,54 +210,90 @@ a.group:active .sliding-underline {
   outline-offset: 3px;
 }
 
-/* Social Tray Pop-up: Seamless Hit Bridge, Stays Visible & Active while Approaching Icons */
-.wordmark-social-tray {
-  position: absolute;
-  top: calc(100% - 4px);
-  left: 0;
-  padding-top: 8px; /* Hit area bridge connecting trigger to popup with zero dead gap */
-  transform: translateY(-4px) scale(0.96);
-  transform-origin: top left;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  z-index: 50;
-  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.24s;
-}
-
-.wordmark-social-tray::before {
-  content: '';
-  position: absolute;
-  top: -12px;
-  left: 0;
-  right: 0;
-  height: 12px;
-}
-
-.wordmark-social-tray.is-open,
-.wordmark-social-tray:focus-within {
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-  transform: translateY(0) scale(1) !important;
-  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
-}
-
-@media (any-hover: hover) {
-  .group:hover .wordmark-social-tray:not([inert]) {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translateY(0) scale(1) !important;
-    transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+@layer components {
+  /* Expandable Cue (+ rotates cleanly into × / collapses) */
+  .expand-cue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1;
+    color: var(--text-secondary);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s ease, opacity 0.18s ease;
+    opacity: 0.7;
+    user-select: none;
   }
+}
+
+.group:hover .expand-cue,
+.group.is-expanded .expand-cue {
+  color: var(--text-primary);
+  opacity: 1;
+}
+
+.group.is-expanded .expand-cue {
+  transform: rotate(45deg);
+}
+
+/* Mode Toggle Segmented Pill (human / raw .md) */
+.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent);
+  background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+}
+
+.mode-toggle-btn {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 560;
+  font-variation-settings: 'wght' 560, 'wdth' 85, 'opsz' 10;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  min-height: 24px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.mode-toggle-btn:hover {
+  color: var(--text-primary);
+}
+
+.mode-toggle-btn[aria-pressed='true'] {
+  background-color: var(--link-invert-bg);
+  color: var(--link-invert-text);
+}
+
+.mode-toggle-btn:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/* Raw Markdown Manifest Surface */
+.raw-md-pre {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.84rem;
+  line-height: 1.72;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-primary);
 }
 
 /* Unboxed Expandable Drawer Transition */
 .expandable-drawer {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+  visibility: hidden;
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0s linear 0.28s;
   opacity: 0;
 }
 
@@ -271,19 +307,13 @@ a.group:active .sliding-underline {
   outline-offset: 3px;
 }
 
-.group.is-expanded .expand-chevron-icon {
-  transform: rotate(180deg);
-}
-
-/* Expand smoothly on hover for desktop */
+/* Expand smoothly on hover for desktop (opt-out with data-click-only for large archive drawers) */
 @media (any-hover: hover) {
-  .group:hover .expandable-drawer {
+  .group:not([data-click-only]):hover .expandable-drawer {
     grid-template-rows: 1fr;
     opacity: 1;
-  }
-
-  .group:hover .expand-chevron-icon {
-    transform: rotate(180deg);
+    visibility: visible;
+    transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0s linear 0s;
   }
 }
 
@@ -291,6 +321,8 @@ a.group:active .sliding-underline {
 .group.is-expanded .expandable-drawer {
   grid-template-rows: 1fr !important;
   opacity: 1 !important;
+  visibility: visible !important;
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0s linear 0s;
 }
 
 .expandable-drawer-inner {
@@ -302,13 +334,9 @@ a.group:active .sliding-underline {
   .sliding-underline,
   .sliding-link,
   .sliding-link::before,
-  .wordmark-social-tray,
   .expandable-drawer,
-  .expand-chevron-icon {
+  .expand-cue,
+  .mode-toggle-btn {
     transition: none !important;
-  }
-
-  .wordmark-social-tray {
-    transform: none;
   }
 }

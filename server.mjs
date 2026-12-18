@@ -25,7 +25,8 @@ app.use((req, res, next) => {
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: https:",
       "connect-src 'self' https:",
-      "frame-ancestors 'self' https://*.run.app https://*.google.com https://*.aistudio.google.com",
+      "object-src 'none'",
+      "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
     ].join('; ')
@@ -36,7 +37,9 @@ app.use((req, res, next) => {
   );
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   next();
 });
 
