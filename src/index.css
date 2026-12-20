@@ -237,57 +237,6 @@ a.group:active .sliding-underline {
   transform: rotate(45deg);
 }
 
-/* Mode Toggle Segmented Pill (human / raw .md) */
-.mode-toggle {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px;
-  border-radius: 9999px;
-  border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent);
-  background: color-mix(in srgb, var(--text-primary) 4%, transparent);
-}
-
-.mode-toggle-btn {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 11px;
-  font-weight: 560;
-  font-variation-settings: 'wght' 560, 'wdth' 85, 'opsz' 10;
-  letter-spacing: 0.08em;
-  text-transform: lowercase;
-  min-height: 24px;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  color: var(--text-secondary);
-  background: transparent;
-  cursor: pointer;
-  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  white-space: nowrap;
-}
-
-.mode-toggle-btn:hover {
-  color: var(--text-primary);
-}
-
-.mode-toggle-btn[aria-pressed='true'] {
-  background-color: var(--link-invert-bg);
-  color: var(--link-invert-text);
-}
-
-.mode-toggle-btn:focus-visible {
-  outline: 2px solid var(--text-primary);
-  outline-offset: 2px;
-}
-
-/* Raw Markdown Manifest Surface */
-.raw-md-pre {
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
-  font-size: 0.84rem;
-  line-height: 1.72;
-  white-space: pre-wrap;
-  word-break: break-word;
-  color: var(--text-primary);
-}
-
 /* Unboxed Expandable Drawer Transition */
 .expandable-drawer {
   display: grid;
@@ -335,8 +284,7 @@ a.group:active .sliding-underline {
   .sliding-link,
   .sliding-link::before,
   .expandable-drawer,
-  .expand-cue,
-  .mode-toggle-btn {
+  .expand-cue {
     transition: none !important;
   }
 }

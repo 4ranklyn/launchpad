@@ -1,14 +1,10 @@
 ---
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import '../index.css';
 import FetchPatch from '../components/FetchPatch.astro';
 
 export const prerender = true;
 
 const currentYear = new Date().getFullYear();
-const rawManifest = readFileSync(join(process.cwd(), 'public', 'llms-full.txt'), 'utf-8').trim();
-const rawManifestKb = (Buffer.byteLength(rawManifest, 'utf-8') / 1024).toFixed(1);
 ---
 <!doctype html>
 <html lang="en">
@@ -284,43 +280,21 @@ const rawManifestKb = (Buffer.byteLength(rawManifest, 'utf-8') / 1024).toFixed(1
   <body class="antialiased body-prose">
     <main class="min-h-screen px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24 flex flex-col justify-between">
       <div class="max-w-2xl md:max-w-3xl mx-auto w-full">
-        <!-- TOP BAR: GREETING & TWO-LAYER MODE TOGGLE (HUMAN / RAW .MD) -->
-        <div class="flex items-center justify-between gap-4 pb-6 sm:pb-8">
-          <p id="top-bar-label" class="editorial-slant text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+        <div class="pb-6 sm:pb-8">
+          <p class="editorial-slant text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
             hello, i am
           </p>
-
-          <div class="mode-toggle" role="group" aria-label="View mode">
-            <button
-              id="mode-btn-human"
-              type="button"
-              class="mode-toggle-btn"
-              aria-pressed="true"
-            >
-              human
-            </button>
-            <button
-              id="mode-btn-raw"
-              type="button"
-              class="mode-toggle-btn"
-              aria-pressed="false"
-              title="Toggle raw llms-full.txt manifest (shortcut: m)"
-            >
-              raw .md
-            </button>
-          </div>
         </div>
 
-        <!-- LAYER 1 (HUMAN): EDITORIAL LAUNCHPAD -->
-        <article id="human-view" class="w-full space-y-14 sm:space-y-16 text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] leading-[1.65]">
+        <article class="w-full space-y-14 sm:space-y-16 text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] leading-[1.65]">
 
           <!-- STOP 1: WORDMARK, HOOK & VISIBLE LINKS -->
           <header id="overview" class="space-y-6 sm:space-y-7">
-            <h1 class="hero-wordmark select-text text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] leading-[1.08] lowercase text-[var(--text-primary)] m-0">
+            <h1 class="hero-wordmark select-text text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] leading-[1.08] lowercase text-[var(--text-primary)]">
               jasson franklyn wang
             </h1>
 
-            <p class="hero-tagline text-sm sm:text-base text-zinc-500 dark:text-zinc-300 leading-relaxed">
+            <p class="hero-tagline pt-2 sm:pt-3 text-sm sm:text-base text-zinc-500 dark:text-zinc-300 leading-relaxed">
               agentic builder, product manager, emerging creator.
               <span class="block mt-3">
                 currently exploring harness engineering and integrating it while i am kickstarting my product management career. AI-savvy, with published thesis touching on image captioning. look through patterns most miss, and build through it. resilient, fairly online, well-cultured, always enforcing goodwill.
@@ -969,152 +943,16 @@ const rawManifestKb = (Buffer.byteLength(rawManifest, 'utf-8') / 1024).toFixed(1
             </div>
           </section>
         </article>
-
-        <!-- LAYER 2 (MACHINE / RAW .MD): LIVE BUILD-TIME LLMS-FULL.TXT MANIFEST -->
-        <section id="raw-md-view" aria-label="Raw Markdown Manifest" class="w-full space-y-5" hidden>
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-black/10 dark:border-white/15">
-            <div class="flex items-center gap-2.5">
-              <span class="metadata-tag text-[var(--text-primary)]">llms-full.txt</span>
-              <span class="text-[var(--text-secondary)] opacity-35 select-none">·</span>
-              <span class="metadata-tag text-[var(--text-secondary)]">{rawManifestKb} KB</span>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 text-xs">
-              <button
-                id="copy-raw-md"
-                type="button"
-                class="metadata-tag text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-              >
-                copy
-              </button>
-              <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
-              <a
-                href="/llms-full.txt"
-                download="jasson-franklyn-wang.md"
-                class="metadata-tag text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-              >
-                download .md
-              </a>
-              <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
-              <a
-                href="/llms.txt"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="metadata-tag text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-              >
-                llms.txt ↗
-              </a>
-              <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
-              <a
-                href="/.well-known/ard.json"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="metadata-tag text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-              >
-                ard.json ↗
-              </a>
-            </div>
-          </div>
-
-          <div class="rounded-lg border border-black/10 dark:border-white/15 bg-black/[0.025] dark:bg-white/[0.03] p-4 sm:p-6 overflow-x-auto">
-            <pre id="raw-md-content" class="raw-md-pre m-0">{rawManifest}</pre>
-          </div>
-
-          <div class="pt-1">
-            <button
-              id="back-to-human"
-              type="button"
-              class="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-            >
-              ← back to human view
-            </button>
-          </div>
-        </section>
       </div>
 
-      <footer class="max-w-2xl md:max-w-3xl mx-auto w-full pt-14 sm:pt-20 text-xs text-[var(--text-secondary)] select-none flex flex-wrap items-center justify-between gap-2">
+      <footer class="max-w-2xl md:max-w-3xl mx-auto w-full pt-14 sm:pt-20 text-xs text-[var(--text-secondary)] select-none">
         <p class="metadata-tag">the frank&apos;s launchpad · {currentYear}</p>
-        <p class="metadata-tag">press m to flip human / raw .md</p>
       </footer>
     </main>
 
-    <!-- Client Script: Two-Layer Mode Toggle & Cross-Device Predictable Drawer Expansion -->
+    <!-- Client Script: Cross-Device Predictable Drawer Expansion -->
     <script>
-      // 1. Two-Layer Mode Toggle (human <-> raw .md)
-      const humanView = document.getElementById('human-view');
-      const rawView = document.getElementById('raw-md-view');
-      const btnHuman = document.getElementById('mode-btn-human');
-      const btnRaw = document.getElementById('mode-btn-raw');
-      const topLabel = document.getElementById('top-bar-label');
-      const backToHuman = document.getElementById('back-to-human');
-      const copyBtn = document.getElementById('copy-raw-md');
-      const rawContent = document.getElementById('raw-md-content');
-
-      let currentMode: 'human' | 'raw' = 'human';
-
-      const setMode = (mode: 'human' | 'raw', updateUrl = true) => {
-        currentMode = mode;
-        const isRaw = mode === 'raw';
-
-        if (humanView) humanView.hidden = isRaw;
-        if (rawView) rawView.hidden = !isRaw;
-        if (btnHuman) btnHuman.setAttribute('aria-pressed', String(!isRaw));
-        if (btnRaw) btnRaw.setAttribute('aria-pressed', String(isRaw));
-        if (topLabel) topLabel.textContent = isRaw ? 'agent-readable source' : 'hello, i am';
-
-        if (updateUrl) {
-          const url = new URL(window.location.href);
-          if (isRaw) {
-            url.searchParams.set('mode', 'raw');
-          } else {
-            url.searchParams.delete('mode');
-          }
-          window.history.replaceState({}, '', url.toString());
-        }
-      };
-
-      // Initialize from ?mode=raw or #raw
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('mode') === 'raw' || window.location.hash === '#raw') {
-        setMode('raw', false);
-      }
-
-      btnHuman?.addEventListener('click', () => setMode('human'));
-      btnRaw?.addEventListener('click', () => setMode('raw'));
-      backToHuman?.addEventListener('click', () => {
-        setMode('human');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      // Keyboard shortcut: press 'm' to flip human / raw .md
-      document.addEventListener('keydown', (e) => {
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
-        const tag = (e.target as HTMLElement | null)?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement | null)?.isContentEditable) return;
-        if (e.key === 'm' || e.key === 'M') {
-          setMode(currentMode === 'human' ? 'raw' : 'human');
-        }
-      });
-
-      // Copy raw markdown button
-      if (copyBtn && rawContent) {
-        copyBtn.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(rawContent.textContent || '');
-            copyBtn.textContent = 'copied';
-            window.setTimeout(() => {
-              copyBtn.textContent = 'copy';
-            }, 1600);
-          } catch (_) {
-            copyBtn.textContent = 'failed';
-            window.setTimeout(() => {
-              copyBtn.textContent = 'copy';
-            }, 1600);
-          }
-        });
-      }
-
-      // 2. Universal Click / Tap / Keyboard Expansion without redirect collision
+      // Universal Click / Tap / Keyboard Expansion without redirect collision
       const expandableItems = document.querySelectorAll<HTMLElement>('[data-expandable]');
       const toggleItem = (item: HTMLElement) => {
         const expanded = item.classList.toggle('is-expanded');
