@@ -51,12 +51,14 @@ const currentYear = new Date().getFullYear();
     />
     <meta name="twitter:image" content="https://franklyn.page/og-image.svg" />
 
-    <!-- Google Sans Flex Full Multi-Axis Variable Delivery -->
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Google Sans Flex & Oranienbaum (Exposed Frame v3 Typography) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@6..144,-10..0,25..151,100..1000&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@6..144,-10..0,25..151,100..1000&family=Oranienbaum&display=swap"
     />
 
     <!-- Schema.org CollectionPage JSON-LD -->
@@ -78,75 +80,80 @@ const currentYear = new Date().getFullYear();
     }
     </script>
   </head>
-  <body class="antialiased body-prose">
-    <main class="min-h-screen px-6 sm:px-10 pt-10 sm:pt-14 md:pt-16 pb-16 sm:pb-24 flex flex-col justify-between">
-      <article class="max-w-2xl md:max-w-3xl mx-auto w-full space-y-12 sm:space-y-14 text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] leading-[1.65]">
+  <body class="antialiased ef-body-lg">
+    <main class="min-h-screen px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24 flex flex-col justify-between">
+      <article class="max-w-2xl md:max-w-3xl mx-auto w-full space-y-10">
         
-        <!-- Navigation Back (Static Typography, No Sliding Underline) -->
-        <nav aria-label="Back to launchpad">
+        <!-- Navigation Back -->
+        <nav aria-label="Back to launchpad" class="pb-4 border-b border-[var(--outline)]">
           <a
             href="/"
-            class="min-w-6 min-h-6 py-0.5 text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5"
+            class="ef-link ef-label-lg min-h-[44px] inline-flex items-center gap-1.5"
           >
-            ← back to launchpad
+            ← Back to launchpad
           </a>
         </nav>
 
         <!-- Header -->
         <header class="space-y-2">
-          <h1 class="section-heading text-3xl sm:text-4xl md:text-5xl tracking-tight text-[var(--text-primary)]">
+          <h1 class="ef-headline-lg text-[32px] sm:text-[44px] leading-[38px] sm:leading-[48px] tracking-[-0.8px]">
             My Thoughts
           </h1>
-          <p class="editorial-slant text-sm sm:text-base text-[var(--text-secondary)]">
+          <p class="ef-editorial text-[20px] sm:text-[24px] leading-[28px] text-[var(--on-surface-variant)]">
             (experience, public phenomenon, etc)
           </p>
         </header>
 
         <!-- Thoughts Directory Linking to Individual Entries -->
-        <section class="space-y-8 sm:space-y-10">
-          {thoughts.map((thought) => (
-            <article class="space-y-2.5 pt-1">
-              <div class="group block space-y-2">
+        <section class="border-t border-[var(--outline)]">
+          {thoughts.length === 0 ? (
+            <div class="py-10 border-b border-[var(--outline)] space-y-2">
+              <p class="ef-title-md">No thoughts published yet.</p>
+              <p class="ef-body-md text-[var(--on-surface-variant)]">
+                Check back soon or return to the main launchpad.
+              </p>
+            </div>
+          ) : (
+            thoughts.map((thought) => (
+              <article class="group py-5 border-b border-[var(--outline)] space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6">
-                  <h2 class="text-xl sm:text-2xl font-medium text-[var(--text-primary)] min-w-0">
+                  <h2 class="ef-title-lg min-w-0">
                     <a
                       href={`/thoughts/${thought.slug}`}
-                      class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                      class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
                     >
                       <span>{thought.title}</span>
-                      <span class="inline-block text-base text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-hover:translate-x-0.5 transition-transform duration-200 select-none">
-                        →
-                      </span>
+                      <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">→</span>
                     </a>
                   </h2>
-                  <div class="flex items-center gap-2 text-xs shrink-0 whitespace-nowrap pt-0.5 sm:pt-0">
-                    <span class="metadata-tag text-[var(--text-secondary)] shrink-0">{thought.category} · {thought.date}</span>
-                    <span class="text-[var(--text-secondary)] opacity-40">·</span>
-                    <span class="metadata-tag text-[var(--text-secondary)] opacity-80 shrink-0">{thought.readTime}</span>
+                  <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                    <span class="ef-label-md text-[var(--on-surface-variant)]">{thought.category} · {thought.date}</span>
+                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                    <span class="ef-label-md text-[var(--on-surface-variant)]">{thought.readTime}</span>
                   </div>
                 </div>
 
-                <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20">
+                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline)]">
                   {thought.summary}
                 </p>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))
+          )}
         </section>
 
         <!-- In-Article Bottom Navigation -->
-        <nav aria-label="Bottom navigation" class="pt-8 border-t border-black/10 dark:border-white/15">
+        <nav aria-label="Bottom navigation" class="pt-4">
           <a
             href="/"
-            class="min-w-6 min-h-6 py-0.5 text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5"
+            class="ef-btn ef-btn-secondary"
           >
-            ← back to launchpad
+            ← Back to launchpad
           </a>
         </nav>
       </article>
 
-      <footer class="max-w-2xl md:max-w-3xl mx-auto w-full pt-14 sm:pt-20 text-xs text-[var(--text-secondary)] select-none">
-        <p class="metadata-tag">the frank&apos;s launchpad · {currentYear}</p>
+      <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] text-[var(--on-surface-variant)] select-none">
+        <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
       </footer>
     </main>
   </body>

@@ -1,240 +1,421 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Exposed Frame v3 — Design Tokens & Primitives
+   Yeezus minimalism (Z-0) + Apple HIG (ergonomics) + Material 3 Expressive (Z-2)
+   ========================================================================== */
+
 :root {
-  --bg-primary: #ffffff;
-  --text-primary: #111827;
-  --text-secondary: #52525b; /* Contrast ratio 6.8:1 on #ffffff - exceeds WCAG AAA 4.5:1 */
-  --link-invert-bg: #111827;
-  --link-invert-text: #ffffff;
-  --selection-bg: #111827;
-  --selection-text: #ffffff;
+  /* Shared brand & semantic tokens */
+  --primary: #FFCC00;
+  --on-primary: #0A0A0A;
+  --error: #BA1A1A;
+  --on-error: #FFFFFF;
+  --success: #15803D;
+  --on-success: #FFFFFF;
+
+  /* Light theme surface & ink tokens */
+  --surface: #FFFFFF;
+  --on-surface: #0A0A0A;
+  --on-surface-variant: #525252;
+  --surface-container-low: #F7F7F8;
+  --surface-container: #EFEFF1;
+  --surface-container-high: #E4E4E7;
+  --outline: #D4D4D8;
+  --outline-control: #71717A;
+  --outline-strong: #18181B;
+  --inverse-surface: #111111;
+  --inverse-on-surface: #FFFFFF;
+  --primary-container: #FFE08B;
+  --on-primary-container: #241A00;
+  --accent: #005FCC;
+  --on-accent: #FFFFFF;
+  --accent-container: #D4E3FF;
+  --on-accent-container: #001C39;
+  --focus-ring: #005FCC;
+  --error-container: #FFDAD6;
+  --on-error-container: #410002;
+
+  /* Backwards-compatible aliases */
+  --bg-primary: var(--surface);
+  --text-primary: var(--on-surface);
+  --text-secondary: var(--on-surface-variant);
+
+  /* Motion tokens (Material 3 Expressive) */
+  --motion-spring: 360ms cubic-bezier(0.22, 1.25, 0.36, 1);
+  --motion-snap: 160ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-exit: 140ms cubic-bezier(0.3, 0, 1, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-primary: #0f0f11;
-    --text-primary: #f4f4f5;
-    --text-secondary: #a1a1aa; /* Contrast ratio 7.8:1 on #0f0f11 - exceeds WCAG AAA 4.5:1 */
-    --link-invert-bg: #f4f4f5;
-    --link-invert-text: #0f0f11;
-    --selection-bg: #f4f4f5;
-    --selection-text: #0f0f11;
+    --surface: #0D0D0F;
+    --on-surface: #F4F4F5;
+    --on-surface-variant: #A1A1AA;
+    --surface-container-low: #141417;
+    --surface-container: #1C1C21;
+    --surface-container-high: #27272D;
+    --outline: #2E2E36;
+    --outline-control: #8E8E98;
+    --outline-strong: #E4E4E7;
+    --inverse-surface: #F4F4F5;
+    --inverse-on-surface: #0D0D0F;
+    --primary-container: #3D2F00;
+    --on-primary-container: #FFE08B;
+    --accent: #4FA0FF;
+    --on-accent: #001C39;
+    --accent-container: #00315D;
+    --on-accent-container: #D4E3FF;
+    --focus-ring: #4FA0FF;
+    --error-container: #690005;
+    --on-error-container: #FFDAD6;
   }
 }
 
 @layer base {
   :root {
     font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    font-weight: 460;
-    font-variation-settings: 'wght' 460, 'wdth' 100, 'opsz' 15;
+    font-weight: 400;
   }
 
   body {
     font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    font-weight: 460;
-    font-variation-settings: 'wght' 460, 'wdth' 100, 'opsz' 15;
-    line-height: 1.65;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    transition: background-color 0.25s ease, color 0.25s ease;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    background-color: var(--surface);
+    color: var(--on-surface);
+    transition: background-color var(--motion-snap), color var(--motion-snap);
   }
 
   ::selection {
-    background-color: var(--selection-bg);
-    color: var(--selection-text);
+    background-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  /* Focus-Visible Contract (Apple HIG: 2px solid focus-ring + 2px offset) */
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 }
 
-/* 1. Hero Title / Wordmark: Massive, Sculptural, Architectural (Benchmark - Preserved) */
-.hero-wordmark {
+/* ==========================================================================
+   Typography Scale (Google Sans Flex + Oranienbaum Editorial Accent)
+   No all-caps tracking, no monospace fonts.
+   ========================================================================== */
+
+/* Display Large: 44px mobile -> 96px desktop */
+.ef-display-lg {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 850;
-  font-variation-settings: 'wght' 850, 'wdth' 125, 'opsz' 72;
-  letter-spacing: -0.04em;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -1.1px;
+  color: var(--on-surface);
 }
 
-/* 2. Entity / Company / University Titles: Bold, Architectural Anchor */
-.entity-title {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 650;
-  font-variation-settings: 'wght' 650, 'wdth' 106, 'opsz' 20;
-  letter-spacing: -0.015em;
+@media (min-width: 640px) {
+  .ef-display-lg {
+    font-size: 64px;
+    line-height: 68px;
+    letter-spacing: -1.6px;
+  }
 }
 
-/* 3. Section Headings: Structural, Semi-Expanded Architecture */
-.section-heading {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 680;
-  font-variation-settings: 'wght' 680, 'wdth' 108, 'opsz' 36;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+@media (min-width: 768px) {
+  .ef-display-lg {
+    font-size: 80px;
+    line-height: 84px;
+    letter-spacing: -2px;
+  }
 }
 
-/* 4. Metadata & Technical Badges: Ultra-Condensed, Precision Technical Spec */
-.metadata-tag {
+@media (min-width: 1024px) {
+  .ef-display-lg {
+    font-size: 96px;
+    line-height: 100px;
+    letter-spacing: -2.4px;
+  }
+}
+
+/* Headline Large (Section Headings) */
+.ef-headline-lg {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.4px;
+  color: var(--on-surface);
+}
+
+@media (min-width: 640px) {
+  .ef-headline-lg {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.6px;
+  }
+}
+
+/* Headline Medium */
+.ef-headline-md {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.4px;
+  color: var(--on-surface);
+}
+
+/* Editorial Accent: Oranienbaum Regular 400 strictly, no faux bold/italic */
+.ef-editorial {
+  font-family: 'Oranienbaum', Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  letter-spacing: -0.2px;
+}
+
+/* Title Large (Entity / Project / Article Titles) */
+.ef-title-lg {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+  color: var(--on-surface);
+}
+
+/* Title Medium */
+.ef-title-md {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.1px;
+  color: var(--on-surface);
+}
+
+/* Body Scale */
+.ef-body-lg {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0px;
+}
+
+.ef-body-md {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0px;
+}
+
+.ef-body-sm {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+}
+
+/* Label Scale (Bold 700, Standard Capitalization, Zero All-Caps) */
+.ef-label-lg {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+}
+
+.ef-label-md {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+}
+
+.ef-label-sm {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 11px;
-  font-weight: 550;
-  font-variation-settings: 'wght' 550, 'wdth' 75, 'opsz' 9;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.1px;
 }
 
-/* 5. Role / Job Titles: Refined Geometric Stance */
-.role-tag {
+/* ==========================================================================
+   Z-2 Interactive Controls (Material 3 Expressive + Apple HIG 44px Targets)
+   ========================================================================== */
+
+/* Flat Buttons with Shape-Morph on Press */
+.ef-btn {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 440;
-  font-variation-settings: 'wght' 440, 'wdth' 102, 'opsz' 16;
-  letter-spacing: -0.005em;
-}
-
-/* 6. Tagline / Editorial Subtitle */
-.hero-tagline {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 430;
-  font-variation-settings: 'wght' 430, 'wdth' 102, 'opsz' 16;
-  letter-spacing: -0.008em;
-}
-
-/* 7. Numeric Callout / Tabular Data Figures */
-.numeric-callout {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 600;
-  font-variation-settings: 'wght' 600, 'wdth' 88, 'opsz' 14;
-  font-feature-settings: 'tnum' 1;
-}
-
-/* 8. Body & Essays: High-Legibility Variable Rhythm */
-.body-prose {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 400;
-  font-variation-settings: 'wght' 400, 'wdth' 100, 'opsz' 15;
-  line-height: 1.68;
-}
-
-/* 9. Emphasis / Kinetic Editorial Accent: Slanted Light */
-.editorial-slant {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 320;
-  font-style: oblique 10deg;
-  font-variation-settings: 'slnt' -10, 'wght' 320, 'wdth' 95, 'opsz' 16;
-  letter-spacing: -0.01em;
-}
-
-/* 5. Sliding Underline for Builds & Thoughts (Tight, Snappy Baseline Hug Across Multi-Line Wraps) */
-.sliding-underline {
-  display: inline;
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 calc(100% - 2px);
-  background-repeat: no-repeat;
-  background-size: 0% 1.25px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: background-size 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  transition:
+    border-radius var(--motion-snap),
+    background-color var(--motion-snap),
+    border-color var(--motion-snap),
+    color var(--motion-snap);
 }
 
-.group.is-expanded .sliding-underline,
-.sliding-underline:focus-visible,
-.sliding-underline:active,
-a.group:active .sliding-underline {
-  background-size: 100% 1.25px;
+.ef-btn:not(:disabled):active {
+  border-radius: 12px;
 }
 
-@media (any-hover: hover) {
-  .group:hover .sliding-underline,
-  .group:focus-within .sliding-underline,
-  .sliding-underline:hover {
-    background-size: 100% 1.25px;
-  }
+.ef-btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  padding: 0 20px;
 }
 
-/* Fluid Sliding Highlight Effect */
-.sliding-link {
-  position: relative;
-  display: inline-block;
-  color: var(--text-primary);
+.ef-btn-primary:hover {
+  background-color: #F2C200;
+}
+
+.ef-btn-secondary {
+  background-color: transparent;
+  color: var(--on-surface);
+  border: 1px solid var(--outline-control);
+  padding: 0 20px;
+}
+
+.ef-btn-secondary:hover {
+  border-color: var(--outline-strong);
+  background-color: var(--surface-container);
+}
+
+.ef-btn-tertiary {
+  background-color: transparent;
+  color: var(--on-surface);
+  border-radius: 8px;
+  padding: 0 16px;
+}
+
+.ef-btn-tertiary:hover {
+  background-color: var(--surface-container);
+}
+
+.ef-btn-tertiary:not(:disabled):active {
+  border-radius: 4px;
+}
+
+.ef-btn-icon {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background-color: transparent;
+  color: var(--on-surface);
+  border: 1px solid var(--outline-control);
+}
+
+.ef-btn-icon:hover {
+  border-color: var(--outline-strong);
+  background-color: var(--surface-container);
+}
+
+/* Electric Blue Inline & Navigation Links (WCAG AA Split Accent) */
+.ef-link {
+  color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 2.5px;
-  text-decoration-thickness: 1.25px;
-  padding: 0 2px;
-  margin: 0 -1px;
-  z-index: 1;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.24s cubic-bezier(0.16, 1, 0.3, 1), text-decoration-color 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color var(--motion-snap), text-decoration-color var(--motion-snap);
 }
 
-.sliding-link::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0%;
-  height: 100%;
-  background-color: var(--link-invert-bg);
-  z-index: -1;
-  transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+.ef-link:hover,
+.ef-link:focus-visible {
+  text-decoration-color: var(--accent);
 }
 
-.sliding-link:focus-visible::before,
-.sliding-link:active::before,
-.sliding-link.active::before {
-  width: 100%;
+/* Title Link with Crisp Accent Hover */
+.ef-title-link {
+  color: var(--on-surface);
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--motion-snap);
 }
 
-.sliding-link:focus-visible,
-.sliding-link:active,
-.sliding-link.active {
-  color: var(--link-invert-text);
-  text-decoration-color: transparent;
+.ef-title-link:hover,
+.group:hover .ef-title-link,
+.ef-title-link:focus-visible {
+  color: var(--accent);
 }
 
-@media (any-hover: hover) {
-  .sliding-link:hover::before,
-  .group:hover .sliding-link::before {
-    width: 100%;
-  }
-
-  .sliding-link:hover,
-  .group:hover .sliding-link {
-    color: var(--link-invert-text);
-    text-decoration-color: transparent;
-  }
+/* Micro-Metadata Tag (Hairline-bordered, Anti-Card, Zero All-Caps) */
+.ef-meta-chip {
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.1px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--outline);
+  color: var(--on-surface-variant);
+  background-color: transparent;
 }
 
-.sliding-link:focus-visible {
-  outline: 2px solid var(--text-primary);
-  outline-offset: 3px;
+/* Expandable Row & Expressive Spring Cue */
+.ef-row {
+  border-bottom: 1px solid var(--outline);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-@layer components {
-  /* Expandable Cue (+ rotates cleanly into × / collapses) */
-  .expand-cue {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    font-size: 0.95rem;
-    line-height: 1;
-    color: var(--text-secondary);
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s ease, opacity 0.18s ease;
-    opacity: 0.7;
-    user-select: none;
-  }
+.ef-expand-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--on-surface-variant);
+  user-select: none;
+  transition:
+    transform var(--motion-spring),
+    background-color var(--motion-snap),
+    border-color var(--motion-snap),
+    border-radius var(--motion-snap),
+    color var(--motion-snap);
 }
 
-.group:hover .expand-cue,
-.group.is-expanded .expand-cue {
-  color: var(--text-primary);
-  opacity: 1;
+.group:hover .ef-expand-cue {
+  color: var(--on-surface);
+  border-color: var(--outline-control);
 }
 
-.group.is-expanded .expand-cue {
+.group.is-expanded .ef-expand-cue {
   transform: rotate(45deg);
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  border-radius: 8px;
 }
 
 /* Unboxed Expandable Drawer Transition */
@@ -242,49 +423,57 @@ a.group:active .sliding-underline {
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;
-  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0s linear 0.28s;
   opacity: 0;
+  transition:
+    grid-template-rows var(--motion-spring),
+    opacity var(--motion-snap),
+    visibility 0s linear 360ms;
 }
 
-.expand-trigger {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.expand-trigger:focus-visible {
-  outline: 2px solid var(--text-primary);
-  outline-offset: 3px;
-}
-
-/* Expand smoothly on hover for desktop (opt-out with data-click-only for large archive drawers) */
 @media (any-hover: hover) {
   .group:not([data-click-only]):hover .expandable-drawer {
     grid-template-rows: 1fr;
     opacity: 1;
     visibility: visible;
-    transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0s linear 0s;
+    transition:
+      grid-template-rows var(--motion-spring),
+      opacity var(--motion-snap),
+      visibility 0s linear 0s;
   }
 }
 
-/* Universal Click/Tap Pinning & Toggle (.is-expanded works cross-device without redirect) */
 .group.is-expanded .expandable-drawer {
   grid-template-rows: 1fr !important;
   opacity: 1 !important;
   visibility: visible !important;
-  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0s linear 0s;
+  transition:
+    grid-template-rows var(--motion-spring),
+    opacity var(--motion-snap),
+    visibility 0s linear 0s;
 }
 
 .expandable-drawer-inner {
   overflow: hidden;
 }
 
+/* Reduced Motion Contract */
 @media (prefers-reduced-motion: reduce) {
   body,
-  .sliding-underline,
-  .sliding-link,
-  .sliding-link::before,
-  .expandable-drawer,
-  .expand-cue {
+  .ef-btn,
+  .ef-link,
+  .ef-title-link,
+  .ef-expand-cue,
+  .expandable-drawer {
     transition: none !important;
+    animation: none !important;
+  }
+
+  .ef-btn:not(:disabled):active,
+  .ef-btn-tertiary:not(:disabled):active {
+    border-radius: inherit;
+  }
+
+  .group.is-expanded .ef-expand-cue {
+    border-radius: 9999px;
   }
 }

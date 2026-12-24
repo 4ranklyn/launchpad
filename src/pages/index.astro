@@ -67,17 +67,17 @@ const currentYear = new Date().getFullYear();
 
     <meta name="color-scheme" content="light dark" />
 
-    <!-- Google Sans Flex Full Multi-Axis Variable Delivery (opsz, slnt, wdth, wght) -->
+    <!-- Google Sans Flex & Oranienbaum (Exposed Frame v3 Typography) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@6..144,-10..0,25..151,100..1000&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@6..144,-10..0,25..151,100..1000&family=Oranienbaum&display=swap"
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@6..144,-10..0,25..151,100..1000&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@6..144,-10..0,25..151,100..1000&family=Oranienbaum&display=swap"
     />
 
     <link rel="canonical" href="https://franklyn.page/" />
@@ -277,105 +277,101 @@ const currentYear = new Date().getFullYear();
     }
     </script>
   </head>
-  <body class="antialiased body-prose">
+  <body class="antialiased ef-body-lg">
     <main class="min-h-screen px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24 flex flex-col justify-between">
       <div class="max-w-2xl md:max-w-3xl mx-auto w-full">
-        <div class="pb-6 sm:pb-8">
-          <p class="editorial-slant text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+        <div class="pb-6 border-b border-[var(--outline)]">
+          <p class="ef-editorial text-[24px] sm:text-[28px] leading-[32px] text-[var(--on-surface-variant)]">
             hello, i am
           </p>
         </div>
 
-        <article class="w-full space-y-14 sm:space-y-16 text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] leading-[1.65]">
+        <article class="w-full pt-10 sm:pt-12 space-y-12">
 
           <!-- STOP 1: WORDMARK, HOOK & VISIBLE LINKS -->
-          <header id="overview" class="space-y-6 sm:space-y-7">
-            <h1 class="hero-wordmark select-text text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] leading-[1.08] lowercase text-[var(--text-primary)]">
+          <header id="overview" class="space-y-6">
+            <h1 class="ef-display-lg select-text lowercase m-0">
               jasson franklyn wang
             </h1>
 
-            <p class="hero-tagline pt-2 sm:pt-3 text-sm sm:text-base text-zinc-500 dark:text-zinc-300 leading-relaxed">
+            <p class="ef-body-lg text-[var(--on-surface-variant)] max-w-2xl">
               agentic builder, product manager, emerging creator.
               <span class="block mt-3">
                 currently exploring harness engineering and integrating it while i am kickstarting my product management career. AI-savvy, with published thesis touching on image captioning. look through patterns most miss, and build through it. resilient, fairly online, well-cultured, always enforcing goodwill.
               </span>
             </p>
 
-            <!-- Always-Visible High-Signal Link Row (Zero Hidden Popovers) -->
-            <nav aria-label="Primary links" class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-sm sm:text-[0.9375rem]">
+            <!-- Always-Visible High-Signal Link Row (Apple HIG 44px Touch Targets) -->
+            <nav aria-label="Primary links" class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
+              <a
+                href="mailto:jassonfranklyn@gmail.com"
+                class="ef-btn ef-btn-primary"
+              >
+                Email me
+              </a>
               <a
                 href="https://github.com/4ranklyn"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="sliding-link"
+                class="ef-link ef-label-lg min-h-[44px] inline-flex items-center"
               >
-                github ↗
+                GitHub ↗
               </a>
-              <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
               <a
                 href="https://linkedin.com/in/franklynical"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="sliding-link"
+                class="ef-link ef-label-lg min-h-[44px] inline-flex items-center"
               >
-                linkedin ↗
+                LinkedIn ↗
               </a>
-              <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
               <a
                 href="https://docs.google.com/document/d/1DEEIn0LtN3NpGI3D8K4IxroKRlttJthVB2u2CwCETUI/edit?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="sliding-link"
+                class="ef-link ef-label-lg min-h-[44px] inline-flex items-center"
               >
-                cv ↗
+                CV ↗
               </a>
-              <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
               <a
                 href="https://instagram.com/franklynical"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="sliding-link"
+                class="ef-link ef-label-lg min-h-[44px] inline-flex items-center"
               >
-                instagram ↗
-              </a>
-              <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
-              <a
-                href="mailto:jassonfranklyn@gmail.com"
-                class="sliding-link"
-              >
-                mail
+                Instagram ↗
               </a>
             </nav>
           </header>
 
 
-          <!-- STOP 2: CREDENTIALS (UNBOXED, TAP-FRIENDLY) -->
-          <section id="credentials" aria-label="Credentials" class="space-y-4">
-            <h2 class="section-heading text-2xl sm:text-3xl md:text-4xl text-[var(--text-primary)]">
+          <!-- STOP 2: CREDENTIALS (EXPOSED HAIRLINE ROWS, 44PX TAP TARGETS) -->
+          <section id="credentials" aria-label="Credentials" class="pt-12 border-t border-[var(--outline)] space-y-4">
+            <h2 class="ef-headline-lg">
               What I Do (and Did)
             </h2>
 
-            <div class="space-y-2.5">
+            <div class="border-t border-[var(--outline)]">
               <!-- Privy -->
-              <div class="group cursor-pointer py-1" data-expandable tabindex="0" aria-expanded="false">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                  <span class="entity-title text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] text-[var(--text-primary)] shrink-0">
+              <div class="group ef-row py-3" data-expandable tabindex="0" aria-expanded="false">
+                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span class="ef-title-lg shrink-0">
                     Privy
                   </span>
-                  <div class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
-                    <span class="role-tag text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors">
+                  <div class="flex items-center gap-2.5 sm:justify-end">
+                    <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
                       Product Manager Intern
                     </span>
-                    <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
-                    <span class="metadata-tag text-[var(--text-secondary)] shrink-0">
-                      Sep 26 - Now
+                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
+                      Sep 26 – Now
                     </span>
-                    <span class="expand-cue shrink-0" aria-hidden="true">+</span>
+                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
                   </div>
                 </div>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
+                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
                       Orchestrating personal Product OS to stress test feature hypotheses and author production-grade PRDs.<br />
                       Audited 17+ UX journeys across core workflows to map friction and usability gaps.<br />
                       Currently owning product discovery to drive feature adoption across users.
@@ -385,25 +381,25 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- Google -->
-              <div class="group cursor-pointer py-1" data-expandable tabindex="0" aria-expanded="false">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                  <span class="entity-title text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] text-[var(--text-primary)] shrink-0">
+              <div class="group ef-row py-3" data-expandable tabindex="0" aria-expanded="false">
+                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span class="ef-title-lg shrink-0">
                     Google
                   </span>
-                  <div class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
-                    <span class="role-tag text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors">
+                  <div class="flex items-center gap-2.5 sm:justify-end">
+                    <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
                       Student Ambassador &amp; I/O Delegate
                     </span>
-                    <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
-                    <span class="metadata-tag text-[var(--text-secondary)] shrink-0">
-                      Sep 25 - Jun 26
+                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
+                      Sep 25 – Jun 26
                     </span>
-                    <span class="expand-cue shrink-0" aria-hidden="true">+</span>
+                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
                   </div>
                 </div>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
+                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
                       Selected as 1 of 7 national delegates from 800+ candidates (0.875% acceptance rate) to represent Indonesia at Google I/O 2026 in Mountain View, pitching the winning GTM campaign in the global Dragons&apos; Den challenge for Gemini back-to-school activation.<br />
                       Upskilled 100+ young developers and students across 6+ technical AI workshops, co-curated webinars with Google for Education, and generated 180K+ impressions as a 2x National Grand Champion.
                     </p>
@@ -412,25 +408,25 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- UNS Hospital -->
-              <div class="group cursor-pointer py-1" data-expandable tabindex="0" aria-expanded="false">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                  <span class="entity-title text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] text-[var(--text-primary)] shrink-0">
+              <div class="group ef-row py-3" data-expandable tabindex="0" aria-expanded="false">
+                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span class="ef-title-lg shrink-0">
                     UNS Hospital
                   </span>
-                  <div class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
-                    <span class="role-tag text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors">
+                  <div class="flex items-center gap-2.5 sm:justify-end">
+                    <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
                       Project Management Intern
                     </span>
-                    <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
-                    <span class="metadata-tag text-[var(--text-secondary)] shrink-0">
-                      Apr 25 - Dec 25
+                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
+                      Apr 25 – Dec 25
                     </span>
-                    <span class="expand-cue shrink-0" aria-hidden="true">+</span>
+                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
                   </div>
                 </div>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
+                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
                       Constructed a prioritized 4-phase MVP roadmap across 15+ clinical workflows by conducting structured user discovery with 7 clinical department heads, securing 100% stakeholder sign-off.<br />
                       Co-managed 8 two-week Agile sprints across a 5-engineer squad (100% on-time milestone delivery, ~25% scope creep reduction).<br />
                       Engineered Telegram webhooks with standardized database logic, cutting ticketing latency by 30% and saving 10-15 manual staff hours weekly.
@@ -440,25 +436,25 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- Bangkit Academy -->
-              <div class="group cursor-pointer py-1" data-expandable tabindex="0" aria-expanded="false">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                  <span class="entity-title text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] text-[var(--text-primary)] shrink-0">
+              <div class="group ef-row py-3" data-expandable tabindex="0" aria-expanded="false">
+                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span class="ef-title-lg shrink-0">
                     Bangkit Academy
                   </span>
-                  <div class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
-                    <span class="role-tag text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors">
+                  <div class="flex items-center gap-2.5 sm:justify-end">
+                    <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
                       Capstone PM Lead &amp; ML Apprentice
                     </span>
-                    <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
-                    <span class="metadata-tag text-[var(--text-secondary)] shrink-0">
-                      Sep 24 - Dec 24
+                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
+                      Sep 24 – Dec 24
                     </span>
-                    <span class="expand-cue shrink-0" aria-hidden="true">+</span>
+                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
                   </div>
                 </div>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
+                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
                       Directed a 6-engineer cross-functional squad across ML, Cloud, and Mobile tracks to ship CeKulit&apos;s skin diagnostic MVP 100% on schedule within an 8-week gate.<br />
                       Authored the product PRD and commercialization roadmap across 3 B2B revenue pathways and 4-tier daily gamification retention loops (earning a 92.5/100 capstone jury score).<br />
                       Architected unified REST APIs and Cloud Flask inference maintaining sub-$1/day operational COGS with 84%+ CNN accuracy.
@@ -470,50 +466,48 @@ const currentYear = new Date().getFullYear();
           </section>
 
 
-          <!-- STOP 3: BUILDS (PROMOTED ABOVE CERTS & ARSENAL — ALWAYS-VISIBLE 1-LINE PROOF) -->
-          <section id="builds" aria-label="Builds" class="space-y-4">
-            <h2 class="section-heading text-2xl sm:text-3xl md:text-4xl text-[var(--text-primary)]">
+          <!-- STOP 3: BUILDS (EXPOSED HAIRLINE ROWS, ANTI-CARD) -->
+          <section id="builds" aria-label="Builds" class="pt-12 border-t border-[var(--outline)] space-y-4">
+            <h2 class="ef-headline-lg">
               What I Have Built
             </h2>
 
-            <div class="space-y-4">
+            <div class="border-t border-[var(--outline)]">
               <!-- WriteFrankly -->
-              <div class="group cursor-pointer py-1" data-expandable tabindex="0" aria-expanded="false">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
-                  <div class="flex items-baseline justify-between sm:justify-start gap-2 min-w-0">
-                    <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
+              <div class="group ef-row py-4" data-expandable tabindex="0" aria-expanded="false">
+                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+                    <h3 class="ef-title-lg sm:shrink-0">
                       <a
                         href="https://writefrankly.ai.studio/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                        class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
                       >
                         <span>WriteFrankly</span>
-                        <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
-                          ↗
-                        </span>
+                        <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
                       </a>
                     </h3>
-                    <div class="flex items-center gap-1.5 shrink-0 sm:hidden">
-                      <span class="metadata-tag text-[var(--text-secondary)]">Aug 2026</span>
-                      <span class="expand-cue" aria-hidden="true">+</span>
+                    <div class="flex items-center gap-2 shrink-0 sm:hidden">
+                      <span class="ef-label-md text-[var(--on-surface-variant)]">Aug 2026</span>
+                      <span class="ef-expand-cue" aria-hidden="true">+</span>
                     </div>
                   </div>
-                  <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 sm:justify-end">
-                    <span class="metadata-tag text-[var(--text-secondary)] shrink-0 hidden sm:inline mr-1">Aug 2026</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Gemini API</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Cloud Run</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Next.js</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Web Crypto</span>
-                    <span class="expand-cue hidden sm:inline-flex shrink-0 ml-0.5" aria-hidden="true">+</span>
+                  <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Aug 2026</span>
+                    <span class="ef-meta-chip">Gemini API</span>
+                    <span class="ef-meta-chip">Cloud Run</span>
+                    <span class="ef-meta-chip">Next.js</span>
+                    <span class="ef-meta-chip">Web Crypto</span>
+                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0 ml-1" aria-hidden="true">+</span>
                   </div>
                 </div>
-                <p class="mt-1 text-sm text-[var(--text-secondary)] leading-snug">
+                <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
                   Zero-knowledge journaling companion — in-RAM PII masking + Web Crypto AES-GCM 256-bit at rest.
                 </p>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1.5">
+                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
                       Private journaling companion for unvarnished reflection without performance or fear of consequence.<br />
                       Engineered dynamic Gemini API dialogue flows with in-RAM PII masking, Web Crypto AES-GCM 256-bit encryption at rest, and instant onboarding on Cloud Run (TypeScript, Firebase) with zero data loss.
                     </p>
@@ -522,42 +516,40 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- MakanSini 2.0 -->
-              <div class="group cursor-pointer py-1" data-expandable tabindex="0" aria-expanded="false">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
-                  <div class="flex items-baseline justify-between sm:justify-start gap-2 min-w-0">
-                    <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
+              <div class="group ef-row py-4" data-expandable tabindex="0" aria-expanded="false">
+                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+                    <h3 class="ef-title-lg sm:shrink-0">
                       <a
                         href="https://github.com/4ranklyn/MakanSiniv2"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                        class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
                       >
                         <span>MakanSini 2.0</span>
-                        <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
-                          ↗
-                        </span>
+                        <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
                       </a>
                     </h3>
-                    <div class="flex items-center gap-1.5 shrink-0 sm:hidden">
-                      <span class="metadata-tag text-[var(--text-secondary)]">May 2026</span>
-                      <span class="expand-cue" aria-hidden="true">+</span>
+                    <div class="flex items-center gap-2 shrink-0 sm:hidden">
+                      <span class="ef-label-md text-[var(--on-surface-variant)]">May 2026</span>
+                      <span class="ef-expand-cue" aria-hidden="true">+</span>
                     </div>
                   </div>
-                  <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 sm:justify-end">
-                    <span class="metadata-tag text-[var(--text-secondary)] shrink-0 hidden sm:inline mr-1">May 2026</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Gemini API</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Go</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">React</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Cloud Run</span>
-                    <span class="expand-cue hidden sm:inline-flex shrink-0 ml-0.5" aria-hidden="true">+</span>
+                  <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">May 2026</span>
+                    <span class="ef-meta-chip">Gemini API</span>
+                    <span class="ef-meta-chip">Go</span>
+                    <span class="ef-meta-chip">React</span>
+                    <span class="ef-meta-chip">Cloud Run</span>
+                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0 ml-1" aria-hidden="true">+</span>
                   </div>
                 </div>
-                <p class="mt-1 text-sm text-[var(--text-secondary)] leading-snug">
+                <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
                   7-day culinary intelligence MVP · sub-400ms p95 · presented live at Google I/O 2026 (Mountain View).
                 </p>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1.5">
+                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
                       Mapped user story journeys to ship a cross-platform culinary intelligence MVP in 7 days.<br />
                       Integrated Gemini and Google Places APIs on Cloud Run (Docker) with strict prompt-injection defenses and sub-400ms p95 latency; presented live at Google I/O 2026 (Mountain View) as a vibe-coding example case (handpicked by Google Creative Labs).
                     </p>
@@ -566,42 +558,40 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- VeraGate -->
-              <div class="group cursor-pointer py-1" data-expandable tabindex="0" aria-expanded="false">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
-                  <div class="flex items-baseline justify-between sm:justify-start gap-2 min-w-0">
-                    <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
+              <div class="group ef-row py-4" data-expandable tabindex="0" aria-expanded="false">
+                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+                    <h3 class="ef-title-lg sm:shrink-0">
                       <a
                         href="https://github.com/4ranklyn/veragate"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                        class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
                       >
                         <span>VeraGate</span>
-                        <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
-                          ↗
-                        </span>
+                        <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
                       </a>
                     </h3>
-                    <div class="flex items-center gap-1.5 shrink-0 sm:hidden">
-                      <span class="metadata-tag text-[var(--text-secondary)]">Feb 2026</span>
-                      <span class="expand-cue" aria-hidden="true">+</span>
+                    <div class="flex items-center gap-2 shrink-0 sm:hidden">
+                      <span class="ef-label-md text-[var(--on-surface-variant)]">Feb 2026</span>
+                      <span class="ef-expand-cue" aria-hidden="true">+</span>
                     </div>
                   </div>
-                  <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 sm:justify-end">
-                    <span class="metadata-tag text-[var(--text-secondary)] shrink-0 hidden sm:inline mr-1">Feb 2026</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Gemini 3</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Multi-Agent</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Next.js</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">SSE</span>
-                    <span class="expand-cue hidden sm:inline-flex shrink-0 ml-0.5" aria-hidden="true">+</span>
+                  <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Feb 2026</span>
+                    <span class="ef-meta-chip">Gemini 3</span>
+                    <span class="ef-meta-chip">Multi-Agent</span>
+                    <span class="ef-meta-chip">Next.js</span>
+                    <span class="ef-meta-chip">SSE</span>
+                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0 ml-1" aria-hidden="true">+</span>
                   </div>
                 </div>
-                <p class="mt-1 text-sm text-[var(--text-secondary)] leading-snug">
+                <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
                   Dual-agent (Watcher + Auditor) forensic engine catching video-vs-PDF contradictions via live SSE.
                 </p>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1.5">
+                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
                       Architected an autonomous multimodal forensic audit engine leveraging Gemini 3 (Watcher &amp; Auditor dual-agent architecture) to detect spatial, temporal, and specification contradictions between video evidence and technical PDF documentation.<br />
                       Streaming real-time reasoning logs via Server-Sent Events (TypeScript, Docker).
                     </p>
@@ -610,42 +600,40 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- CeKulit -->
-              <div class="group cursor-pointer py-1" data-expandable tabindex="0" aria-expanded="false">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
-                  <div class="flex items-baseline justify-between sm:justify-start gap-2 min-w-0">
-                    <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)] sm:shrink-0">
+              <div class="group ef-row py-4" data-expandable tabindex="0" aria-expanded="false">
+                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+                    <h3 class="ef-title-lg sm:shrink-0">
                       <a
                         href="https://github.com/4ranklyn/cekulit-ml"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                        class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
                       >
                         <span>CeKulit</span>
-                        <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">
-                          ↗
-                        </span>
+                        <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
                       </a>
                     </h3>
-                    <div class="flex items-center gap-1.5 shrink-0 sm:hidden">
-                      <span class="metadata-tag text-[var(--text-secondary)]">Sep 24 - Dec 24</span>
-                      <span class="expand-cue" aria-hidden="true">+</span>
+                    <div class="flex items-center gap-2 shrink-0 sm:hidden">
+                      <span class="ef-label-md text-[var(--on-surface-variant)]">Sep 24 – Dec 24</span>
+                      <span class="ef-expand-cue" aria-hidden="true">+</span>
                     </div>
                   </div>
-                  <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 sm:justify-end">
-                    <span class="metadata-tag text-[var(--text-secondary)] shrink-0 hidden sm:inline mr-1">Sep 24 - Dec 24</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">TensorFlow</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Flask API</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Google Cloud</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Python</span>
-                    <span class="expand-cue hidden sm:inline-flex shrink-0 ml-0.5" aria-hidden="true">+</span>
+                  <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Sep 24 – Dec 24</span>
+                    <span class="ef-meta-chip">TensorFlow</span>
+                    <span class="ef-meta-chip">Flask API</span>
+                    <span class="ef-meta-chip">Google Cloud</span>
+                    <span class="ef-meta-chip">Python</span>
+                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0 ml-1" aria-hidden="true">+</span>
                   </div>
                 </div>
-                <p class="mt-1 text-sm text-[var(--text-secondary)] leading-snug">
+                <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
                   6-engineer AI skin diagnostic MVP · 84%+ CNN accuracy · sub-$1/day COGS · 92.5/100 jury score.
                 </p>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1.5">
+                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
                       Directed a 6-engineer cross-functional squad across ML, Cloud, and Mobile tracks to deliver an AI skin diagnostic MVP on schedule.<br />
                       Designed unified REST API contracts and schema mapping conditions to ingredients while optimizing TensorFlow CNN models (84%+ accuracy) deployed to Cloud Flask API with sub-$1/day COGS (92.5/100 jury score).
                     </p>
@@ -656,70 +644,66 @@ const currentYear = new Date().getFullYear();
           </section>
 
 
-          <!-- STOP 4: THOUGHT STATION (PROMOTED ABOVE CERTS & ARSENAL — ALWAYS-VISIBLE SUMMARY, INTERNAL → ARROWS) -->
-          <section id="thought-station" aria-label="Thought Station" class="space-y-4">
-            <div class="space-y-0.5">
-              <h2 class="section-heading text-2xl sm:text-3xl md:text-4xl text-[var(--text-primary)]">
+          <!-- STOP 4: THOUGHT STATION (EDITORIAL ACCENT + HAIRLINE ROWS) -->
+          <section id="thought-station" aria-label="Thought Station" class="pt-12 border-t border-[var(--outline)] space-y-4">
+            <div class="space-y-1">
+              <h2 class="ef-headline-lg">
                 My Thoughts
               </h2>
-              <p class="editorial-slant text-sm sm:text-base text-[var(--text-secondary)]">
+              <p class="ef-editorial text-[20px] sm:text-[24px] leading-[28px] text-[var(--on-surface-variant)]">
                 (experience, public phenomenon, etc)
               </p>
             </div>
 
-            <div class="space-y-4">
-              <article class="group py-1">
+            <div class="border-t border-[var(--outline)]">
+              <article class="group py-4 border-b border-[var(--outline)]">
                 <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                  <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)]">
+                  <h3 class="ef-title-lg">
                     <a
                       href="/thoughts/how-ai-enabled-larp-culture"
-                      class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                      class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
                     >
                       <span>How AI Has Enabled LARP Culture (A Google Ambassador Case)</span>
-                      <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-hover:translate-x-0.5 transition-transform duration-200 select-none">
-                        →
-                      </span>
+                      <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">→</span>
                     </a>
                   </h3>
                   <div class="flex items-center gap-2 shrink-0">
-                    <span class="metadata-tag text-[var(--text-secondary)]">Perspective · Nov 2026</span>
+                    <span class="ef-label-md text-[var(--on-surface-variant)]">Perspective · Nov 2026</span>
                   </div>
                 </div>
-                <p class="mt-1.5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20">
+                <p class="ef-body-md text-[var(--on-surface-variant)] mt-1.5 pl-4 border-l border-[var(--outline)]">
                   Generative AI didn&apos;t just lower the barrier to create; it lowered the cost of institutional LARPing to zero. When vanity metrics reign supreme, synthetic confidence beats quiet competence.
                 </p>
               </article>
 
-              <article class="group py-1">
+              <article class="group py-4 border-b border-[var(--outline)]">
                 <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                  <h3 class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] font-medium text-[var(--text-primary)]">
+                  <h3 class="ef-title-lg">
                     <a
                       href="/thoughts/what-mountain-view-taught-me-google-io-2026"
-                      class="sliding-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
+                      class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
                     >
                       <span>Memo from The Valley: When Young Local Ambition Met the Core of All Tech</span>
-                      <span class="inline-block text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-hover:translate-x-0.5 transition-transform duration-200 select-none">
-                        →
-                      </span>
+                      <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">→</span>
                     </a>
                   </h3>
                   <div class="flex items-center gap-2 shrink-0">
-                    <span class="metadata-tag text-[var(--text-secondary)]">Memo · Oct 2026</span>
+                    <span class="ef-label-md text-[var(--on-surface-variant)]">Memo · Oct 2026</span>
                   </div>
                 </div>
-                <p class="mt-1.5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20">
+                <p class="ef-body-md text-[var(--on-surface-variant)] mt-1.5 pl-4 border-l border-[var(--outline)]">
                   Travelling 20,000 miles to Mountain View to witness the future of agentic AI, and navigating what happens when the high Valley meets steep local reality.
                 </p>
               </article>
 
               <!-- Redirect Link to Thoughts Station Archive -->
-              <div class="pt-1">
+              <div class="pt-3">
                 <a
                   href="/thoughts"
-                  class="group text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-block"
+                  class="ef-link ef-label-lg min-h-[44px] inline-flex items-center gap-1.5"
                 >
-                  <span class="sliding-underline">read all thoughts &amp; perspectives</span>
-                  <span class="inline-block group-hover:translate-x-0.5 transition-transform duration-200 ml-1.5">→</span>
+                  <span>Read all thoughts &amp; perspectives</span>
+                  <span aria-hidden="true">→</span>
                 </a>
               </div>
             </div>
@@ -727,32 +711,32 @@ const currentYear = new Date().getFullYear();
 
 
           <!-- STOP 5: WHAT I STUDIED (DEGREE + IEEE THESIS) -->
-          <section id="education" aria-label="Education" class="space-y-4">
-            <h2 class="section-heading text-2xl sm:text-3xl md:text-4xl text-[var(--text-primary)]">
+          <section id="education" aria-label="Education" class="pt-12 border-t border-[var(--outline)] space-y-4">
+            <h2 class="ef-headline-lg">
               What I Studied
             </h2>
 
-            <div class="space-y-2.5">
+            <div class="border-t border-[var(--outline)]">
               <!-- Universitas Sebelas Maret -->
-              <div class="group cursor-pointer py-1" data-expandable tabindex="0" aria-expanded="false">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                  <span class="entity-title text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] text-[var(--text-primary)] shrink-0">
+              <div class="group ef-row py-3" data-expandable tabindex="0" aria-expanded="false">
+                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span class="ef-title-lg shrink-0">
                     Universitas Sebelas Maret
                   </span>
-                  <div class="flex items-baseline gap-2 sm:gap-2.5 sm:justify-end text-sm sm:text-base">
-                    <span class="role-tag text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] transition-colors">
+                  <div class="flex items-center gap-2.5 sm:justify-end">
+                    <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
                       B.Cs. (S.Kom.), Computer Science
                     </span>
-                    <span class="text-[var(--text-secondary)] opacity-30 select-none">·</span>
-                    <span class="metadata-tag text-[var(--text-secondary)] shrink-0">
-                      Aug 22 - Apr 26
+                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
+                      Aug 22 – Apr 26
                     </span>
-                    <span class="expand-cue shrink-0" aria-hidden="true">+</span>
+                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
                   </div>
                 </div>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
+                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
                       Graduated with a 3.67 GPA in Computer Science (Informatics Major, Humanized System Minor).<br />
                       Rigorous coursework across Systems Analysis &amp; Design, IT Project Management, Software Engineering, and AI/ML, culminating in an IEEE-published undergraduate thesis.<br />
                       Also served as Teaching Assistant for Data Structures and Algorithms in C++.
@@ -762,34 +746,35 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- Undergraduate Thesis Spotlight (Child) -->
-              <div class="group cursor-pointer py-1 pl-4 sm:pl-5 border-l-2 border-black/15 dark:border-white/20" data-expandable tabindex="0" aria-expanded="false">
-                <div class="space-y-1.5">
-                  <div class="flex items-baseline justify-between gap-3">
-                    <h3 class="text-[0.9375rem] sm:text-[1.0625rem] md:text-[1.125rem] font-medium text-[var(--text-primary)] min-w-0 leading-snug">
+              <div class="group ef-row py-4 pl-4 border-l border-[var(--outline-control)]" data-expandable tabindex="0" aria-expanded="false">
+                <div class="space-y-2">
+                  <div class="min-h-[44px] flex items-center justify-between gap-3">
+                    <h3 class="ef-title-md min-w-0">
                       <a
                         href="https://ieeexplore.ieee.org/document/11798906"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="sliding-underline hover:text-[var(--text-primary)]"
+                        class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
                       >
-                        Swin Transformer &amp; IndoBARTv2 for Indonesian Image Captioning<span class="inline-block ml-1.5 text-sm text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-[.is-expanded]:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 select-none">↗</span>
+                        <span>Swin Transformer &amp; IndoBARTv2 for Indonesian Image Captioning</span>
+                        <span class="text-sm text-[var(--accent)] select-none shrink-0" aria-hidden="true">↗</span>
                       </a>
                     </h3>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                      <span class="metadata-tag text-[var(--text-secondary)]">IEEE · 2026</span>
-                      <span class="expand-cue" aria-hidden="true">+</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="ef-label-md text-[var(--on-surface-variant)]">IEEE · 2026</span>
+                      <span class="ef-expand-cue" aria-hidden="true">+</span>
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Undergraduate Thesis</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Deep Learning</span>
-                    <span class="metadata-tag px-1.5 sm:px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">Vision-Language</span>
+                    <span class="ef-meta-chip">Undergraduate Thesis</span>
+                    <span class="ef-meta-chip">Deep Learning</span>
+                    <span class="ef-meta-chip">Vision-Language</span>
                   </div>
                 </div>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <p class="pt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
-                      Lead author (supporting author: Dewi Wardani) — <span class="editorial-slant">Swin Transformer and IndoBARTv2 for Indonesian Language Image Captioning</span> (IEEE, 2026).<br />
+                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline)] mt-3">
+                      Lead author (supporting author: Dewi Wardani) — Swin Transformer and IndoBARTv2 for Indonesian Language Image Captioning (IEEE, 2026).<br />
                       Addresses the low-resource Indonesian multimodal gap—where English-centric captioning models degrade on localized context—by building an end-to-end Indonesian image-to-text pipeline for accessibility, assistive discovery, and localized visual search.<br />
                       Couples a hierarchical Swin Transformer visual encoder (shifted-window self-attention for multi-scale spatial feature extraction) with an IndoBARTv2 sequence-to-sequence language decoder for fluent, semantically grounded Indonesian generation.
                     </p>
@@ -800,49 +785,49 @@ const currentYear = new Date().getFullYear();
           </section>
 
 
-          <!-- STOP 6: ENGINEERING FOCUS & COLLAPSIBLE ATS LEDGER (AWARDS, CERTS & FULL STACK) -->
-          <section id="arsenal" aria-label="Focus and Full Ledger" class="space-y-5">
-            <h2 class="section-heading text-2xl sm:text-3xl md:text-4xl text-[var(--text-primary)]">
+          <!-- STOP 6: ENGINEERING FOCUS & COLLAPSIBLE ATS LEDGER -->
+          <section id="arsenal" aria-label="Focus and Full Ledger" class="pt-12 border-t border-[var(--outline)] space-y-6">
+            <h2 class="ef-headline-lg">
               How I Work &amp; Full Ledger
             </h2>
 
             <!-- Engineering Focus (Concise, High-Signal — Always Visible) -->
-            <div class="pl-3 border-l-2 border-black/15 dark:border-white/20">
-              <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            <div class="pl-4 border-l border-[var(--outline-control)]">
+              <ul class="space-y-3 ef-body-md text-[var(--on-surface-variant)]">
                 <li>
-                  <span class="font-medium text-[var(--text-primary)]">Agentic &amp; Multimodal AI</span> — End-to-end pipelines integrating OCR, speech transcription, image captioning, and semantic search.
+                  <span class="ef-title-md">Agentic &amp; Multimodal AI</span> — End-to-end pipelines integrating OCR, speech transcription, image captioning, and semantic search.
                 </li>
                 <li>
-                  <span class="font-medium text-[var(--text-primary)]">Product Engineering</span> — Spec-driven development, privacy-first architecture, and high-craft UI/UX through agent skills.
+                  <span class="ef-title-md">Product Engineering</span> — Spec-driven development, privacy-first architecture, and high-craft UI/UX through agent skills.
                 </li>
                 <li>
-                  <span class="font-medium text-[var(--text-primary)]">Minimalism-Focus Tooling</span> — Deterministic, bloat-free workflows, harness engineering, and evaluation suites.
+                  <span class="ef-title-md">Minimalism-Focus Tooling</span> — Deterministic, bloat-free workflows, harness engineering, and evaluation suites.
                 </li>
               </ul>
             </div>
 
             <!-- Quiet Collapsible Drawers (Click-Only so Scrolling Never Triggers Walls of Text) -->
-            <div class="space-y-2 pt-1">
+            <div class="border-t border-[var(--outline)]">
               <!-- Awards & Certifications -->
-              <div id="achievements" class="group cursor-pointer py-1.5 border-t border-black/10 dark:border-white/10" data-expandable data-click-only tabindex="0" aria-expanded="false">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                  <div class="flex items-baseline justify-between gap-2">
-                    <span class="entity-title text-[1rem] sm:text-[1.125rem] text-[var(--text-primary)]">
+              <div id="achievements" class="group ef-row py-3" data-expandable data-click-only tabindex="0" aria-expanded="false">
+                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="ef-title-lg">
                       Awards &amp; Certifications
                     </span>
-                    <span class="expand-cue sm:hidden shrink-0" aria-hidden="true">+</span>
+                    <span class="ef-expand-cue sm:hidden shrink-0" aria-hidden="true">+</span>
                   </div>
-                  <div class="flex items-center gap-2 sm:shrink-0">
-                    <span class="metadata-tag text-[var(--text-secondary)]">6 awards · 9 certs · 22+ badges</span>
-                    <span class="expand-cue hidden sm:inline-flex shrink-0" aria-hidden="true">+</span>
+                  <div class="flex items-center gap-2.5 sm:shrink-0">
+                    <span class="ef-label-md text-[var(--on-surface-variant)]">6 awards · 9 certs · 22+ badges</span>
+                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0" aria-hidden="true">+</span>
                   </div>
                 </div>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <div class="pt-3 space-y-4 pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
+                    <div class="pt-3 space-y-4 pl-4 border-l border-[var(--outline-control)] mt-1">
                       <div>
-                        <p class="metadata-tag text-[var(--text-secondary)] mb-1.5">Awards · 2024 - 2026</p>
-                        <ul class="space-y-1.5 text-sm text-[var(--text-secondary)] leading-relaxed list-disc list-outside ml-4">
+                        <p class="ef-label-md text-[var(--on-surface)] mb-2">Awards · 2024 – 2026</p>
+                        <ul class="space-y-1.5 ef-body-md text-[var(--on-surface-variant)] list-disc list-outside ml-4">
                           <li>Samsung Galaxy Campus National Champion (Fully Funded trip to Vietnam)</li>
                           <li>Google I/O 2026 Students&apos; Dragons&apos; Den Winner (Global Marketing Pitch Challenge)</li>
                           <li>1 of 12 Google AI Content Grand Champions</li>
@@ -852,8 +837,8 @@ const currentYear = new Date().getFullYear();
                         </ul>
                       </div>
                       <div>
-                        <p class="metadata-tag text-[var(--text-secondary)] mb-1.5">Certifications · 2024 - 2026</p>
-                        <ul class="space-y-1.5 text-sm text-[var(--text-secondary)] leading-relaxed list-disc list-outside ml-4">
+                        <p class="ef-label-md text-[var(--on-surface)] mb-2">Certifications · 2024 – 2026</p>
+                        <ul class="space-y-1.5 ef-body-md text-[var(--on-surface-variant)] list-disc list-outside ml-4">
                           <li>Google Project Management Professional Certificate (Google Skills)</li>
                           <li>DeepLearning.AI Machine Learning Specialization</li>
                           <li>DeepLearning.AI TensorFlow Developer Professional Certificate</li>
@@ -871,46 +856,46 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- Core Stack & Architecture -->
-              <div class="group cursor-pointer py-1.5 border-t border-black/10 dark:border-white/10" data-expandable data-click-only tabindex="0" aria-expanded="false">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                  <div class="flex items-baseline justify-between gap-2">
-                    <span class="entity-title text-[1rem] sm:text-[1.125rem] text-[var(--text-primary)]">
+              <div class="group ef-row py-3" data-expandable data-click-only tabindex="0" aria-expanded="false">
+                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="ef-title-lg">
                       Core Stack &amp; Tooling
                     </span>
-                    <span class="expand-cue sm:hidden shrink-0" aria-hidden="true">+</span>
+                    <span class="ef-expand-cue sm:hidden shrink-0" aria-hidden="true">+</span>
                   </div>
-                  <div class="flex items-center gap-2 sm:shrink-0">
-                    <span class="metadata-tag text-[var(--text-secondary)]">PM · AI · Web · Backend · Cloud</span>
-                    <span class="expand-cue hidden sm:inline-flex shrink-0" aria-hidden="true">+</span>
+                  <div class="flex items-center gap-2.5 sm:shrink-0">
+                    <span class="ef-label-md text-[var(--on-surface-variant)]">PM · AI · Web · Backend · Cloud</span>
+                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0" aria-hidden="true">+</span>
                   </div>
                 </div>
                 <div class="expandable-drawer">
                   <div class="expandable-drawer-inner">
-                    <div class="pt-3 pl-3 border-l-2 border-black/15 dark:border-white/20 mt-1">
-                      <ul class="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+                    <div class="pt-3 pl-4 border-l border-[var(--outline-control)] mt-1">
+                      <ul class="space-y-3 ef-body-md text-[var(--on-surface-variant)]">
                         <li>
-                          <span class="block font-medium text-[var(--text-primary)]">Product Management &amp; Discovery</span>
-                          <span class="block text-[0.8125rem] sm:text-sm text-[var(--text-secondary)] mt-0.5">Product Discovery, PRD Authoring, User Story Mapping, Agile/Scrum, MoSCoW Prioritization, Backlog Grooming, GTM Strategy, UX Journey Auditing, Stakeholder Management, Jira, Trello</span>
+                          <span class="block ef-title-md">Product Management &amp; Discovery</span>
+                          <span class="block mt-0.5">Product Discovery, PRD Authoring, User Story Mapping, Agile/Scrum, MoSCoW Prioritization, Backlog Grooming, GTM Strategy, UX Journey Auditing, Stakeholder Management, Jira, Trello</span>
                         </li>
                         <li>
-                          <span class="block font-medium text-[var(--text-primary)]">AI &amp; Agentic Systems</span>
-                          <span class="block text-[0.8125rem] sm:text-sm text-[var(--text-secondary)] mt-0.5">Python, Google Gemini / GenAI SDK, Google ADK, OpenAI SDK, LangChain, RAG, ChromaDB, Hugging Face, TensorFlow, PyTorch, Multi-Agent Systems, Agentic Driven Development, Harness Engineering, Context Management (MCP), Evals</span>
+                          <span class="block ef-title-md">AI &amp; Agentic Systems</span>
+                          <span class="block mt-0.5">Python, Google Gemini / GenAI SDK, Google ADK, OpenAI SDK, LangChain, RAG, ChromaDB, Hugging Face, TensorFlow, PyTorch, Multi-Agent Systems, Agentic Driven Development, Harness Engineering, Context Management (MCP), Evals</span>
                         </li>
                         <li>
-                          <span class="block font-medium text-[var(--text-primary)]">Frontend &amp; Product</span>
-                          <span class="block text-[0.8125rem] sm:text-sm text-[var(--text-secondary)] mt-0.5">TypeScript, JavaScript, React, Next.js, Astro, Vite, Tailwind CSS, PWA</span>
+                          <span class="block ef-title-md">Frontend &amp; Product</span>
+                          <span class="block mt-0.5">TypeScript, JavaScript, React, Next.js, Astro, Vite, Tailwind CSS, PWA</span>
                         </li>
                         <li>
-                          <span class="block font-medium text-[var(--text-primary)]">Backend &amp; Services</span>
-                          <span class="block text-[0.8125rem] sm:text-sm text-[var(--text-secondary)] mt-0.5">Go (Clean Architecture, GORM), PHP (Laravel), Node.js, Firebase / Firestore, SQL, RESTful APIs, JSON Schema Design</span>
+                          <span class="block ef-title-md">Backend &amp; Services</span>
+                          <span class="block mt-0.5">Go (Clean Architecture, GORM), PHP (Laravel), Node.js, Firebase / Firestore, SQL, RESTful APIs, JSON Schema Design</span>
                         </li>
                         <li>
-                          <span class="block font-medium text-[var(--text-primary)]">Mobile</span>
-                          <span class="block text-[0.8125rem] sm:text-sm text-[var(--text-secondary)] mt-0.5">Kotlin, Java, Jetpack Compose, Capacitor</span>
+                          <span class="block ef-title-md">Mobile</span>
+                          <span class="block mt-0.5">Kotlin, Java, Jetpack Compose, Capacitor</span>
                         </li>
                         <li>
-                          <span class="block font-medium text-[var(--text-primary)]">Infra, Cloud &amp; Quality</span>
-                          <span class="block text-[0.8125rem] sm:text-sm text-[var(--text-secondary)] mt-0.5">Google Cloud (Cloud Run, BigQuery), Docker, Antigravity CLI/SDK, GitHub Actions CI/CD, Git, Vitest, ESLint</span>
+                          <span class="block ef-title-md">Infra, Cloud &amp; Quality</span>
+                          <span class="block mt-0.5">Google Cloud (Cloud Run, BigQuery), Docker, Antigravity CLI/SDK, GitHub Actions CI/CD, Git, Vitest, ESLint</span>
                         </li>
                       </ul>
                     </div>
@@ -922,31 +907,29 @@ const currentYear = new Date().getFullYear();
 
 
           <!-- CONTACT & SIGN-OFF -->
-          <section id="contact" aria-label="Contact" class="pt-4 border-t border-black/10 dark:border-white/15">
-            <p class="text-[1.0625rem] sm:text-[1.1875rem] md:text-[1.25rem] leading-[1.65]">
+          <section id="contact" aria-label="Contact" class="pt-12 border-t border-[var(--outline)] space-y-5">
+            <p class="ef-body-lg text-[var(--on-surface)]">
               anything to talk?
               <br />
               send to{' '}
               <a
                 href="mailto:jassonfranklyn@gmail.com"
-                class="sliding-link"
+                class="ef-link ef-label-lg"
               >
-                mail
+                jassonfranklyn@gmail.com
               </a>
               .
             </p>
 
-            <div class="pt-4 text-sm sm:text-base">
-              <p class="hero-tagline text-neutral-900 dark:text-white font-medium">
-                thanks for visiting my launchpad personal site!
-              </p>
-            </div>
+            <p class="ef-editorial text-[24px] sm:text-[28px] leading-[32px] text-[var(--on-surface)] pt-2">
+              thanks for visiting my launchpad personal site!
+            </p>
           </section>
         </article>
       </div>
 
-      <footer class="max-w-2xl md:max-w-3xl mx-auto w-full pt-14 sm:pt-20 text-xs text-[var(--text-secondary)] select-none">
-        <p class="metadata-tag">the frank&apos;s launchpad · {currentYear}</p>
+      <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] select-none text-[var(--on-surface-variant)]">
+        <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
       </footer>
     </main>
 
