@@ -75,14 +75,15 @@
 @layer base {
   :root {
     font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    font-weight: 400;
+    font-weight: 460;
+    font-variation-settings: 'wght' 460, 'wdth' 100, 'opsz' 15;
   }
 
   body {
     font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 24px;
+    font-weight: 460;
+    font-variation-settings: 'wght' 460, 'wdth' 100, 'opsz' 15;
+    line-height: 1.65;
     background-color: var(--surface);
     color: var(--on-surface);
     transition: background-color var(--motion-snap), color var(--motion-snap);
@@ -103,70 +104,76 @@
 }
 
 /* ==========================================================================
-   Typography Scale (Google Sans Flex + Oranienbaum Editorial Accent)
-   No all-caps tracking, no monospace fonts.
+   Typography Scale (Previous Google Sans Flex Variable Axes + Oranienbaum)
    ========================================================================== */
 
-/* Display Large: 44px mobile -> 96px desktop */
+/* Display Large / Hero Wordmark: Sculptural, Expanded Variable Axis */
 .ef-display-lg {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 48px;
-  letter-spacing: -1.1px;
+  font-size: 3rem;
+  font-weight: 850;
+  font-variation-settings: 'wght' 850, 'wdth' 125, 'opsz' 72;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
   color: var(--on-surface);
 }
 
 @media (min-width: 640px) {
   .ef-display-lg {
-    font-size: 64px;
-    line-height: 68px;
-    letter-spacing: -1.6px;
+    font-size: 3.75rem;
   }
 }
 
 @media (min-width: 768px) {
   .ef-display-lg {
-    font-size: 80px;
-    line-height: 84px;
-    letter-spacing: -2px;
+    font-size: 4.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .ef-display-lg {
-    font-size: 96px;
-    line-height: 100px;
-    letter-spacing: -2.4px;
+    font-size: 5rem;
   }
 }
 
-/* Headline Large (Section Headings) */
+/* Headline Large (Section Headings): Structural, Semi-Expanded */
 .ef-headline-lg {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 30px;
-  letter-spacing: -0.4px;
+  font-size: 1.5rem;
+  font-weight: 680;
+  font-variation-settings: 'wght' 680, 'wdth' 108, 'opsz' 36;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
   color: var(--on-surface);
 }
 
 @media (min-width: 640px) {
   .ef-headline-lg {
-    font-size: 32px;
-    line-height: 38px;
-    letter-spacing: -0.6px;
+    font-size: 1.875rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .ef-headline-lg {
+    font-size: 2.25rem;
   }
 }
 
 /* Headline Medium */
 .ef-headline-md {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 30px;
-  letter-spacing: -0.4px;
+  font-size: 1.25rem;
+  font-weight: 680;
+  font-variation-settings: 'wght' 680, 'wdth' 108, 'opsz' 36;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
   color: var(--on-surface);
+}
+
+@media (min-width: 640px) {
+  .ef-headline-md {
+    font-size: 1.5rem;
+  }
 }
 
 /* Editorial Accent: Oranienbaum Regular 400 strictly, no faux bold/italic */
@@ -181,71 +188,76 @@
 /* Title Large (Entity / Project / Article Titles) */
 .ef-title-lg {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 24px;
-  letter-spacing: -0.2px;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  font-variation-settings: 'wght' 650, 'wdth' 106, 'opsz' 20;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
   color: var(--on-surface);
+}
+
+@media (min-width: 640px) {
+  .ef-title-lg {
+    font-size: 1.1875rem;
+  }
 }
 
 /* Title Medium */
 .ef-title-md {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 20px;
-  letter-spacing: -0.1px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  font-variation-settings: 'wght' 650, 'wdth' 106, 'opsz' 20;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
   color: var(--on-surface);
 }
 
 /* Body Scale */
 .ef-body-lg {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0px;
+  font-variation-settings: 'wght' 400, 'wdth' 100, 'opsz' 15;
+  line-height: 1.68;
 }
 
 .ef-body-md {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 21px;
-  letter-spacing: 0px;
+  font-size: 0.9375rem;
+  font-weight: 440;
+  font-variation-settings: 'wght' 440, 'wdth' 102, 'opsz' 16;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
 }
 
 .ef-body-sm {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  letter-spacing: 0.1px;
+  font-size: 0.8125rem;
+  font-weight: 430;
+  font-variation-settings: 'wght' 430, 'wdth' 100, 'opsz' 12;
+  line-height: 1.5;
 }
 
-/* Label Scale (Bold 700, Standard Capitalization, Zero All-Caps) */
+/* Label Scale */
 .ef-label-lg {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 18px;
-  letter-spacing: 0.1px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variation-settings: 'wght' 600, 'wdth' 102, 'opsz' 14;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
 }
 
-.ef-label-md {
-  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 16px;
-  letter-spacing: 0.1px;
-}
-
+.ef-label-md,
 .ef-label-sm {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 11px;
-  font-weight: 700;
-  line-height: 14px;
-  letter-spacing: 0.1px;
+  font-weight: 550;
+  font-variation-settings: 'wght' 550, 'wdth' 75, 'opsz' 9;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
 
 /* ==========================================================================
@@ -255,10 +267,11 @@
 /* Flat Buttons with Shape-Morph on Press */
 .ef-btn {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 18px;
-  letter-spacing: 0.1px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variation-settings: 'wght' 600, 'wdth' 102, 'opsz' 14;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -362,13 +375,15 @@
   color: var(--accent);
 }
 
-/* Micro-Metadata Tag (Hairline-bordered, Anti-Card, Zero All-Caps) */
+/* Micro-Metadata Tag (Previous Ultra-Condensed Google Sans Flex Spec) */
 .ef-meta-chip {
   font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 11px;
-  font-weight: 700;
-  line-height: 14px;
-  letter-spacing: 0.1px;
+  font-weight: 550;
+  font-variation-settings: 'wght' 550, 'wdth' 75, 'opsz' 9;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
   padding: 3px 8px;
   border-radius: 4px;
   border: 1px solid var(--outline);
