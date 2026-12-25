@@ -42,9 +42,9 @@
 ### Rumah Sakit UNS Surakarta (IT Project Management) {#uns-hospital}
 - **Role**: Project Management Intern (Apr 2025 – Dec 2025)
 - **Key Contributions**:
-  - Conducted structured user discovery with 7 clinical department heads, mapping 15+ workflows into a prioritized 4-phase MVP roadmap with 100% stakeholder approval.
-  - Co-managed 8 two-week Agile sprints across a 5-engineer squad with 100% on-time milestone delivery and ~25% scope creep reduction.
-  - Engineered Telegram webhook automations with standardized SQL logic, cutting ticketing latency by 30% and saving 10–15 staff hours weekly.
+  - Co-initiated and scoped an open-source internal hospital helpdesk (`Laravel 10`, `Filament v2`, zero licensing cost) across **8 operational units** (IT, Pharmacy, K3, IPSRS, CSSD, etc.) and **112 incident categories**, aligning a 5-person team on weekly progress reviews and 12 post-scoping adjustments.
+  - Owned the **4-trigger event-driven Telegram webhook notification pipeline** (new ticket dispatch, progress updates, overdue/completion alerts, and closed-loop CSAT feedback), extending the schema for `telegram_chat_id` unit-group routing and evaluating group-bot vs. WhatsApp (Fonnte) adoption trade-offs to reduce staff onboarding friction.
+  - Defined ticket lifecycle audit rules and **3-tier SLA response-time benchmarks** (`<30 min`, `1 hr`, `>1 hr`) feeding into management's unit ranking dashboard, and configured local authentication and verification-free registration flows.
 - **Reference Anchor**: [https://franklyn.page/#credentials](https://franklyn.page/#credentials)
 
 ### Bangkit Academy led by Google, Tokopedia, Gojek, & Traveloka {#bangkit-academy}
