@@ -66,7 +66,7 @@
   - Deployed to Google Cloud Run serverless containers with zero cold-start state loss.
 
 ### 2. MakanSini 2.0 {#makansini}
-- **Repository**: [https://github.com/4ranklyn/MakanSiniv2](https://github.com/4ranklyn/MakanSiniv2)
+- **Live URL**: [https://makansiniv2.ai.studio/](https://makansiniv2.ai.studio/)
 - **Category**: Culinary Intelligence & Geospatial Recommendation MVP
 - **Stack**: Gemini API, Google Places API, Cloud Run, Go, React, Docker
 - **Architecture**:
