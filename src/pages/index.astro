@@ -778,28 +778,5 @@ export const prerender = true;
   </div>
 
   <!-- Client Script: Native Button Drawer Expansion -->
-  <script slot="scripts">
-    const triggers = document.querySelectorAll<HTMLButtonElement>('[data-expand-trigger]');
-    triggers.forEach((button) => {
-      button.addEventListener('click', () => {
-        const row = button.closest<HTMLElement>('[data-expand-row]');
-        if (!row) return;
-        const expanded = row.classList.toggle('is-expanded');
-        button.setAttribute('aria-expanded', String(expanded));
-      });
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      const active = document.activeElement;
-      if (!(active instanceof HTMLElement)) return;
-      const row = active.closest<HTMLElement>('[data-expand-row].is-expanded');
-      if (!row) return;
-      const trigger = row.querySelector<HTMLButtonElement>('[data-expand-trigger]');
-      if (!trigger) return;
-      row.classList.remove('is-expanded');
-      trigger.setAttribute('aria-expanded', 'false');
-      trigger.focus();
-    });
-  </script>
+  <script slot="scripts" is:inline defer src="/scripts/expandable-drawers.js"></script>
 </BaseLayout>
