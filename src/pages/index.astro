@@ -1,6 +1,7 @@
 ---
 import '../index.css';
 import FetchPatch from '../components/FetchPatch.astro';
+import ExpandableDrawer from '../components/ExpandableDrawer.astro';
 
 export const prerender = true;
 
@@ -356,139 +357,91 @@ const currentYear = new Date().getFullYear();
 
             <div class="border-t border-[var(--outline)]">
               <!-- Privy -->
-              <div class="group ef-row py-3" data-expand-row>
-                <button
-                  type="button"
-                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
-                  data-expand-trigger
-                  aria-expanded="false"
-                  aria-controls="drawer-privy"
-                >
-                  <span class="ef-title-lg shrink-0">
-                    Privy
+              <ExpandableDrawer
+                drawerId="drawer-privy"
+                title="Privy"
+                titleClass="ef-title-lg shrink-0"
+              >
+                <Fragment slot="meta">
+                  <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
+                    Product Manager Intern
                   </span>
-                  <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end">
-                    <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
-                      Product Manager Intern
-                    </span>
-                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
-                      Sep 26 – Now
-                    </span>
-                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
+                  <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                  <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
+                    Sep 26 – Now
                   </span>
-                </button>
-                <div id="drawer-privy" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
-                      Orchestrating personal Product OS to stress test feature hypotheses and author production-grade PRDs.<br />
-                      Audited 17+ UX journeys across core workflows to map friction and usability gaps.<br />
-                      Currently owning product discovery to drive feature adoption across users.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                </Fragment>
+                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
+                  Orchestrating personal Product OS to stress test feature hypotheses and author production-grade PRDs.<br />
+                  Audited 17+ UX journeys across core workflows to map friction and usability gaps.<br />
+                  Currently owning product discovery to drive feature adoption across users.
+                </p>
+              </ExpandableDrawer>
 
               <!-- Google -->
-              <div class="group ef-row py-3" data-expand-row>
-                <button
-                  type="button"
-                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
-                  data-expand-trigger
-                  aria-expanded="false"
-                  aria-controls="drawer-google"
-                >
-                  <span class="ef-title-lg shrink-0">
-                    Google
+              <ExpandableDrawer
+                drawerId="drawer-google"
+                title="Google"
+                titleClass="ef-title-lg shrink-0"
+              >
+                <Fragment slot="meta">
+                  <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
+                    Student Ambassador &amp; I/O Delegate
                   </span>
-                  <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end">
-                    <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
-                      Student Ambassador &amp; I/O Delegate
-                    </span>
-                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
-                      Sep 25 – Jun 26
-                    </span>
-                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
+                  <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                  <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
+                    Sep 25 – Jun 26
                   </span>
-                </button>
-                <div id="drawer-google" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
-                      Selected as 1 of 7 national delegates from 800+ candidates (0.875% acceptance rate) to represent Indonesia at Google I/O 2026 in Mountain View, pitching the winning GTM campaign in the global Dragons&apos; Den challenge for Gemini back-to-school activation.<br />
-                      Upskilled 100+ young developers and students across 6+ technical AI workshops, co-curated webinars with Google for Education, and generated 180K+ impressions as a 2x National Grand Champion.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                </Fragment>
+                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
+                  Selected as 1 of 7 national delegates from 800+ candidates (0.875% acceptance rate) to represent Indonesia at Google I/O 2026 in Mountain View, pitching the winning GTM campaign in the global Dragons&apos; Den challenge for Gemini back-to-school activation.<br />
+                  Upskilled 100+ young developers and students across 6+ technical AI workshops, co-curated webinars with Google for Education, and generated 180K+ impressions as a 2x National Grand Champion.
+                </p>
+              </ExpandableDrawer>
 
               <!-- UNS Hospital -->
-              <div class="group ef-row py-3" data-expand-row>
-                <button
-                  type="button"
-                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
-                  data-expand-trigger
-                  aria-expanded="false"
-                  aria-controls="drawer-uns-hospital"
-                >
-                  <span class="ef-title-lg shrink-0">
-                    UNS Hospital
+              <ExpandableDrawer
+                drawerId="drawer-uns-hospital"
+                title="UNS Hospital"
+                titleClass="ef-title-lg shrink-0"
+              >
+                <Fragment slot="meta">
+                  <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
+                    Project Management Intern
                   </span>
-                  <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end">
-                    <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
-                      Project Management Intern
-                    </span>
-                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
-                      Apr 25 – Dec 25
-                    </span>
-                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
+                  <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                  <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
+                    Apr 25 – Dec 25
                   </span>
-                </button>
-                <div id="drawer-uns-hospital" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
-                      Co-initiated and scoped an open-source internal hospital helpdesk (Laravel 10, Filament v2, zero licensing cost) across 8 operational units (IT, Pharmacy, K3, IPSRS, CSSD, etc.) and 112 incident categories, aligning a 5-person team on weekly progress reviews and 12 post-scoping adjustments.<br />
-                      Owned the 4-trigger event-driven Telegram webhook notification pipeline (new ticket dispatch, progress updates, overdue/completion alerts, and closed-loop CSAT feedback), extending the schema for telegram_chat_id unit-group routing and evaluating group-bot vs. WhatsApp (Fonnte) adoption trade-offs to reduce staff onboarding friction.<br />
-                      Defined ticket lifecycle audit rules and 3-tier SLA response-time benchmarks (&lt;30 min, 1 hr, &gt;1 hr) feeding into management&apos;s unit ranking dashboard, and configured local authentication and verification-free registration flows.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                </Fragment>
+                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
+                  Co-initiated and scoped an open-source internal hospital helpdesk (Laravel 10, Filament v2, zero licensing cost) across 8 operational units (IT, Pharmacy, K3, IPSRS, CSSD, etc.) and 112 incident categories, aligning a 5-person team on weekly progress reviews and 12 post-scoping adjustments.<br />
+                  Owned the 4-trigger event-driven Telegram webhook notification pipeline (new ticket dispatch, progress updates, overdue/completion alerts, and closed-loop CSAT feedback), extending the schema for telegram_chat_id unit-group routing and evaluating group-bot vs. WhatsApp (Fonnte) adoption trade-offs to reduce staff onboarding friction.<br />
+                  Defined ticket lifecycle audit rules and 3-tier SLA response-time benchmarks (&lt;30 min, 1 hr, &gt;1 hr) feeding into management&apos;s unit ranking dashboard, and configured local authentication and verification-free registration flows.
+                </p>
+              </ExpandableDrawer>
 
               <!-- Bangkit Academy -->
-              <div class="group ef-row py-3" data-expand-row>
-                <button
-                  type="button"
-                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
-                  data-expand-trigger
-                  aria-expanded="false"
-                  aria-controls="drawer-bangkit"
-                >
-                  <span class="ef-title-lg shrink-0">
-                    Bangkit Academy
+              <ExpandableDrawer
+                drawerId="drawer-bangkit"
+                title="Bangkit Academy"
+                titleClass="ef-title-lg shrink-0"
+              >
+                <Fragment slot="meta">
+                  <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
+                    Capstone PM Lead &amp; ML Apprentice
                   </span>
-                  <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end">
-                    <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
-                      Capstone PM Lead &amp; ML Apprentice
-                    </span>
-                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
-                      Sep 24 – Dec 24
-                    </span>
-                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
+                  <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                  <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
+                    Sep 24 – Dec 24
                   </span>
-                </button>
-                <div id="drawer-bangkit" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
-                      Directed a 6-engineer cross-functional squad across ML, Cloud, and Mobile tracks to ship CeKulit&apos;s skin diagnostic MVP 100% on schedule within an 8-week gate.<br />
-                      Authored the product PRD and commercialization roadmap across 3 B2B revenue pathways and 4-tier daily gamification retention loops (earning a 92.5/100 capstone jury score).<br />
-                      Architected unified REST APIs and Cloud Flask inference maintaining sub-$1/day operational COGS with 84%+ CNN accuracy.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                </Fragment>
+                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
+                  Directed a 6-engineer cross-functional squad across ML, Cloud, and Mobile tracks to ship CeKulit&apos;s skin diagnostic MVP 100% on schedule within an 8-week gate.<br />
+                  Authored the product PRD and commercialization roadmap across 3 B2B revenue pathways and 4-tier daily gamification retention loops (earning a 92.5/100 capstone jury score).<br />
+                  Architected unified REST APIs and Cloud Flask inference maintaining sub-$1/day operational COGS with 84%+ CNN accuracy.
+                </p>
+              </ExpandableDrawer>
             </div>
           </section>
 
@@ -501,204 +454,108 @@ const currentYear = new Date().getFullYear();
 
             <div class="border-t border-[var(--outline)]">
               <!-- WriteFrankly -->
-              <div class="group ef-row py-4" data-expand-row>
-                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
-                  <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
-                    <h3 class="ef-title-lg sm:shrink-0">
-                      <a
-                        href="https://writefrankly.ai.studio/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
-                      >
-                        <span>WriteFrankly</span>
-                        <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
-                      </a>
-                    </h3>
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 sm:hidden">Aug 2026</span>
-                  </div>
-                  <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Aug 2026</span>
-                      <span class="ef-meta-chip">Gemini API</span>
-                      <span class="ef-meta-chip">Cloud Run</span>
-                      <span class="ef-meta-chip">Next.js</span>
-                      <span class="ef-meta-chip">Web Crypto</span>
-                    </div>
-                    <button
-                      type="button"
-                      class="ef-row-toggle-btn shrink-0 -mr-2"
-                      data-expand-trigger
-                      aria-expanded="false"
-                      aria-controls="drawer-writefrankly"
-                      aria-label="Toggle details for WriteFrankly"
-                    >
-                      <span class="ef-expand-cue" aria-hidden="true">+</span>
-                    </button>
-                  </div>
+              <ExpandableDrawer
+                drawerId="drawer-writefrankly"
+                rowClass="py-4"
+                href="https://writefrankly.ai.studio/"
+                title="WriteFrankly"
+                mobileDate="Aug 2026"
+                toggleLabel="Toggle details for WriteFrankly"
+                metaClass="flex flex-wrap items-center justify-between sm:justify-end gap-1.5"
+              >
+                <div slot="meta" class="flex flex-wrap items-center gap-1.5">
+                  <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Aug 2026</span>
+                  <span class="ef-meta-chip">Gemini API</span>
+                  <span class="ef-meta-chip">Cloud Run</span>
+                  <span class="ef-meta-chip">Next.js</span>
+                  <span class="ef-meta-chip">Web Crypto</span>
                 </div>
-                <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
+                <p slot="summary" class="ef-body-md text-[var(--on-surface-variant)] mt-1">
                   Zero-knowledge journaling companion: in-RAM PII masking + Web Crypto AES-GCM 256-bit at rest.
                 </p>
-                <div id="drawer-writefrankly" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
-                      Private journaling companion for unvarnished reflection without performance or fear of consequence.<br />
-                      Engineered dynamic Gemini API dialogue flows with in-RAM PII masking, Web Crypto AES-GCM 256-bit encryption at rest, and instant onboarding on Cloud Run (TypeScript, Firebase) with zero data loss.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
+                  Private journaling companion for unvarnished reflection without performance or fear of consequence.<br />
+                  Engineered dynamic Gemini API dialogue flows with in-RAM PII masking, Web Crypto AES-GCM 256-bit encryption at rest, and instant onboarding on Cloud Run (TypeScript, Firebase) with zero data loss.
+                </p>
+              </ExpandableDrawer>
 
               <!-- MakanSini 2.0 -->
-              <div class="group ef-row py-4" data-expand-row>
-                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
-                  <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
-                    <h3 class="ef-title-lg sm:shrink-0">
-                      <a
-                        href="https://makansiniv2.ai.studio/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
-                      >
-                        <span>MakanSini 2.0</span>
-                        <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
-                      </a>
-                    </h3>
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 sm:hidden">May 2026</span>
-                  </div>
-                  <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">May 2026</span>
-                      <span class="ef-meta-chip">Gemini API</span>
-                      <span class="ef-meta-chip">Go</span>
-                      <span class="ef-meta-chip">React</span>
-                      <span class="ef-meta-chip">Cloud Run</span>
-                    </div>
-                    <button
-                      type="button"
-                      class="ef-row-toggle-btn shrink-0 -mr-2"
-                      data-expand-trigger
-                      aria-expanded="false"
-                      aria-controls="drawer-makansini"
-                      aria-label="Toggle details for MakanSini 2.0"
-                    >
-                      <span class="ef-expand-cue" aria-hidden="true">+</span>
-                    </button>
-                  </div>
+              <ExpandableDrawer
+                drawerId="drawer-makansini"
+                rowClass="py-4"
+                href="https://makansiniv2.ai.studio/"
+                title="MakanSini 2.0"
+                mobileDate="May 2026"
+                toggleLabel="Toggle details for MakanSini 2.0"
+                metaClass="flex flex-wrap items-center justify-between sm:justify-end gap-1.5"
+              >
+                <div slot="meta" class="flex flex-wrap items-center gap-1.5">
+                  <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">May 2026</span>
+                  <span class="ef-meta-chip">Gemini API</span>
+                  <span class="ef-meta-chip">Go</span>
+                  <span class="ef-meta-chip">React</span>
+                  <span class="ef-meta-chip">Cloud Run</span>
                 </div>
-                <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
+                <p slot="summary" class="ef-body-md text-[var(--on-surface-variant)] mt-1">
                   7-day culinary intelligence MVP · sub-400ms p95 · presented live at Google I/O 2026 (Mountain View).
                 </p>
-                <div id="drawer-makansini" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
-                      Mapped user story journeys to ship a cross-platform culinary intelligence MVP in 7 days.<br />
-                      Integrated Gemini and Google Places APIs on Cloud Run (Docker) with strict prompt-injection defenses and sub-400ms p95 latency; presented live at Google I/O 2026 (Mountain View) as a vibe-coding example case (handpicked by Google Creative Labs).
-                    </p>
-                  </div>
-                </div>
-              </div>
+                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
+                  Mapped user story journeys to ship a cross-platform culinary intelligence MVP in 7 days.<br />
+                  Integrated Gemini and Google Places APIs on Cloud Run (Docker) with strict prompt-injection defenses and sub-400ms p95 latency; presented live at Google I/O 2026 (Mountain View) as a vibe-coding example case (handpicked by Google Creative Labs).
+                </p>
+              </ExpandableDrawer>
 
               <!-- VeraGate -->
-              <div class="group ef-row py-4" data-expand-row>
-                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
-                  <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
-                    <h3 class="ef-title-lg sm:shrink-0">
-                      <a
-                        href="https://github.com/4ranklyn/veragate"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
-                      >
-                        <span>VeraGate</span>
-                        <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
-                      </a>
-                    </h3>
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 sm:hidden">Feb 2026</span>
-                  </div>
-                  <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Feb 2026</span>
-                      <span class="ef-meta-chip">Gemini 3</span>
-                      <span class="ef-meta-chip">Multi-Agent</span>
-                      <span class="ef-meta-chip">Next.js</span>
-                      <span class="ef-meta-chip">SSE</span>
-                    </div>
-                    <button
-                      type="button"
-                      class="ef-row-toggle-btn shrink-0 -mr-2"
-                      data-expand-trigger
-                      aria-expanded="false"
-                      aria-controls="drawer-veragate"
-                      aria-label="Toggle details for VeraGate"
-                    >
-                      <span class="ef-expand-cue" aria-hidden="true">+</span>
-                    </button>
-                  </div>
+              <ExpandableDrawer
+                drawerId="drawer-veragate"
+                rowClass="py-4"
+                href="https://github.com/4ranklyn/veragate"
+                title="VeraGate"
+                mobileDate="Feb 2026"
+                toggleLabel="Toggle details for VeraGate"
+                metaClass="flex flex-wrap items-center justify-between sm:justify-end gap-1.5"
+              >
+                <div slot="meta" class="flex flex-wrap items-center gap-1.5">
+                  <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Feb 2026</span>
+                  <span class="ef-meta-chip">Gemini 3</span>
+                  <span class="ef-meta-chip">Multi-Agent</span>
+                  <span class="ef-meta-chip">Next.js</span>
+                  <span class="ef-meta-chip">SSE</span>
                 </div>
-                <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
+                <p slot="summary" class="ef-body-md text-[var(--on-surface-variant)] mt-1">
                   Dual-agent (Watcher + Auditor) forensic engine catching video-vs-PDF contradictions via live SSE.
                 </p>
-                <div id="drawer-veragate" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
-                      Architected an autonomous multimodal forensic audit engine leveraging Gemini 3 (Watcher &amp; Auditor dual-agent architecture) to detect spatial, temporal, and specification contradictions between video evidence and technical PDF documentation.<br />
-                      Streaming real-time reasoning logs via Server-Sent Events (TypeScript, Docker).
-                    </p>
-                  </div>
-                </div>
-              </div>
+                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
+                  Architected an autonomous multimodal forensic audit engine leveraging Gemini 3 (Watcher &amp; Auditor dual-agent architecture) to detect spatial, temporal, and specification contradictions between video evidence and technical PDF documentation.<br />
+                  Streaming real-time reasoning logs via Server-Sent Events (TypeScript, Docker).
+                </p>
+              </ExpandableDrawer>
 
               <!-- CeKulit -->
-              <div class="group ef-row py-4" data-expand-row>
-                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
-                  <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
-                    <h3 class="ef-title-lg sm:shrink-0">
-                      <a
-                        href="https://github.com/4ranklyn/cekulit-ml"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
-                      >
-                        <span>CeKulit</span>
-                        <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
-                      </a>
-                    </h3>
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 sm:hidden">Sep 24 – Dec 24</span>
-                  </div>
-                  <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Sep 24 – Dec 24</span>
-                      <span class="ef-meta-chip">TensorFlow</span>
-                      <span class="ef-meta-chip">Flask API</span>
-                      <span class="ef-meta-chip">Google Cloud</span>
-                      <span class="ef-meta-chip">Python</span>
-                    </div>
-                    <button
-                      type="button"
-                      class="ef-row-toggle-btn shrink-0 -mr-2"
-                      data-expand-trigger
-                      aria-expanded="false"
-                      aria-controls="drawer-cekulit"
-                      aria-label="Toggle details for CeKulit"
-                    >
-                      <span class="ef-expand-cue" aria-hidden="true">+</span>
-                    </button>
-                  </div>
+              <ExpandableDrawer
+                drawerId="drawer-cekulit"
+                rowClass="py-4"
+                href="https://github.com/4ranklyn/cekulit-ml"
+                title="CeKulit"
+                mobileDate="Sep 24 – Dec 24"
+                toggleLabel="Toggle details for CeKulit"
+                metaClass="flex flex-wrap items-center justify-between sm:justify-end gap-1.5"
+              >
+                <div slot="meta" class="flex flex-wrap items-center gap-1.5">
+                  <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Sep 24 – Dec 24</span>
+                  <span class="ef-meta-chip">TensorFlow</span>
+                  <span class="ef-meta-chip">Flask API</span>
+                  <span class="ef-meta-chip">Google Cloud</span>
+                  <span class="ef-meta-chip">Python</span>
                 </div>
-                <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
+                <p slot="summary" class="ef-body-md text-[var(--on-surface-variant)] mt-1">
                   6-engineer AI skin diagnostic MVP · 84%+ CNN accuracy · sub-$1/day COGS · 92.5/100 jury score.
                 </p>
-                <div id="drawer-cekulit" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
-                      Directed a 6-engineer cross-functional squad across ML, Cloud, and Mobile tracks to deliver an AI skin diagnostic MVP on schedule.<br />
-                      Designed unified REST API contracts and schema mapping conditions to ingredients while optimizing TensorFlow CNN models (84%+ accuracy) deployed to Cloud Flask API with sub-$1/day COGS (92.5/100 jury score).
-                    </p>
-                  </div>
-                </div>
-              </div>
+                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
+                  Directed a 6-engineer cross-functional squad across ML, Cloud, and Mobile tracks to deliver an AI skin diagnostic MVP on schedule.<br />
+                  Designed unified REST API contracts and schema mapping conditions to ingredients while optimizing TensorFlow CNN models (84%+ accuracy) deployed to Cloud Flask API with sub-$1/day COGS (92.5/100 jury score).
+                </p>
+              </ExpandableDrawer>
             </div>
           </section>
 
@@ -777,84 +634,50 @@ const currentYear = new Date().getFullYear();
 
             <div class="border-t border-[var(--outline)]">
               <!-- Universitas Sebelas Maret -->
-              <div class="group ef-row py-3" data-expand-row>
-                <button
-                  type="button"
-                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
-                  data-expand-trigger
-                  aria-expanded="false"
-                  aria-controls="drawer-uns"
-                >
-                  <span class="ef-title-lg shrink-0">
-                    Universitas Sebelas Maret
+              <ExpandableDrawer
+                drawerId="drawer-uns"
+                title="Universitas Sebelas Maret"
+                titleClass="ef-title-lg shrink-0"
+              >
+                <Fragment slot="meta">
+                  <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
+                    B.Cs. (S.Kom.), Computer Science
                   </span>
-                  <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end">
-                    <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
-                      B.Cs. (S.Kom.), Computer Science
-                    </span>
-                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
-                      Aug 22 – Apr 26
-                    </span>
-                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
+                  <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                  <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0">
+                    Aug 22 – Apr 26
                   </span>
-                </button>
-                <div id="drawer-uns" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
-                      Graduated with a 3.67 GPA in Computer Science (Informatics Major, Humanized System Minor).<br />
-                      Rigorous coursework across Systems Analysis &amp; Design, IT Project Management, Software Engineering, and AI/ML, culminating in an IEEE-published undergraduate thesis.<br />
-                      Also served as Teaching Assistant for Data Structures and Algorithms in C++.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                </Fragment>
+                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
+                  Graduated with a 3.67 GPA in Computer Science (Informatics Major, Humanized System Minor).<br />
+                  Rigorous coursework across Systems Analysis &amp; Design, IT Project Management, Software Engineering, and AI/ML, culminating in an IEEE-published undergraduate thesis.<br />
+                  Also served as Teaching Assistant for Data Structures and Algorithms in C++.
+                </p>
+              </ExpandableDrawer>
 
               <!-- Undergraduate Thesis Spotlight (Child) -->
-              <div class="group ef-row py-4 pl-4 border-l border-[var(--outline-control)]" data-expand-row>
-                <div class="space-y-2">
-                  <div class="min-h-[44px] flex items-center justify-between gap-3">
-                    <h3 class="ef-title-md min-w-0">
-                      <a
-                        href="https://ieeexplore.ieee.org/document/11798906"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
-                      >
-                        <span>Swin Transformer &amp; IndoBARTv2 for Indonesian Image Captioning</span>
-                        <span class="text-sm text-[var(--accent)] select-none shrink-0" aria-hidden="true">↗</span>
-                      </a>
-                    </h3>
-                    <div class="flex items-center gap-1 shrink-0">
-                      <span class="ef-label-md text-[var(--on-surface-variant)]">IEEE · 2026</span>
-                      <button
-                        type="button"
-                        class="ef-row-toggle-btn shrink-0 -mr-2"
-                        data-expand-trigger
-                        aria-expanded="false"
-                        aria-controls="drawer-thesis"
-                        aria-label="Toggle details for Undergraduate Thesis"
-                      >
-                        <span class="ef-expand-cue" aria-hidden="true">+</span>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="ef-meta-chip">Undergraduate Thesis</span>
-                    <span class="ef-meta-chip">Deep Learning</span>
-                    <span class="ef-meta-chip">Vision-Language</span>
-                  </div>
+              <ExpandableDrawer
+                drawerId="drawer-thesis"
+                rowClass="py-4 pl-4 border-l border-[var(--outline-control)]"
+                href="https://ieeexplore.ieee.org/document/11798906"
+                title="Swin Transformer & IndoBARTv2 for Indonesian Image Captioning"
+                titleClass="ef-title-md min-w-0"
+                toggleLabel="Toggle details for Undergraduate Thesis"
+                headerRowClass="min-h-[44px] flex items-center justify-between gap-3"
+                metaClass="flex items-center gap-1 shrink-0"
+              >
+                <span slot="meta" class="ef-label-md text-[var(--on-surface-variant)]">IEEE · 2026</span>
+                <div slot="summary" class="flex flex-wrap items-center gap-1.5 mt-2">
+                  <span class="ef-meta-chip">Undergraduate Thesis</span>
+                  <span class="ef-meta-chip">Deep Learning</span>
+                  <span class="ef-meta-chip">Vision-Language</span>
                 </div>
-                <div id="drawer-thesis" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline)] mt-3">
-                      Lead author (supporting author: Dewi Wardani): Swin Transformer and IndoBARTv2 for Indonesian Language Image Captioning (IEEE, 2026).<br />
-                      Addresses the low-resource Indonesian multimodal gap (where English-centric captioning models degrade on localized context) by building an end-to-end Indonesian image-to-text pipeline for accessibility, assistive discovery, and localized visual search.<br />
-                      Couples a hierarchical Swin Transformer visual encoder (shifted-window self-attention for multi-scale spatial feature extraction) with an IndoBARTv2 sequence-to-sequence language decoder for fluent, semantically grounded Indonesian generation.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline)] mt-3">
+                  Lead author (supporting author: Dewi Wardani): Swin Transformer and IndoBARTv2 for Indonesian Language Image Captioning (IEEE, 2026).<br />
+                  Addresses the low-resource Indonesian multimodal gap (where English-centric captioning models degrade on localized context) by building an end-to-end Indonesian image-to-text pipeline for accessibility, assistive discovery, and localized visual search.<br />
+                  Couples a hierarchical Swin Transformer visual encoder (shifted-window self-attention for multi-scale spatial feature extraction) with an IndoBARTv2 sequence-to-sequence language decoder for fluent, semantically grounded Indonesian generation.
+                </p>
+              </ExpandableDrawer>
             </div>
           </section>
 
@@ -883,105 +706,80 @@ const currentYear = new Date().getFullYear();
             <!-- Quiet Collapsible Drawers (Click-Only so Scrolling Never Triggers Walls of Text) -->
             <div class="border-t border-[var(--outline)]">
               <!-- Awards & Certifications -->
-              <div id="achievements" class="group ef-row py-3" data-expand-row>
-                <button
-                  type="button"
-                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
-                  data-expand-trigger
-                  aria-expanded="false"
-                  aria-controls="drawer-achievements"
-                >
-                  <span class="ef-title-lg">
-                    Awards &amp; Certifications
-                  </span>
-                  <span class="flex items-center justify-between sm:justify-end gap-2.5 sm:shrink-0">
-                    <span class="ef-label-md text-[var(--on-surface-variant)]">6 awards · 9 certs · 22+ badges</span>
-                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
-                  </span>
-                </button>
-                <div id="drawer-achievements" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <div class="pt-3 space-y-4 pl-4 border-l border-[var(--outline-control)] mt-1">
-                      <div>
-                        <p class="ef-label-md text-[var(--on-surface)] mb-2">Awards · 2024 – 2026</p>
-                        <ul class="space-y-1.5 ef-body-md text-[var(--on-surface-variant)] list-disc list-outside ml-4">
-                          <li>Samsung Galaxy Campus National Champion (Fully Funded trip to Vietnam)</li>
-                          <li>Google I/O 2026 Students&apos; Dragons&apos; Den Winner (Global Marketing Pitch Challenge)</li>
-                          <li>1 of 12 Google AI Content Grand Champions</li>
-                          <li>1 of 6 Gemini Ramadan Content Champion</li>
-                          <li>Gemini Master Challenge Awardee</li>
-                          <li>1 of 3 Runner-Ups in #AutomateYourFuture Content Challenge</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <p class="ef-label-md text-[var(--on-surface)] mb-2">Certifications · 2024 – 2026</p>
-                        <ul class="space-y-1.5 ef-body-md text-[var(--on-surface-variant)] list-disc list-outside ml-4">
-                          <li>Google Project Management Professional Certificate (Google Skills)</li>
-                          <li>DeepLearning.AI Machine Learning Specialization</li>
-                          <li>DeepLearning.AI TensorFlow Developer Professional Certificate</li>
-                          <li>DeepLearning.AI Structuring Machine Learning Projects</li>
-                          <li>5-Day AI Agents Intensive with Google</li>
-                          <li>Gemini Certified Student &amp; Educator</li>
-                          <li>McKinsey Forward Program (McKinsey &amp; Company)</li>
-                          <li>Aspire Leaders Program Fellow (Aspire Institute)</li>
-                          <li>22+ Google Cloud Skill Badges including Deploy Multi-Agent Architectures, Vertex AI Gemini API, Cloud Run Serverless, BigQuery ML, Multimodal Vector Search &amp; RAG, Cloud Security, and Document AI</li>
-                        </ul>
-                      </div>
-                    </div>
+              <ExpandableDrawer
+                id="achievements"
+                drawerId="drawer-achievements"
+                title="Awards & Certifications"
+                titleClass="ef-title-lg"
+                metaClass="flex items-center justify-between sm:justify-end gap-2.5 sm:shrink-0"
+              >
+                <span slot="meta" class="ef-label-md text-[var(--on-surface-variant)]">6 awards · 9 certs · 22+ badges</span>
+                <div class="pt-3 space-y-4 pl-4 border-l border-[var(--outline-control)] mt-1">
+                  <div>
+                    <p class="ef-label-md text-[var(--on-surface)] mb-2">Awards · 2024 – 2026</p>
+                    <ul class="space-y-1.5 ef-body-md text-[var(--on-surface-variant)] list-disc list-outside ml-4">
+                      <li>Samsung Galaxy Campus National Champion (Fully Funded trip to Vietnam)</li>
+                      <li>Google I/O 2026 Students&apos; Dragons&apos; Den Winner (Global Marketing Pitch Challenge)</li>
+                      <li>1 of 12 Google AI Content Grand Champions</li>
+                      <li>1 of 6 Gemini Ramadan Content Champion</li>
+                      <li>Gemini Master Challenge Awardee</li>
+                      <li>1 of 3 Runner-Ups in #AutomateYourFuture Content Challenge</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="ef-label-md text-[var(--on-surface)] mb-2">Certifications · 2024 – 2026</p>
+                    <ul class="space-y-1.5 ef-body-md text-[var(--on-surface-variant)] list-disc list-outside ml-4">
+                      <li>Google Project Management Professional Certificate (Google Skills)</li>
+                      <li>DeepLearning.AI Machine Learning Specialization</li>
+                      <li>DeepLearning.AI TensorFlow Developer Professional Certificate</li>
+                      <li>DeepLearning.AI Structuring Machine Learning Projects</li>
+                      <li>5-Day AI Agents Intensive with Google</li>
+                      <li>Gemini Certified Student &amp; Educator</li>
+                      <li>McKinsey Forward Program (McKinsey &amp; Company)</li>
+                      <li>Aspire Leaders Program Fellow (Aspire Institute)</li>
+                      <li>22+ Google Cloud Skill Badges including Deploy Multi-Agent Architectures, Vertex AI Gemini API, Cloud Run Serverless, BigQuery ML, Multimodal Vector Search &amp; RAG, Cloud Security, and Document AI</li>
+                    </ul>
                   </div>
                 </div>
-              </div>
+              </ExpandableDrawer>
 
               <!-- Core Stack & Architecture -->
-              <div class="group ef-row py-3" data-expand-row>
-                <button
-                  type="button"
-                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
-                  data-expand-trigger
-                  aria-expanded="false"
-                  aria-controls="drawer-stack"
-                >
-                  <span class="ef-title-lg">
-                    Core Stack &amp; Tooling
-                  </span>
-                  <span class="flex items-center justify-between sm:justify-end gap-2.5 sm:shrink-0">
-                    <span class="ef-label-md text-[var(--on-surface-variant)]">PM · AI · Web · Backend · Cloud</span>
-                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
-                  </span>
-                </button>
-                <div id="drawer-stack" class="expandable-drawer">
-                  <div class="expandable-drawer-inner">
-                    <div class="pt-3 pl-4 border-l border-[var(--outline-control)] mt-1">
-                      <ul class="space-y-3 ef-body-md text-[var(--on-surface-variant)]">
-                        <li>
-                          <span class="block ef-title-md">Product Management &amp; Discovery</span>
-                          <span class="block mt-0.5">Product Discovery, PRD Authoring, Spec-Driven Development, User Story Mapping, Agile/Scrum, ICE, RICE &amp; MoSCoW Prioritization, Hypothesis Testing &amp; Experimentation, Retention &amp; Funnel Analysis, SQL / Product Analytics, Backlog Grooming, GTM Strategy, UX Journey Auditing, Stakeholder Management, Figma, Notion, Linear, Jira, Trello</span>
-                        </li>
-                        <li>
-                          <span class="block ef-title-md">AI &amp; Agentic Systems</span>
-                          <span class="block mt-0.5">Python, Google Gemini / GenAI SDK, Google ADK, OpenAI SDK, LangChain, RAG, ChromaDB, Hugging Face, TensorFlow, PyTorch, Multi-Agent Systems, Tool Calling &amp; Structured Outputs, Prompt Guardrails &amp; PII Masking, Agentic Driven Development, Harness Engineering, Context Management (MCP), Evals</span>
-                        </li>
-                        <li>
-                          <span class="block ef-title-md">Frontend &amp; Product</span>
-                          <span class="block mt-0.5">TypeScript, JavaScript, React, Next.js, Astro, Vite, Tailwind CSS, PWA</span>
-                        </li>
-                        <li>
-                          <span class="block ef-title-md">Backend &amp; Services</span>
-                          <span class="block mt-0.5">Go (Clean Architecture, GORM), PHP (Laravel), Node.js, Firebase / Firestore, SQL, RESTful APIs, Webhooks, Server-Sent Events (SSE), JSON Schema Design</span>
-                        </li>
-                        <li>
-                          <span class="block ef-title-md">Mobile</span>
-                          <span class="block mt-0.5">Kotlin, Java, Jetpack Compose, Capacitor</span>
-                        </li>
-                        <li>
-                          <span class="block ef-title-md">Infra, Cloud &amp; Quality</span>
-                          <span class="block mt-0.5">Google Cloud (Cloud Run, BigQuery), Docker, Antigravity CLI/SDK, GitHub Actions CI/CD, Git, Vitest, ESLint</span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
+              <ExpandableDrawer
+                drawerId="drawer-stack"
+                title="Core Stack & Tooling"
+                titleClass="ef-title-lg"
+                metaClass="flex items-center justify-between sm:justify-end gap-2.5 sm:shrink-0"
+              >
+                <span slot="meta" class="ef-label-md text-[var(--on-surface-variant)]">PM · AI · Web · Backend · Cloud</span>
+                <div class="pt-3 pl-4 border-l border-[var(--outline-control)] mt-1">
+                  <ul class="space-y-3 ef-body-md text-[var(--on-surface-variant)]">
+                    <li>
+                      <span class="block ef-title-md">Product Management &amp; Discovery</span>
+                      <span class="block mt-0.5">Product Discovery, PRD Authoring, Spec-Driven Development, User Story Mapping, Agile/Scrum, ICE, RICE &amp; MoSCoW Prioritization, Hypothesis Testing &amp; Experimentation, Retention &amp; Funnel Analysis, SQL / Product Analytics, Backlog Grooming, GTM Strategy, UX Journey Auditing, Stakeholder Management, Figma, Notion, Linear, Jira, Trello</span>
+                    </li>
+                    <li>
+                      <span class="block ef-title-md">AI &amp; Agentic Systems</span>
+                      <span class="block mt-0.5">Python, Google Gemini / GenAI SDK, Google ADK, OpenAI SDK, LangChain, RAG, ChromaDB, Hugging Face, TensorFlow, PyTorch, Multi-Agent Systems, Tool Calling &amp; Structured Outputs, Prompt Guardrails &amp; PII Masking, Agentic Driven Development, Harness Engineering, Context Management (MCP), Evals</span>
+                    </li>
+                    <li>
+                      <span class="block ef-title-md">Frontend &amp; Product</span>
+                      <span class="block mt-0.5">TypeScript, JavaScript, React, Next.js, Astro, Vite, Tailwind CSS, PWA</span>
+                    </li>
+                    <li>
+                      <span class="block ef-title-md">Backend &amp; Services</span>
+                      <span class="block mt-0.5">Go (Clean Architecture, GORM), PHP (Laravel), Node.js, Firebase / Firestore, SQL, RESTful APIs, Webhooks, Server-Sent Events (SSE), JSON Schema Design</span>
+                    </li>
+                    <li>
+                      <span class="block ef-title-md">Mobile</span>
+                      <span class="block mt-0.5">Kotlin, Java, Jetpack Compose, Capacitor</span>
+                    </li>
+                    <li>
+                      <span class="block ef-title-md">Infra, Cloud &amp; Quality</span>
+                      <span class="block mt-0.5">Google Cloud (Cloud Run, BigQuery), Docker, Antigravity CLI/SDK, GitHub Actions CI/CD, Git, Vitest, ESLint</span>
+                    </li>
+                  </ul>
                 </div>
-              </div>
+              </ExpandableDrawer>
             </div>
           </section>
 
@@ -1022,6 +820,19 @@ const currentYear = new Date().getFullYear();
           const expanded = row.classList.toggle('is-expanded');
           button.setAttribute('aria-expanded', String(expanded));
         });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        const active = document.activeElement;
+        if (!(active instanceof HTMLElement)) return;
+        const row = active.closest<HTMLElement>('[data-expand-row].is-expanded');
+        if (!row) return;
+        const trigger = row.querySelector<HTMLButtonElement>('[data-expand-trigger]');
+        if (!trigger) return;
+        row.classList.remove('is-expanded');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
       });
     </script>
   </body>
