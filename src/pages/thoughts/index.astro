@@ -1,22 +1,11 @@
 ---
-import '../../index.css';
-import FetchPatch from '../../components/FetchPatch.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { thoughts } from '../../data/thoughts';
 
 export const prerender = true;
-
-const currentYear = new Date().getFullYear();
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <FetchPatch />
-    <title>thoughts · jasson franklyn wang (personal site launchpad)</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=jf" />
-    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=jf" />
-    <link rel="apple-touch-icon" href="/favicon.svg?v=jf" />
+<BaseLayout title="thoughts · jasson franklyn wang (personal site launchpad)">
+  <Fragment slot="head">
     <meta
       name="description"
       content="Written perspectives on product management, agentic engineering, and modern software craft by Jasson Franklyn Wang."
@@ -51,24 +40,6 @@ const currentYear = new Date().getFullYear();
     />
     <meta name="twitter:image" content="https://franklyn.page/og-image.png" />
 
-    <meta name="color-scheme" content="light dark" />
-
-    <!-- Google Sans Flex & Oranienbaum (Exposed Frame v3 Typography) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
-      />
-    </noscript>
-
     <!-- Schema.org CollectionPage JSON-LD -->
     <script type="application/ld+json" is:inline>
     {
@@ -87,82 +58,74 @@ const currentYear = new Date().getFullYear();
       }
     }
     </script>
-  </head>
-  <body class="antialiased ef-body-lg min-h-screen flex flex-col justify-between px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24">
-    <main class="max-w-2xl md:max-w-3xl mx-auto w-full">
-      <article class="w-full space-y-10">
-        
-        <!-- Navigation Back -->
-        <nav aria-label="Back to launchpad" class="pb-4 border-b border-[var(--outline)]">
-          <a
-            href="/"
-            class="ef-link ef-label-lg min-h-[44px] inline-flex items-center gap-1.5"
-          >
-            ← Back to launchpad
-          </a>
-        </nav>
+  </Fragment>
 
-        <!-- Header -->
-        <header class="space-y-2">
-          <h1 class="ef-headline-lg text-[32px] sm:text-[44px] leading-[38px] sm:leading-[48px] tracking-[-0.8px]">
-            My Thoughts
-          </h1>
-          <p class="ef-editorial text-[20px] sm:text-[24px] leading-[28px] text-[var(--on-surface-variant)]">
-            (experience, public phenomenon, etc)
+  <article class="w-full space-y-10">
+    <!-- Navigation Back -->
+    <nav aria-label="Back to launchpad" class="pb-4 border-b border-[var(--outline)]">
+      <a
+        href="/"
+        class="ef-link ef-label-lg min-h-[44px] inline-flex items-center gap-1.5"
+      >
+        ← Back to launchpad
+      </a>
+    </nav>
+
+    <!-- Header -->
+    <header class="space-y-2">
+      <h1 class="ef-headline-lg text-[32px] sm:text-[44px] leading-[38px] sm:leading-[48px] tracking-[-0.8px]">
+        My Thoughts
+      </h1>
+      <p class="ef-editorial text-[20px] sm:text-[24px] leading-[28px] text-[var(--on-surface-variant)]">
+        (experience, public phenomenon, etc)
+      </p>
+    </header>
+
+    <!-- Thoughts Directory Linking to Individual Entries -->
+    <section class="border-t border-[var(--outline)]">
+      {thoughts.length === 0 ? (
+        <div class="py-10 border-b border-[var(--outline)] space-y-2">
+          <p class="ef-title-md">No thoughts published yet.</p>
+          <p class="ef-body-md text-[var(--on-surface-variant)]">
+            Check back soon or return to the main launchpad.
           </p>
-        </header>
-
-        <!-- Thoughts Directory Linking to Individual Entries -->
-        <section class="border-t border-[var(--outline)]">
-          {thoughts.length === 0 ? (
-            <div class="py-10 border-b border-[var(--outline)] space-y-2">
-              <p class="ef-title-md">No thoughts published yet.</p>
-              <p class="ef-body-md text-[var(--on-surface-variant)]">
-                Check back soon or return to the main launchpad.
-              </p>
+        </div>
+      ) : (
+        thoughts.map((thought) => (
+          <article class="group py-5 border-b border-[var(--outline)] space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6">
+              <h2 class="ef-title-lg min-w-0">
+                <a
+                  href={`/thoughts/${thought.slug}`}
+                  class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
+                >
+                  <span>{thought.title}</span>
+                  <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">→</span>
+                </a>
+              </h2>
+              <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                <span class="ef-label-md text-[var(--on-surface-variant)]">{thought.category} · {thought.date}</span>
+                <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+                <span class="ef-label-md text-[var(--on-surface-variant)]">{thought.readTime}</span>
+              </div>
             </div>
-          ) : (
-            thoughts.map((thought) => (
-              <article class="group py-5 border-b border-[var(--outline)] space-y-2">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6">
-                  <h2 class="ef-title-lg min-w-0">
-                    <a
-                      href={`/thoughts/${thought.slug}`}
-                      class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
-                    >
-                      <span>{thought.title}</span>
-                      <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">→</span>
-                    </a>
-                  </h2>
-                  <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
-                    <span class="ef-label-md text-[var(--on-surface-variant)]">{thought.category} · {thought.date}</span>
-                    <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
-                    <span class="ef-label-md text-[var(--on-surface-variant)]">{thought.readTime}</span>
-                  </div>
-                </div>
 
-                <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline)]">
-                  {thought.summary}
-                </p>
-              </article>
-            ))
-          )}
-        </section>
+            <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline)]">
+              {thought.summary}
+            </p>
+          </article>
+        ))
+      )}
+    </section>
 
-        <!-- In-Article Bottom Navigation -->
-        <nav aria-label="Bottom navigation" class="pt-4">
-          <a
-            href="/"
-            class="ef-btn ef-btn-secondary"
-          >
-            ← Back to launchpad
-          </a>
-        </nav>
-      </article>
-    </main>
-
-    <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] text-[var(--on-surface-variant)] select-none">
-      <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
-    </footer>
-  </body>
-</html>
+    <!-- In-Article Bottom Navigation -->
+    <nav aria-label="Bottom navigation" class="pt-4">
+      <a
+        href="/"
+        class="ef-btn ef-btn-secondary"
+      >
+        ← Back to launchpad
+      </a>
+    </nav>
+  </article>
+</BaseLayout>

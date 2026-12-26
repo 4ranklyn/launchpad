@@ -1,11 +1,22 @@
-export interface ThoughtBlock {
-  type: 'p' | 'h2' | 'h3' | 'blockquote' | 'img' | 'ul';
-  text?: string;
-  items?: string[];
-  src?: string;
-  alt?: string;
+export type ThoughtBlock =
+  | { type: 'p' | 'h2' | 'h3' | 'blockquote'; text: string }
+  | { type: 'ul'; items: string[] }
+  | {
+      type: 'img';
+      src: string;
+      alt: string;
+      caption?: string;
+      longDescription?: string;
+      size?: 'wide' | 'compact';
+      width?: number;
+      height?: number;
+    };
+
+export interface ThoughtCoverImage {
+  src: string;
+  alt: string;
   caption?: string;
-  size?: 'wide' | 'compact';
+  longDescription?: string;
   width?: number;
   height?: number;
 }
@@ -20,15 +31,61 @@ export interface ThoughtEntry {
   summary: string;
   paragraphs: string[];
   externalUrl?: string;
-  coverImage?: {
-    src: string;
-    alt: string;
-    caption?: string;
-    width?: number;
-    height?: number;
-  };
+  coverImage?: ThoughtCoverImage;
   contentBlocks?: ThoughtBlock[];
   disclaimer?: string;
+}
+
+function normalizeText(value: string): string {
+  return value.trim().toLowerCase();
+}
+
+export function validateThoughtAccessibility(thought: ThoughtEntry): void {
+  const normalizedTitle = normalizeText(thought.title);
+
+  if (thought.coverImage) {
+    const normalizedAlt = normalizeText(thought.coverImage.alt);
+    if (!normalizedAlt) {
+      throw new Error(`[a11y] Essay "${thought.slug}" coverImage must have non-empty alt text.`);
+    }
+    if (normalizedAlt === normalizedTitle) {
+      throw new Error(`[a11y] Essay "${thought.slug}" coverImage alt duplicates the essay title verbatim.`);
+    }
+    if (thought.coverImage.caption && normalizedAlt === normalizeText(thought.coverImage.caption)) {
+      throw new Error(`[a11y] Essay "${thought.slug}" coverImage alt duplicates its caption verbatim.`);
+    }
+  }
+
+  let currentHeadingLevel = 1; // <h1> is rendered by the article title
+  for (const [blockIndex, block] of (thought.contentBlocks ?? []).entries()) {
+    if (block.type === 'h2') {
+      currentHeadingLevel = 2;
+    } else if (block.type === 'h3') {
+      if (currentHeadingLevel < 2) {
+        throw new Error(
+          `[a11y] Essay "${thought.slug}" skips heading level (h1 -> h3) at contentBlocks[${blockIndex}]: "${block.text}".`
+        );
+      }
+      currentHeadingLevel = 3;
+    } else if (block.type === 'img') {
+      const normalizedAlt = normalizeText(block.alt);
+      if (!normalizedAlt) {
+        throw new Error(
+          `[a11y] Essay "${thought.slug}" image at contentBlocks[${blockIndex}] must have non-empty alt text.`
+        );
+      }
+      if (normalizedAlt === normalizedTitle) {
+        throw new Error(
+          `[a11y] Essay "${thought.slug}" image at contentBlocks[${blockIndex}] alt duplicates the essay title verbatim.`
+        );
+      }
+      if (block.caption && normalizedAlt === normalizeText(block.caption)) {
+        throw new Error(
+          `[a11y] Essay "${thought.slug}" image at contentBlocks[${blockIndex}] alt duplicates its caption verbatim.`
+        );
+      }
+    }
+  }
 }
 
 export const thoughts: ThoughtEntry[] = [
@@ -148,7 +205,7 @@ export const thoughts: ThoughtEntry[] = [
     externalUrl: 'https://www.linkedin.com/pulse/memo-from-valley-when-young-local-ambition-met-core-all-wang-p6wzc/',
     coverImage: {
       src: '/thoughts/what-mountain-view-taught-me/touchdown-golden-gate.webp',
-      alt: 'Memo from The Valley: When Young Local Ambition Met the Core of All Tech',
+      alt: 'Jasson Franklyn Wang smiling in a white t-shirt by a red railing with the Golden Gate Bridge and Marin Headlands under a clear blue sky behind him',
       caption: "Touchdown! We're at the legendary Golden Gate!",
       width: 1280,
       height: 720
@@ -165,7 +222,7 @@ export const thoughts: ThoughtEntry[] = [
       {
         type: 'img',
         src: '/thoughts/what-mountain-view-taught-me/7-ambassadors-delegates.webp',
-        alt: '7 Google Indonesian Ambassador Delegates',
+        alt: 'Seven Indonesian Google Student Ambassadors wearing light blue and white varsity jackets cheering with raised hands in front of a red-and-white striped wall',
         caption: '7 Google Indonesian Ambassador Delegates',
         size: 'compact',
         width: 1000,
@@ -198,7 +255,7 @@ export const thoughts: ThoughtEntry[] = [
       {
         type: 'img',
         src: '/thoughts/what-mountain-view-taught-me/presenting-makansini.webp',
-        alt: 'presenting my MakanSini prototype (read: EatHere)',
+        alt: 'Jasson Franklyn Wang wearing a patterned batik shirt and speaking into a handheld microphone during a Google I/O session while two hosts listen by a sunlit window',
         caption: 'presenting my MakanSini prototype (read: EatHere)',
         size: 'wide',
         width: 1448,
@@ -223,7 +280,7 @@ export const thoughts: ThoughtEntry[] = [
       {
         type: 'img',
         src: '/thoughts/what-mountain-view-taught-me/winning-ten-dragons.webp',
-        alt: 'the winning Ten Dragons!',
+        alt: 'Selfie of four smiling Google Student Ambassadors in an event room after winning the Dragons\' Den pitch challenge, with a QR code projected behind them',
         caption: 'the winning Ten Dragons!',
         size: 'compact',
         width: 1000,
@@ -240,7 +297,7 @@ export const thoughts: ThoughtEntry[] = [
       {
         type: 'img',
         src: '/thoughts/what-mountain-view-taught-me/final-photo-together.webp',
-        alt: 'final photo together!',
+        alt: 'Large group of international Google Student Ambassadors posing beneath a red and purple balloon arch with a Google I/O backdrop, with Jasson seated in front beside an #IOStudents26 sign',
         caption: 'final photo together!',
         size: 'wide',
         width: 1488,
@@ -277,7 +334,8 @@ export const thoughts: ThoughtEntry[] = [
       {
         type: 'img',
         src: '/thoughts/what-mountain-view-taught-me/job-applications-3-months.webp',
-        alt: 'Job Application Tracker',
+        alt: 'Dark-mode Job Application Tracker spreadsheet showing 99 total applications, 2 in selection, 2 active interviews, and 1 offer over three months',
+        longDescription: 'Job Application Tracker spreadsheet summary over 3 months: Total Applications: 99; In Selection: 2; Active Interviews: 2; Offers: 1. Below the summary row, individual company and role entries are redacted in blue while status labels such as Selection, Rejected, and Offer remain visible alongside September 2026 application dates.',
         caption: 'no words needed (this is in 3 months)',
         size: 'wide',
         width: 1212,
@@ -290,7 +348,7 @@ export const thoughts: ThoughtEntry[] = [
       {
         type: 'img',
         src: '/thoughts/what-mountain-view-taught-me/ship-has-set-for-land.webp',
-        alt: 'the ship has set for land after 3 months',
+        alt: 'Group of new Privy interns smiling in a wood-paneled conference room holding red Privy welcome boxes, with remote colleagues joining on a large video call screen behind them',
         caption: 'the ship has set for land after 3 months',
         size: 'compact',
         width: 1160,

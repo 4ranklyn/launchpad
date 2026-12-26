@@ -1,11 +1,15 @@
 ---
-import '../../index.css';
-import FetchPatch from '../../components/FetchPatch.astro';
-import { thoughts, type ThoughtEntry } from '../../data/thoughts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EssayFigure from '../../components/EssayFigure.astro';
+import { thoughts, validateThoughtAccessibility, type ThoughtEntry } from '../../data/thoughts';
 
 export const prerender = true;
 
 export function getStaticPaths() {
+  for (const thought of thoughts) {
+    validateThoughtAccessibility(thought);
+  }
+
   return thoughts.map((thought, index) => {
     const nextThought = thoughts[(index + 1) % thoughts.length];
     const prevThought = thoughts[(index - 1 + thoughts.length) % thoughts.length];
@@ -23,23 +27,14 @@ interface Props {
 }
 
 const { thought, nextThought } = Astro.props;
-const currentYear = new Date().getFullYear();
 const canonicalUrl = `https://franklyn.page/thoughts/${thought.slug}`;
 const normalizedExternalUrl = thought.externalUrl?.trim().replace(/\/+$/, '');
 const showExternalLink = Boolean(
   normalizedExternalUrl && normalizedExternalUrl !== canonicalUrl
 );
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <FetchPatch />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=jf" />
-    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=jf" />
-    <link rel="apple-touch-icon" href="/favicon.svg?v=jf" />
-    <title>{thought.title} · jasson franklyn wang</title>
+<BaseLayout title={`${thought.title} · jasson franklyn wang`}>
+  <Fragment slot="head">
     <meta name="description" content={thought.summary} />
     <meta name="author" content="Jasson Franklyn Wang" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -68,24 +63,6 @@ const showExternalLink = Boolean(
     <meta name="twitter:description" content={thought.summary} />
     <meta name="twitter:image" content={thought.coverImage?.src ? `https://franklyn.page${thought.coverImage.src}` : "https://franklyn.page/og-image.png"} />
 
-    <meta name="color-scheme" content="light dark" />
-
-    <!-- Google Sans Flex & Oranienbaum (Exposed Frame v3 Typography) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
-      />
-    </noscript>
-
     <!-- Schema.org BlogPosting / Article JSON-LD for AEO & Semantic Search -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -113,180 +90,154 @@ const showExternalLink = Boolean(
       },
       "url": `https://franklyn.page/thoughts/${thought.slug}`
     })} />
-  </head>
-  <body class="antialiased ef-body-lg min-h-screen flex flex-col justify-between px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24">
-    <main class="max-w-2xl md:max-w-3xl mx-auto w-full">
-      <article class="w-full space-y-10">
-        
-        <!-- Breadcrumb Navigation -->
-        <nav aria-label="Breadcrumb" class="flex items-center gap-3 pb-4 border-b border-[var(--outline)]">
+  </Fragment>
+
+  <article class="w-full space-y-10">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="flex items-center gap-3 pb-4 border-b border-[var(--outline)]">
+      <a
+        href="/"
+        class="ef-link ef-label-lg min-h-[44px] inline-flex items-center"
+      >
+        ← Launchpad
+      </a>
+      <span class="text-[var(--outline-control)] select-none" aria-hidden="true">/</span>
+      <a
+        href="/thoughts"
+        class="ef-link ef-label-lg min-h-[44px] inline-flex items-center"
+      >
+        Thoughts
+      </a>
+    </nav>
+
+    <!-- Article Header -->
+    <header class="space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="ef-meta-chip">{thought.category}</span>
+        <span class="ef-label-md text-[var(--on-surface-variant)]">{thought.date}</span>
+        <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
+        <span class="ef-label-md text-[var(--on-surface-variant)]">{thought.readTime}</span>
+      </div>
+
+      <div class="flex items-start justify-between gap-4">
+        <h1 class="ef-headline-lg text-[32px] sm:text-[44px] leading-[38px] sm:leading-[50px] tracking-[-0.8px]">
+          {thought.title}
+        </h1>
+        {showExternalLink && (
           <a
-            href="/"
-            class="ef-link ef-label-lg min-h-[44px] inline-flex items-center"
+            href={thought.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open original publication"
+            aria-label="Open original publication"
+            class="ef-btn ef-btn-icon shrink-0"
           >
-            ← Launchpad
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
           </a>
-          <span class="text-[var(--outline-control)] select-none" aria-hidden="true">/</span>
-          <a
-            href="/thoughts"
-            class="ef-link ef-label-lg min-h-[44px] inline-flex items-center"
-          >
-            Thoughts
-          </a>
-        </nav>
-
-        <!-- Article Header -->
-        <header class="space-y-4">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="ef-meta-chip">{thought.category}</span>
-            <span class="ef-label-md text-[var(--on-surface-variant)]">{thought.date}</span>
-            <span class="text-[var(--outline-control)] select-none" aria-hidden="true">·</span>
-            <span class="ef-label-md text-[var(--on-surface-variant)]">{thought.readTime}</span>
-          </div>
-
-          <div class="flex items-start justify-between gap-4">
-            <h1 class="ef-headline-lg text-[32px] sm:text-[44px] leading-[38px] sm:leading-[50px] tracking-[-0.8px]">
-              {thought.title}
-            </h1>
-            {showExternalLink && (
-              <a
-                href={thought.externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Open original publication"
-                aria-label="Open original publication"
-                class="ef-btn ef-btn-icon shrink-0"
-              >
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                  <polyline points="15 3 21 3 21 9"></polyline>
-                  <line x1="10" y1="14" x2="21" y2="3"></line>
-                </svg>
-              </a>
-            )}
-          </div>
-
-          {thought.disclaimer && (
-            <p class="ef-body-sm text-[var(--on-surface-variant)]">
-              {thought.disclaimer}
-            </p>
-          )}
-        </header>
-
-        <!-- Cover Image (Zero Shadows, Crisp 1px Hairline Frame) -->
-        {thought.coverImage && (
-          <figure class="pt-2">
-            <div class="overflow-hidden rounded-[8px] border border-[var(--outline)] bg-[var(--surface-container-low)]">
-              <img
-                src={thought.coverImage.src}
-                alt={thought.coverImage.alt}
-                width={thought.coverImage.width}
-                height={thought.coverImage.height}
-                class="w-full h-auto max-h-[560px] object-cover"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-            </div>
-            {thought.coverImage.caption && (
-              <figcaption class="mt-2 ef-body-sm text-[var(--on-surface-variant)]">
-                {thought.coverImage.caption}
-              </figcaption>
-            )}
-          </figure>
         )}
+      </div>
 
-        <!-- Article Content -->
-        <section class="space-y-6 ef-body-lg leading-[1.75] text-[var(--on-surface)] pt-4 border-t border-[var(--outline)]">
-          {thought.contentBlocks ? (
-            thought.contentBlocks.map((block) => {
-              if (block.type === 'h2') {
-                return (
-                  <h2 class="ef-headline-lg pt-8 pb-1">
-                    {block.text}
-                  </h2>
-                );
-              }
-              if (block.type === 'h3') {
-                return (
-                  <h3 class="ef-headline-md pt-5 pb-0.5">
-                    {block.text}
-                  </h3>
-                );
-              }
-              if (block.type === 'blockquote') {
-                return (
-                  <blockquote class="ef-editorial text-[24px] sm:text-[28px] leading-[34px] pl-5 border-l border-[var(--outline-strong)] my-6 text-[var(--on-surface)]">
-                    {block.text}
-                  </blockquote>
-                );
-              }
-              if (block.type === 'ul') {
-                return (
-                  <ul class="list-disc pl-6 space-y-2 ef-body-lg leading-[1.75] text-[var(--on-surface)] my-4">
-                    {block.items?.map((item) => (
-                      <li class="pl-1">{item}</li>
-                    ))}
-                  </ul>
-                );
-              }
-              if (block.type === 'img') {
-                const isCompact = block.size === 'compact';
-                return (
-                  <figure class={`my-8 ${isCompact ? 'max-w-sm sm:max-w-md mx-auto' : 'w-full'}`}>
-                    <div class="overflow-hidden rounded-[8px] border border-[var(--outline)] bg-[var(--surface-container-low)]">
-                      <img
-                        src={block.src}
-                        alt={block.alt ?? ''}
-                        width={block.width}
-                        height={block.height}
-                        loading="lazy"
-                        decoding="async"
-                        class={`w-full h-auto object-cover ${isCompact ? 'max-h-[460px]' : 'max-h-[540px]'}`}
-                      />
-                    </div>
-                    {block.caption && (
-                      <figcaption class="mt-2 text-center ef-body-sm text-[var(--on-surface-variant)]">
-                        {block.caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                );
-              }
-              return <p>{block.text}</p>;
-            })
-          ) : (
-            thought.paragraphs.map((para) => (
-              <p>{para}</p>
-            ))
-          )}
-        </section>
+      {thought.disclaimer && (
+        <p class="ef-body-sm text-[var(--on-surface-variant)]">
+          {thought.disclaimer}
+        </p>
+      )}
+    </header>
 
-        <!-- Post Navigation & Up Next -->
-        <nav aria-label="Article navigation" class="pt-8 border-t border-[var(--outline)]">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <a
-              href="/thoughts"
-              class="ef-btn ef-btn-secondary w-fit"
-            >
-              ← All thoughts
-            </a>
+    <!-- Cover Image (Zero Shadows, Crisp 1px Hairline Frame) -->
+    {thought.coverImage && (
+      <EssayFigure
+        src={thought.coverImage.src}
+        alt={thought.coverImage.alt}
+        width={thought.coverImage.width}
+        height={thought.coverImage.height}
+        caption={thought.coverImage.caption}
+        longDescription={thought.coverImage.longDescription}
+        variant="cover"
+        descId={`${thought.slug}-cover-desc`}
+      />
+    )}
 
-            {nextThought && nextThought.slug !== thought.slug && (
-              <a
-                href={`/thoughts/${nextThought.slug}`}
-                class="ef-link ef-label-lg min-h-[44px] inline-flex items-center sm:justify-end text-right"
-              >
-                Next: {nextThought.title} →
-              </a>
-            )}
-          </div>
-        </nav>
-      </article>
-    </main>
+    <!-- Article Content -->
+    <section class="space-y-6 ef-body-lg leading-[1.75] text-[var(--on-surface)] pt-4 border-t border-[var(--outline)]">
+      {thought.contentBlocks ? (
+        thought.contentBlocks.map((block, index) => {
+          if (block.type === 'h2') {
+            return (
+              <h2 class="ef-headline-lg pt-8 pb-1">
+                {block.text}
+              </h2>
+            );
+          }
+          if (block.type === 'h3') {
+            return (
+              <h3 class="ef-headline-md pt-5 pb-0.5">
+                {block.text}
+              </h3>
+            );
+          }
+          if (block.type === 'blockquote') {
+            return (
+              <blockquote class="ef-editorial text-[24px] sm:text-[28px] leading-[34px] pl-5 border-l border-[var(--outline-strong)] my-6 text-[var(--on-surface)]">
+                {block.text}
+              </blockquote>
+            );
+          }
+          if (block.type === 'ul') {
+            return (
+              <ul class="list-disc pl-6 space-y-2 ef-body-lg leading-[1.75] text-[var(--on-surface)] my-4">
+                {block.items.map((item) => (
+                  <li class="pl-1">{item}</li>
+                ))}
+              </ul>
+            );
+          }
+          if (block.type === 'img') {
+            return (
+              <EssayFigure
+                src={block.src}
+                alt={block.alt}
+                width={block.width}
+                height={block.height}
+                caption={block.caption}
+                longDescription={block.longDescription}
+                variant={block.size === 'compact' ? 'compact' : 'wide'}
+                descId={`${thought.slug}-figure-${index}-desc`}
+              />
+            );
+          }
+          return <p>{block.text}</p>;
+        })
+      ) : (
+        thought.paragraphs.map((para) => (
+          <p>{para}</p>
+        ))
+      )}
+    </section>
 
-    <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] text-[var(--on-surface-variant)] select-none">
-      <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
-    </footer>
-  </body>
-</html>
+    <!-- Post Navigation & Up Next -->
+    <nav aria-label="Article navigation" class="pt-8 border-t border-[var(--outline)]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <a
+          href="/thoughts"
+          class="ef-btn ef-btn-secondary w-fit"
+        >
+          ← All thoughts
+        </a>
+
+        {nextThought && nextThought.slug !== thought.slug && (
+          <a
+            href={`/thoughts/${nextThought.slug}`}
+            class="ef-link ef-label-lg min-h-[44px] inline-flex items-center sm:justify-end text-right"
+          >
+            Next: {nextThought.title} →
+          </a>
+        )}
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  caption?: string;
+  longDescription?: string;
+  variant: 'cover' | 'wide' | 'compact';
+  descId?: string;
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  caption,
+  longDescription,
+  variant,
+  descId,
+} = Astro.props;
+
+const isCover = variant === 'cover';
+const isCompact = variant === 'compact';
+
+const figureClass = isCover
+  ? 'pt-2'
+  : `my-8 ${isCompact ? 'max-w-sm sm:max-w-md mx-auto' : 'w-full'}`;
+
+const imgClass = isCover
+  ? 'w-full h-auto max-h-[560px] object-cover'
+  : `w-full h-auto object-cover ${isCompact ? 'max-h-[460px]' : 'max-h-[540px]'}`;
+
+const captionClass = isCover
+  ? 'mt-2 ef-body-sm text-[var(--on-surface-variant)]'
+  : 'mt-2 text-center ef-body-sm text-[var(--on-surface-variant)]';
+
+const resolvedDescId = longDescription ? (descId ?? 'figure-desc') : undefined;
+---
+
+<figure class={figureClass}>
+  <div class="overflow-hidden rounded-[8px] border border-[var(--outline)] bg-[var(--surface-container-low)]">
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      aria-describedby={resolvedDescId}
+      class={imgClass}
+      loading={isCover ? 'eager' : 'lazy'}
+      fetchpriority={isCover ? 'high' : undefined}
+      decoding="async"
+    />
+  </div>
+  {caption && (
+    <figcaption class={captionClass}>
+      {caption}
+    </figcaption>
+  )}
+  {longDescription && resolvedDescId && (
+    <p id={resolvedDescId} class="sr-only">
+      {longDescription}
+    </p>
+  )}
+</figure>
