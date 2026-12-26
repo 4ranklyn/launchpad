@@ -1,0 +1,38 @@
+---
+import '../index.css';
+import FetchPatch from '../components/FetchPatch.astro';
+import FontHead from '../components/FontHead.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <FetchPatch />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=jf" />
+    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=jf" />
+    <link rel="apple-touch-icon" href="/favicon.svg?v=jf" />
+    <meta name="color-scheme" content="light dark" />
+    <slot name="head" />
+    <FontHead />
+  </head>
+  <body class="antialiased ef-body-lg min-h-screen flex flex-col justify-between px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24">
+    <main class="max-w-2xl md:max-w-3xl mx-auto w-full">
+      <slot />
+    </main>
+
+    <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] text-[var(--on-surface-variant)] select-none">
+      <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
+    </footer>
+
+    <slot name="scripts" />
+  </body>
+</html>

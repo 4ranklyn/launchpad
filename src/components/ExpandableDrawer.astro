@@ -1,0 +1,96 @@
+---
+interface Props {
+  id?: string;
+  drawerId: string;
+  rowClass?: string;
+  /**
+   * When provided, renders a sibling external link header alongside a dedicated
+   * native `<button>` toggle so interactive `<a>` and `<button>` are never nested.
+   */
+  href?: string;
+  title?: string;
+  titleClass?: string;
+  toggleLabel?: string;
+  mobileDate?: string;
+  metaClass?: string;
+  headerRowClass?: string;
+}
+
+const {
+  id,
+  drawerId,
+  rowClass = 'py-3',
+  href,
+  title,
+  titleClass = 'ef-title-lg sm:shrink-0',
+  toggleLabel,
+  mobileDate,
+  metaClass = 'flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end',
+  headerRowClass = 'min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4',
+} = Astro.props;
+
+const isLinkRow = Boolean(href);
+---
+
+<div id={id} class={`group ef-row ${rowClass}`} data-expand-row>
+  {isLinkRow ? (
+    <>
+      <div class={headerRowClass}>
+        <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+          <h3 class={titleClass}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
+            >
+              <span>{title}</span>
+              <span class="text-sm text-[var(--accent)] select-none shrink-0" aria-hidden="true">↗</span>
+            </a>
+          </h3>
+          {mobileDate && (
+            <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 sm:hidden">{mobileDate}</span>
+          )}
+        </div>
+        <div class={metaClass}>
+          <slot name="meta" />
+          <button
+            type="button"
+            class="expand-trigger ef-row-toggle-btn shrink-0 -mr-2"
+            data-expand-trigger
+            aria-expanded="false"
+            aria-controls={drawerId}
+            aria-label={toggleLabel ?? `Toggle details for ${title}`}
+          >
+            <span class="ef-expand-cue" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+      <slot name="summary" />
+    </>
+  ) : (
+    <h3 class="w-full">
+      <button
+        type="button"
+        class="expand-trigger ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+        data-expand-trigger
+        aria-expanded="false"
+        aria-controls={drawerId}
+      >
+        <span class={titleClass}>
+          {title}
+        </span>
+        <span class={metaClass}>
+          <slot name="meta" />
+          <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
+        </span>
+      </button>
+    </h3>
+  )}
+
+  <div id={drawerId} class="expandable-drawer">
+    <div class="expandable-drawer-inner">
+      <slot />
+    </div>
+  </div>
+</div>

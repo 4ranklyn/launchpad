@@ -1,79 +1,44 @@
 ---
-import '../index.css';
-import FetchPatch from '../components/FetchPatch.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 export const prerender = true;
-
-const currentYear = new Date().getFullYear();
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <FetchPatch />
-    <title>404 · jasson franklyn wang (personal site launchpad)</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=jf" />
-    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=jf" />
-    <link rel="apple-touch-icon" href="/favicon.svg?v=jf" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
-      />
-    </noscript>
-  </head>
-  <body class="antialiased ef-body-lg min-h-screen flex flex-col justify-between px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24">
-    <main class="max-w-2xl md:max-w-3xl mx-auto w-full">
-      <article class="w-full space-y-10">
-        <nav aria-label="Back to launchpad" class="pb-4 border-b border-[var(--outline)]">
-          <a
-            href="/"
-            class="ef-link ef-label-lg min-h-[44px] inline-flex items-center gap-1.5"
-          >
-            ← Back to launchpad
-          </a>
-        </nav>
+<BaseLayout title="404 · jasson franklyn wang (personal site launchpad)">
+  <meta slot="head" name="robots" content="noindex, nofollow" />
 
-        <header class="space-y-4 pt-2">
-          <p class="ef-label-md text-[var(--error)]">404 · Page not found</p>
-          <h1 class="ef-headline-lg text-[32px] sm:text-[44px] leading-[38px] sm:leading-[48px] tracking-[-0.8px]">
-            This page doesn&apos;t exist.
-          </h1>
-          <p class="ef-body-lg text-[var(--on-surface-variant)] max-w-xl">
-            The link you followed may be broken or the page may have moved. Head back to the launchpad or browse my thoughts instead.
-          </p>
-        </header>
+  <article class="w-full space-y-10">
+    <nav aria-label="Back to launchpad" class="pb-4 border-b border-[var(--outline)]">
+      <a
+        href="/"
+        class="ef-link ef-label-lg min-h-[44px] inline-flex items-center gap-1.5"
+      >
+        ← Back to launchpad
+      </a>
+    </nav>
 
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a
-            href="/"
-            class="ef-btn ef-btn-primary"
-          >
-            Go to launchpad
-          </a>
-          <a
-            href="/thoughts"
-            class="ef-btn ef-btn-secondary"
-          >
-            Read thoughts
-          </a>
-        </div>
-      </article>
-    </main>
+    <header class="space-y-4 pt-2">
+      <p class="ef-label-md text-[var(--error)]">404 · Page not found</p>
+      <h1 class="ef-headline-lg text-[32px] sm:text-[44px] leading-[38px] sm:leading-[48px] tracking-[-0.8px]">
+        This page doesn&apos;t exist.
+      </h1>
+      <p class="ef-body-lg text-[var(--on-surface-variant)] max-w-xl">
+        The link you followed may be broken or the page may have moved. Head back to the launchpad or browse my thoughts instead.
+      </p>
+    </header>
 
-    <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] text-[var(--on-surface-variant)] select-none">
-      <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
-    </footer>
-  </body>
-</html>
+    <div class="flex flex-wrap items-center gap-3 pt-2">
+      <a
+        href="/"
+        class="ef-btn ef-btn-primary"
+      >
+        Go to launchpad
+      </a>
+      <a
+        href="/thoughts"
+        class="ef-btn ef-btn-secondary"
+      >
+        Read thoughts
+      </a>
+    </div>
+  </article>
+</BaseLayout>
