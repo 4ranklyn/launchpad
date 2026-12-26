@@ -1,24 +1,29 @@
+import type { ImageMetadata } from 'astro';
+import touchdownGoldenGate from '../assets/thoughts/what-mountain-view-taught-me/touchdown-golden-gate.webp';
+import sevenAmbassadorsDelegates from '../assets/thoughts/what-mountain-view-taught-me/7-ambassadors-delegates.webp';
+import presentingMakansini from '../assets/thoughts/what-mountain-view-taught-me/presenting-makansini.webp';
+import winningTenDragons from '../assets/thoughts/what-mountain-view-taught-me/winning-ten-dragons.webp';
+import finalPhotoTogether from '../assets/thoughts/what-mountain-view-taught-me/final-photo-together.webp';
+import jobApplications3Months from '../assets/thoughts/what-mountain-view-taught-me/job-applications-3-months.webp';
+import shipHasSetForLand from '../assets/thoughts/what-mountain-view-taught-me/ship-has-set-for-land.webp';
+
 export type ThoughtBlock =
   | { type: 'p' | 'h2' | 'h3' | 'blockquote'; text: string }
   | { type: 'ul'; items: string[] }
   | {
       type: 'img';
-      src: string;
+      src: ImageMetadata;
       alt: string;
       caption?: string;
       longDescription?: string;
       size?: 'wide' | 'compact';
-      width?: number;
-      height?: number;
     };
 
 export interface ThoughtCoverImage {
-  src: string;
+  src: ImageMetadata;
   alt: string;
   caption?: string;
   longDescription?: string;
-  width?: number;
-  height?: number;
 }
 
 export interface ThoughtEntry {
@@ -204,11 +209,9 @@ export const thoughts: ThoughtEntry[] = [
     summary: "It has been a while since I lived a short life in Mountain View, California. May 2026 had me always pinching myself every night, just because I still can't believe I travelled 20,000 miles to witness how are the future of agentic AI.",
     externalUrl: 'https://www.linkedin.com/pulse/memo-from-valley-when-young-local-ambition-met-core-all-wang-p6wzc/',
     coverImage: {
-      src: '/thoughts/what-mountain-view-taught-me/touchdown-golden-gate.webp',
+      src: touchdownGoldenGate,
       alt: 'Jasson Franklyn Wang smiling in a white t-shirt by a red railing with the Golden Gate Bridge and Marin Headlands under a clear blue sky behind him',
       caption: "Touchdown! We're at the legendary Golden Gate!",
-      width: 1280,
-      height: 720
     },
     contentBlocks: [
       {
@@ -221,12 +224,10 @@ export const thoughts: ThoughtEntry[] = [
       },
       {
         type: 'img',
-        src: '/thoughts/what-mountain-view-taught-me/7-ambassadors-delegates.webp',
+        src: sevenAmbassadorsDelegates,
         alt: 'Seven Indonesian Google Student Ambassadors wearing light blue and white varsity jackets cheering with raised hands in front of a red-and-white striped wall',
         caption: '7 Google Indonesian Ambassador Delegates',
         size: 'compact',
-        width: 1000,
-        height: 1000
       },
       {
         type: 'h2',
@@ -254,12 +255,10 @@ export const thoughts: ThoughtEntry[] = [
       },
       {
         type: 'img',
-        src: '/thoughts/what-mountain-view-taught-me/presenting-makansini.webp',
+        src: presentingMakansini,
         alt: 'Jasson Franklyn Wang wearing a patterned batik shirt and speaking into a handheld microphone during a Google I/O session while two hosts listen by a sunlit window',
         caption: 'presenting my MakanSini prototype (read: EatHere)',
         size: 'wide',
-        width: 1448,
-        height: 1000
       },
       {
         type: 'p',
@@ -279,12 +278,10 @@ export const thoughts: ThoughtEntry[] = [
       },
       {
         type: 'img',
-        src: '/thoughts/what-mountain-view-taught-me/winning-ten-dragons.webp',
+        src: winningTenDragons,
         alt: 'Selfie of four smiling Google Student Ambassadors in an event room after winning the Dragons\' Den pitch challenge, with a QR code projected behind them',
         caption: 'the winning Ten Dragons!',
         size: 'compact',
-        width: 1000,
-        height: 1000
       },
       {
         type: 'h2',
@@ -296,12 +293,10 @@ export const thoughts: ThoughtEntry[] = [
       },
       {
         type: 'img',
-        src: '/thoughts/what-mountain-view-taught-me/final-photo-together.webp',
+        src: finalPhotoTogether,
         alt: 'Large group of international Google Student Ambassadors posing beneath a red and purple balloon arch with a Google I/O backdrop, with Jasson seated in front beside an #IOStudents26 sign',
         caption: 'final photo together!',
         size: 'wide',
-        width: 1488,
-        height: 882
       },
       {
         type: 'p',
@@ -333,13 +328,11 @@ export const thoughts: ThoughtEntry[] = [
       },
       {
         type: 'img',
-        src: '/thoughts/what-mountain-view-taught-me/job-applications-3-months.webp',
+        src: jobApplications3Months,
         alt: 'Dark-mode Job Application Tracker spreadsheet showing 99 total applications, 2 in selection, 2 active interviews, and 1 offer over three months',
         longDescription: 'Job Application Tracker spreadsheet summary over 3 months: Total Applications: 99; In Selection: 2; Active Interviews: 2; Offers: 1. Below the summary row, individual company and role entries are redacted in blue while status labels such as Selection, Rejected, and Offer remain visible alongside September 2026 application dates.',
         caption: 'no words needed (this is in 3 months)',
         size: 'wide',
-        width: 1212,
-        height: 704
       },
       {
         type: 'p',
@@ -347,12 +340,10 @@ export const thoughts: ThoughtEntry[] = [
       },
       {
         type: 'img',
-        src: '/thoughts/what-mountain-view-taught-me/ship-has-set-for-land.webp',
+        src: shipHasSetForLand,
         alt: 'Group of new Privy interns smiling in a wood-paneled conference room holding red Privy welcome boxes, with remote colleagues joining on a large video call screen behind them',
         caption: 'the ship has set for land after 3 months',
         size: 'compact',
-        width: 1160,
-        height: 1000
       },
       {
         type: 'p',

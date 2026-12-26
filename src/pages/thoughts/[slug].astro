@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EssayFigure from '../../components/EssayFigure.astro';
 import { thoughts, validateThoughtAccessibility, type ThoughtEntry } from '../../data/thoughts';
@@ -32,6 +33,25 @@ const normalizedExternalUrl = thought.externalUrl?.trim().replace(/\/+$/, '');
 const showExternalLink = Boolean(
   normalizedExternalUrl && normalizedExternalUrl !== canonicalUrl
 );
+
+const ogCoverImage = thought.coverImage
+  ? await getImage({
+      src: thought.coverImage.src,
+      width: Math.min(1200, thought.coverImage.src.width),
+      format: 'webp',
+    })
+  : null;
+
+const socialImageUrl = ogCoverImage
+  ? `https://franklyn.page${ogCoverImage.src}`
+  : 'https://franklyn.page/og-image.png';
+const socialImageType = ogCoverImage ? 'image/webp' : 'image/png';
+const socialImageWidth = ogCoverImage?.attributes.width
+  ? String(ogCoverImage.attributes.width)
+  : '1200';
+const socialImageHeight = ogCoverImage?.attributes.height
+  ? String(ogCoverImage.attributes.height)
+  : '630';
 ---
 <BaseLayout title={`${thought.title} · jasson franklyn wang`}>
   <Fragment slot="head">
@@ -46,10 +66,10 @@ const showExternalLink = Boolean(
     <meta property="og:title" content={`${thought.title} · jasson franklyn wang`} />
     <meta property="og:description" content={thought.summary} />
     <meta property="og:url" content={`https://franklyn.page/thoughts/${thought.slug}`} />
-    <meta property="og:image" content={thought.coverImage?.src ? `https://franklyn.page${thought.coverImage.src}` : "https://franklyn.page/og-image.png"} />
-    <meta property="og:image:type" content={thought.coverImage?.src ? "image/webp" : "image/png"} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:type" content={socialImageType} />
+    <meta property="og:image:width" content={socialImageWidth} />
+    <meta property="og:image:height" content={socialImageHeight} />
     <meta property="og:locale" content="en_US" />
     <meta property="article:published_time" content={thought.publishDate ?? "2026-10-01"} />
     <meta property="article:modified_time" content={thought.publishDate ?? "2026-11-10"} />
@@ -61,7 +81,7 @@ const showExternalLink = Boolean(
     <meta name="twitter:creator" content="@franklynical" />
     <meta name="twitter:title" content={`${thought.title} · jasson franklyn wang`} />
     <meta name="twitter:description" content={thought.summary} />
-    <meta name="twitter:image" content={thought.coverImage?.src ? `https://franklyn.page${thought.coverImage.src}` : "https://franklyn.page/og-image.png"} />
+    <meta name="twitter:image" content={socialImageUrl} />
 
     <!-- Schema.org BlogPosting / Article JSON-LD for AEO & Semantic Search -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -70,7 +90,7 @@ const showExternalLink = Boolean(
       "@id": `https://franklyn.page/thoughts/${thought.slug}#article`,
       "headline": thought.title,
       "description": thought.summary,
-      "image": thought.coverImage?.src ? `https://franklyn.page${thought.coverImage.src}` : "https://franklyn.page/og-image.png",
+      "image": socialImageUrl,
       "datePublished": thought.publishDate ?? "2026-10-01",
       "dateModified": thought.publishDate ?? "2026-11-10",
       "author": {
@@ -153,8 +173,6 @@ const showExternalLink = Boolean(
       <EssayFigure
         src={thought.coverImage.src}
         alt={thought.coverImage.alt}
-        width={thought.coverImage.width}
-        height={thought.coverImage.height}
         caption={thought.coverImage.caption}
         longDescription={thought.coverImage.longDescription}
         variant="cover"
@@ -201,8 +219,6 @@ const showExternalLink = Boolean(
               <EssayFigure
                 src={block.src}
                 alt={block.alt}
-                width={block.width}
-                height={block.height}
                 caption={block.caption}
                 longDescription={block.longDescription}
                 variant={block.size === 'compact' ? 'compact' : 'wide'}

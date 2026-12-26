@@ -1,6 +1,7 @@
 ---
 import '../index.css';
 import FetchPatch from '../components/FetchPatch.astro';
+import FontHead from '../components/FontHead.astro';
 
 interface Props {
   title: string;
@@ -21,13 +22,7 @@ const currentYear = new Date().getFullYear();
     <link rel="apple-touch-icon" href="/favicon.svg?v=jf" />
     <meta name="color-scheme" content="light dark" />
     <slot name="head" />
-    <!-- Google Sans Flex & Oranienbaum (Exposed Frame v3 Typography) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
-    />
+    <FontHead />
   </head>
   <body class="antialiased ef-body-lg min-h-screen flex flex-col justify-between px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24">
     <main class="max-w-2xl md:max-w-3xl mx-auto w-full">
