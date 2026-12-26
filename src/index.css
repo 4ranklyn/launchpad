@@ -49,6 +49,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --error: #FFB4AB;
+    --on-error: #690005;
     --surface: #0D0D0F;
     --on-surface: #F4F4F5;
     --on-surface-variant: #A1A1AA;
@@ -100,6 +102,22 @@
   [tabindex]:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
+  }
+
+  /* Base Interactive Cursor Affordance (R-39) */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
   }
 }
 
@@ -292,6 +310,12 @@
   border-radius: 12px;
 }
 
+.ef-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .ef-btn-primary {
   background-color: var(--primary);
   color: var(--on-primary);
@@ -394,7 +418,30 @@
 /* Expandable Row & Expressive Spring Cue */
 .ef-row {
   border-bottom: 1px solid var(--outline);
-  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ef-row-trigger {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ef-row-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
@@ -420,7 +467,9 @@
     color var(--motion-snap);
 }
 
-.group:hover .ef-expand-cue {
+.group:hover .ef-expand-cue,
+.ef-row-trigger:hover .ef-expand-cue,
+.ef-row-toggle-btn:hover .ef-expand-cue {
   color: var(--on-surface);
   border-color: var(--outline-control);
 }
@@ -433,7 +482,7 @@
   border-radius: 8px;
 }
 
-/* Unboxed Expandable Drawer Transition */
+/* Unboxed Expandable Drawer Transition (Click / Tap / Keyboard Only) */
 .expandable-drawer {
   display: grid;
   grid-template-rows: 0fr;
@@ -443,18 +492,6 @@
     grid-template-rows var(--motion-spring),
     opacity var(--motion-snap),
     visibility 0s linear 360ms;
-}
-
-@media (any-hover: hover) {
-  .group:not([data-click-only]):hover .expandable-drawer {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    visibility: visible;
-    transition:
-      grid-template-rows var(--motion-spring),
-      opacity var(--motion-snap),
-      visibility 0s linear 0s;
-  }
 }
 
 .group.is-expanded .expandable-drawer {

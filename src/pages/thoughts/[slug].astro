@@ -51,8 +51,8 @@ const showExternalLink = Boolean(
     <meta property="og:title" content={`${thought.title} · jasson franklyn wang`} />
     <meta property="og:description" content={thought.summary} />
     <meta property="og:url" content={`https://franklyn.page/thoughts/${thought.slug}`} />
-    <meta property="og:image" content={thought.coverImage?.src ? `https://franklyn.page${thought.coverImage.src}` : "https://franklyn.page/og-image.svg"} />
-    <meta property="og:image:type" content={thought.coverImage?.src ? "image/webp" : "image/svg+xml"} />
+    <meta property="og:image" content={thought.coverImage?.src ? `https://franklyn.page${thought.coverImage.src}` : "https://franklyn.page/og-image.png"} />
+    <meta property="og:image:type" content={thought.coverImage?.src ? "image/webp" : "image/png"} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_US" />
@@ -66,7 +66,7 @@ const showExternalLink = Boolean(
     <meta name="twitter:creator" content="@franklynical" />
     <meta name="twitter:title" content={`${thought.title} · jasson franklyn wang`} />
     <meta name="twitter:description" content={thought.summary} />
-    <meta name="twitter:image" content={thought.coverImage?.src ? `https://franklyn.page${thought.coverImage.src}` : "https://franklyn.page/og-image.svg"} />
+    <meta name="twitter:image" content={thought.coverImage?.src ? `https://franklyn.page${thought.coverImage.src}` : "https://franklyn.page/og-image.png"} />
 
     <meta name="color-scheme" content="light dark" />
 
@@ -75,8 +75,16 @@ const showExternalLink = Boolean(
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@6..144,-10..0,25..151,100..1000&family=Oranienbaum&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
+      />
+    </noscript>
 
     <!-- Schema.org BlogPosting / Article JSON-LD for AEO & Semantic Search -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -85,7 +93,7 @@ const showExternalLink = Boolean(
       "@id": `https://franklyn.page/thoughts/${thought.slug}#article`,
       "headline": thought.title,
       "description": thought.summary,
-      "image": thought.coverImage?.src ? `https://franklyn.page${thought.coverImage.src}` : "https://franklyn.page/og-image.svg",
+      "image": thought.coverImage?.src ? `https://franklyn.page${thought.coverImage.src}` : "https://franklyn.page/og-image.png",
       "datePublished": thought.publishDate ?? "2026-10-01",
       "dateModified": thought.publishDate ?? "2026-11-10",
       "author": {
@@ -106,9 +114,9 @@ const showExternalLink = Boolean(
       "url": `https://franklyn.page/thoughts/${thought.slug}`
     })} />
   </head>
-  <body class="antialiased ef-body-lg">
-    <main class="min-h-screen px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24 flex flex-col justify-between">
-      <article class="max-w-2xl md:max-w-3xl mx-auto w-full space-y-10">
+  <body class="antialiased ef-body-lg min-h-screen flex flex-col justify-between px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24">
+    <main class="max-w-2xl md:max-w-3xl mx-auto w-full">
+      <article class="w-full space-y-10">
         
         <!-- Breadcrumb Navigation -->
         <nav aria-label="Breadcrumb" class="flex items-center gap-3 pb-4 border-b border-[var(--outline)]">
@@ -275,10 +283,10 @@ const showExternalLink = Boolean(
           </div>
         </nav>
       </article>
-
-      <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] text-[var(--on-surface-variant)] select-none">
-        <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
-      </footer>
     </main>
+
+    <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] text-[var(--on-surface-variant)] select-none">
+      <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
+    </footer>
   </body>
 </html>

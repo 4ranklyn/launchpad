@@ -22,12 +22,20 @@ const currentYear = new Date().getFullYear();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@6..144,-10..0,25..151,100..1000&family=Oranienbaum&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
+      />
+    </noscript>
   </head>
-  <body class="antialiased ef-body-lg">
-    <main class="min-h-screen px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24 flex flex-col justify-between">
-      <article class="max-w-2xl md:max-w-3xl mx-auto w-full space-y-10">
+  <body class="antialiased ef-body-lg min-h-screen flex flex-col justify-between px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24">
+    <main class="max-w-2xl md:max-w-3xl mx-auto w-full">
+      <article class="w-full space-y-10">
         <nav aria-label="Back to launchpad" class="pb-4 border-b border-[var(--outline)]">
           <a
             href="/"
@@ -52,20 +60,20 @@ const currentYear = new Date().getFullYear();
             href="/"
             class="ef-btn ef-btn-primary"
           >
-            Go to launchpad ↗
+            Go to launchpad
           </a>
           <a
             href="/thoughts"
             class="ef-btn ef-btn-secondary"
           >
-            Read thoughts ↗
+            Read thoughts
           </a>
         </div>
       </article>
-
-      <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] text-[var(--on-surface-variant)] select-none">
-        <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
-      </footer>
     </main>
+
+    <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] text-[var(--on-surface-variant)] select-none">
+      <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
+    </footer>
   </body>
 </html>

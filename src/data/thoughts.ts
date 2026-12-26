@@ -172,7 +172,7 @@ export const thoughts: ThoughtEntry[] = [
         height: 1000
       },
       {
-        type: 'h3',
+        type: 'h2',
         text: "Now the reason I'm writing this memo are these 2 lines:"
       },
       {

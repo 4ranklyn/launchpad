@@ -39,11 +39,11 @@ const currentYear = new Date().getFullYear();
     <meta property="profile:last_name" content="Wang" />
     <meta property="profile:username" content="franklynical" />
     <meta property="og:url" content="https://franklyn.page/" />
-    <meta property="og:image" content="https://franklyn.page/og-image.svg" />
-    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image" content="https://franklyn.page/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jasson Franklyn Wang — Personal Launchpad & Portfolio" />
+    <meta property="og:image:alt" content="Jasson Franklyn Wang: Personal Launchpad & Portfolio" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter / X Cards -->
@@ -55,8 +55,8 @@ const currentYear = new Date().getFullYear();
       name="twitter:description"
       content="Official personal launchpad and portfolio of Jasson Franklyn Wang (franklynical). Product Manager Intern at Privy and Indonesian delegate for Google I/O 2026."
     />
-    <meta name="twitter:image" content="https://franklyn.page/og-image.svg" />
-    <meta name="twitter:image:alt" content="Jasson Franklyn Wang — Personal Launchpad & Portfolio" />
+    <meta name="twitter:image" content="https://franklyn.page/og-image.png" />
+    <meta name="twitter:image:alt" content="Jasson Franklyn Wang: Personal Launchpad & Portfolio" />
 
     <!-- Agentic & LLM Resource Discovery -->
     <link rel="ard" href="/.well-known/ard.json" type="application/json" />
@@ -71,14 +71,17 @@ const currentYear = new Date().getFullYear();
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@6..144,-10..0,25..151,100..1000&family=Oranienbaum&display=swap"
-    />
-    <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@6..144,-10..0,25..151,100..1000&family=Oranienbaum&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap"
+      />
+    </noscript>
 
     <link rel="canonical" href="https://franklyn.page/" />
 
@@ -108,7 +111,7 @@ const currentYear = new Date().getFullYear();
           "familyName": "Wang",
           "alternateName": ["franklynical", "Franklyn Wang", "Jasson Wang", "Frank"],
           "url": "https://franklyn.page/",
-          "image": "https://franklyn.page/og-image.svg",
+          "image": "https://franklyn.page/og-image.png",
           "description": "Product Manager Intern at Privy, Computer Science graduate from Universitas Sebelas Maret (UNS), Indonesian delegate at Google I/O 2026 in Mountain View, and 2x Google Student Ambassador Content Grand Champion.",
           "jobTitle": "Product Manager Intern",
           "worksFor": {
@@ -277,16 +280,16 @@ const currentYear = new Date().getFullYear();
     }
     </script>
   </head>
-  <body class="antialiased ef-body-lg">
-    <main class="min-h-screen px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24 flex flex-col justify-between">
-      <div class="max-w-2xl md:max-w-3xl mx-auto w-full">
+  <body class="antialiased ef-body-lg min-h-screen flex flex-col justify-between px-6 sm:px-10 pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24">
+    <main class="max-w-2xl md:max-w-3xl mx-auto w-full">
+      <div class="w-full">
         <div class="pb-3 border-b border-[var(--outline)]">
           <p class="ef-editorial text-[24px] sm:text-[28px] leading-[32px] text-[var(--on-surface-variant)]">
             hello, i am
           </p>
         </div>
 
-        <article class="w-full pt-4 sm:pt-5 space-y-12">
+        <article class="w-full pt-4 sm:pt-5 space-y-8 sm:space-y-12">
 
           <!-- STOP 1: WORDMARK, HOOK & VISIBLE LINKS -->
           <header id="overview">
@@ -346,19 +349,25 @@ const currentYear = new Date().getFullYear();
 
 
           <!-- STOP 2: CREDENTIALS (EXPOSED HAIRLINE ROWS, 44PX TAP TARGETS) -->
-          <section id="credentials" aria-label="Credentials" class="pt-12 border-t border-[var(--outline)] space-y-4">
+          <section id="credentials" aria-label="Credentials" class="pt-8 sm:pt-12 border-t border-[var(--outline)] space-y-4">
             <h2 class="ef-headline-lg">
               What I Do (and Did)
             </h2>
 
             <div class="border-t border-[var(--outline)]">
               <!-- Privy -->
-              <div class="group ef-row py-3" data-expandable tabindex="0" aria-expanded="false">
-                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+              <div class="group ef-row py-3" data-expand-row>
+                <button
+                  type="button"
+                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+                  data-expand-trigger
+                  aria-expanded="false"
+                  aria-controls="drawer-privy"
+                >
                   <span class="ef-title-lg shrink-0">
                     Privy
                   </span>
-                  <div class="flex items-center gap-2.5 sm:justify-end">
+                  <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end">
                     <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
                       Product Manager Intern
                     </span>
@@ -367,9 +376,9 @@ const currentYear = new Date().getFullYear();
                       Sep 26 – Now
                     </span>
                     <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
-                  </div>
-                </div>
-                <div class="expandable-drawer">
+                  </span>
+                </button>
+                <div id="drawer-privy" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
                       Orchestrating personal Product OS to stress test feature hypotheses and author production-grade PRDs.<br />
@@ -381,12 +390,18 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- Google -->
-              <div class="group ef-row py-3" data-expandable tabindex="0" aria-expanded="false">
-                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+              <div class="group ef-row py-3" data-expand-row>
+                <button
+                  type="button"
+                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+                  data-expand-trigger
+                  aria-expanded="false"
+                  aria-controls="drawer-google"
+                >
                   <span class="ef-title-lg shrink-0">
                     Google
                   </span>
-                  <div class="flex items-center gap-2.5 sm:justify-end">
+                  <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end">
                     <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
                       Student Ambassador &amp; I/O Delegate
                     </span>
@@ -395,9 +410,9 @@ const currentYear = new Date().getFullYear();
                       Sep 25 – Jun 26
                     </span>
                     <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
-                  </div>
-                </div>
-                <div class="expandable-drawer">
+                  </span>
+                </button>
+                <div id="drawer-google" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
                       Selected as 1 of 7 national delegates from 800+ candidates (0.875% acceptance rate) to represent Indonesia at Google I/O 2026 in Mountain View, pitching the winning GTM campaign in the global Dragons&apos; Den challenge for Gemini back-to-school activation.<br />
@@ -408,12 +423,18 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- UNS Hospital -->
-              <div class="group ef-row py-3" data-expandable tabindex="0" aria-expanded="false">
-                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+              <div class="group ef-row py-3" data-expand-row>
+                <button
+                  type="button"
+                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+                  data-expand-trigger
+                  aria-expanded="false"
+                  aria-controls="drawer-uns-hospital"
+                >
                   <span class="ef-title-lg shrink-0">
                     UNS Hospital
                   </span>
-                  <div class="flex items-center gap-2.5 sm:justify-end">
+                  <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end">
                     <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
                       Project Management Intern
                     </span>
@@ -422,9 +443,9 @@ const currentYear = new Date().getFullYear();
                       Apr 25 – Dec 25
                     </span>
                     <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
-                  </div>
-                </div>
-                <div class="expandable-drawer">
+                  </span>
+                </button>
+                <div id="drawer-uns-hospital" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
                       Co-initiated and scoped an open-source internal hospital helpdesk (Laravel 10, Filament v2, zero licensing cost) across 8 operational units (IT, Pharmacy, K3, IPSRS, CSSD, etc.) and 112 incident categories, aligning a 5-person team on weekly progress reviews and 12 post-scoping adjustments.<br />
@@ -436,12 +457,18 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- Bangkit Academy -->
-              <div class="group ef-row py-3" data-expandable tabindex="0" aria-expanded="false">
-                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+              <div class="group ef-row py-3" data-expand-row>
+                <button
+                  type="button"
+                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+                  data-expand-trigger
+                  aria-expanded="false"
+                  aria-controls="drawer-bangkit"
+                >
                   <span class="ef-title-lg shrink-0">
                     Bangkit Academy
                   </span>
-                  <div class="flex items-center gap-2.5 sm:justify-end">
+                  <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end">
                     <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
                       Capstone PM Lead &amp; ML Apprentice
                     </span>
@@ -450,9 +477,9 @@ const currentYear = new Date().getFullYear();
                       Sep 24 – Dec 24
                     </span>
                     <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
-                  </div>
-                </div>
-                <div class="expandable-drawer">
+                  </span>
+                </button>
+                <div id="drawer-bangkit" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
                       Directed a 6-engineer cross-functional squad across ML, Cloud, and Mobile tracks to ship CeKulit&apos;s skin diagnostic MVP 100% on schedule within an 8-week gate.<br />
@@ -467,14 +494,14 @@ const currentYear = new Date().getFullYear();
 
 
           <!-- STOP 3: BUILDS (EXPOSED HAIRLINE ROWS, ANTI-CARD) -->
-          <section id="builds" aria-label="Builds" class="pt-12 border-t border-[var(--outline)] space-y-4">
+          <section id="builds" aria-label="Builds" class="pt-8 sm:pt-12 border-t border-[var(--outline)] space-y-4">
             <h2 class="ef-headline-lg">
               What I Have Built
             </h2>
 
             <div class="border-t border-[var(--outline)]">
               <!-- WriteFrankly -->
-              <div class="group ef-row py-4" data-expandable tabindex="0" aria-expanded="false">
+              <div class="group ef-row py-4" data-expand-row>
                 <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                   <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
                     <h3 class="ef-title-lg sm:shrink-0">
@@ -488,24 +515,32 @@ const currentYear = new Date().getFullYear();
                         <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
                       </a>
                     </h3>
-                    <div class="flex items-center gap-2 shrink-0 sm:hidden">
-                      <span class="ef-label-md text-[var(--on-surface-variant)]">Aug 2026</span>
-                      <span class="ef-expand-cue" aria-hidden="true">+</span>
-                    </div>
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 sm:hidden">Aug 2026</span>
                   </div>
-                  <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Aug 2026</span>
-                    <span class="ef-meta-chip">Gemini API</span>
-                    <span class="ef-meta-chip">Cloud Run</span>
-                    <span class="ef-meta-chip">Next.js</span>
-                    <span class="ef-meta-chip">Web Crypto</span>
-                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0 ml-1" aria-hidden="true">+</span>
+                  <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Aug 2026</span>
+                      <span class="ef-meta-chip">Gemini API</span>
+                      <span class="ef-meta-chip">Cloud Run</span>
+                      <span class="ef-meta-chip">Next.js</span>
+                      <span class="ef-meta-chip">Web Crypto</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="ef-row-toggle-btn shrink-0 -mr-2"
+                      data-expand-trigger
+                      aria-expanded="false"
+                      aria-controls="drawer-writefrankly"
+                      aria-label="Toggle details for WriteFrankly"
+                    >
+                      <span class="ef-expand-cue" aria-hidden="true">+</span>
+                    </button>
                   </div>
                 </div>
                 <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
-                  Zero-knowledge journaling companion — in-RAM PII masking + Web Crypto AES-GCM 256-bit at rest.
+                  Zero-knowledge journaling companion: in-RAM PII masking + Web Crypto AES-GCM 256-bit at rest.
                 </p>
-                <div class="expandable-drawer">
+                <div id="drawer-writefrankly" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
                       Private journaling companion for unvarnished reflection without performance or fear of consequence.<br />
@@ -516,7 +551,7 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- MakanSini 2.0 -->
-              <div class="group ef-row py-4" data-expandable tabindex="0" aria-expanded="false">
+              <div class="group ef-row py-4" data-expand-row>
                 <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                   <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
                     <h3 class="ef-title-lg sm:shrink-0">
@@ -530,24 +565,32 @@ const currentYear = new Date().getFullYear();
                         <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
                       </a>
                     </h3>
-                    <div class="flex items-center gap-2 shrink-0 sm:hidden">
-                      <span class="ef-label-md text-[var(--on-surface-variant)]">May 2026</span>
-                      <span class="ef-expand-cue" aria-hidden="true">+</span>
-                    </div>
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 sm:hidden">May 2026</span>
                   </div>
-                  <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">May 2026</span>
-                    <span class="ef-meta-chip">Gemini API</span>
-                    <span class="ef-meta-chip">Go</span>
-                    <span class="ef-meta-chip">React</span>
-                    <span class="ef-meta-chip">Cloud Run</span>
-                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0 ml-1" aria-hidden="true">+</span>
+                  <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">May 2026</span>
+                      <span class="ef-meta-chip">Gemini API</span>
+                      <span class="ef-meta-chip">Go</span>
+                      <span class="ef-meta-chip">React</span>
+                      <span class="ef-meta-chip">Cloud Run</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="ef-row-toggle-btn shrink-0 -mr-2"
+                      data-expand-trigger
+                      aria-expanded="false"
+                      aria-controls="drawer-makansini"
+                      aria-label="Toggle details for MakanSini 2.0"
+                    >
+                      <span class="ef-expand-cue" aria-hidden="true">+</span>
+                    </button>
                   </div>
                 </div>
                 <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
                   7-day culinary intelligence MVP · sub-400ms p95 · presented live at Google I/O 2026 (Mountain View).
                 </p>
-                <div class="expandable-drawer">
+                <div id="drawer-makansini" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
                       Mapped user story journeys to ship a cross-platform culinary intelligence MVP in 7 days.<br />
@@ -558,7 +601,7 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- VeraGate -->
-              <div class="group ef-row py-4" data-expandable tabindex="0" aria-expanded="false">
+              <div class="group ef-row py-4" data-expand-row>
                 <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                   <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
                     <h3 class="ef-title-lg sm:shrink-0">
@@ -572,24 +615,32 @@ const currentYear = new Date().getFullYear();
                         <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
                       </a>
                     </h3>
-                    <div class="flex items-center gap-2 shrink-0 sm:hidden">
-                      <span class="ef-label-md text-[var(--on-surface-variant)]">Feb 2026</span>
-                      <span class="ef-expand-cue" aria-hidden="true">+</span>
-                    </div>
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 sm:hidden">Feb 2026</span>
                   </div>
-                  <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Feb 2026</span>
-                    <span class="ef-meta-chip">Gemini 3</span>
-                    <span class="ef-meta-chip">Multi-Agent</span>
-                    <span class="ef-meta-chip">Next.js</span>
-                    <span class="ef-meta-chip">SSE</span>
-                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0 ml-1" aria-hidden="true">+</span>
+                  <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Feb 2026</span>
+                      <span class="ef-meta-chip">Gemini 3</span>
+                      <span class="ef-meta-chip">Multi-Agent</span>
+                      <span class="ef-meta-chip">Next.js</span>
+                      <span class="ef-meta-chip">SSE</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="ef-row-toggle-btn shrink-0 -mr-2"
+                      data-expand-trigger
+                      aria-expanded="false"
+                      aria-controls="drawer-veragate"
+                      aria-label="Toggle details for VeraGate"
+                    >
+                      <span class="ef-expand-cue" aria-hidden="true">+</span>
+                    </button>
                   </div>
                 </div>
                 <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
                   Dual-agent (Watcher + Auditor) forensic engine catching video-vs-PDF contradictions via live SSE.
                 </p>
-                <div class="expandable-drawer">
+                <div id="drawer-veragate" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
                       Architected an autonomous multimodal forensic audit engine leveraging Gemini 3 (Watcher &amp; Auditor dual-agent architecture) to detect spatial, temporal, and specification contradictions between video evidence and technical PDF documentation.<br />
@@ -600,7 +651,7 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- CeKulit -->
-              <div class="group ef-row py-4" data-expandable tabindex="0" aria-expanded="false">
+              <div class="group ef-row py-4" data-expand-row>
                 <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                   <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
                     <h3 class="ef-title-lg sm:shrink-0">
@@ -614,24 +665,32 @@ const currentYear = new Date().getFullYear();
                         <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">↗</span>
                       </a>
                     </h3>
-                    <div class="flex items-center gap-2 shrink-0 sm:hidden">
-                      <span class="ef-label-md text-[var(--on-surface-variant)]">Sep 24 – Dec 24</span>
-                      <span class="ef-expand-cue" aria-hidden="true">+</span>
-                    </div>
+                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 sm:hidden">Sep 24 – Dec 24</span>
                   </div>
-                  <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
-                    <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Sep 24 – Dec 24</span>
-                    <span class="ef-meta-chip">TensorFlow</span>
-                    <span class="ef-meta-chip">Flask API</span>
-                    <span class="ef-meta-chip">Google Cloud</span>
-                    <span class="ef-meta-chip">Python</span>
-                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0 ml-1" aria-hidden="true">+</span>
+                  <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 hidden sm:inline mr-1">Sep 24 – Dec 24</span>
+                      <span class="ef-meta-chip">TensorFlow</span>
+                      <span class="ef-meta-chip">Flask API</span>
+                      <span class="ef-meta-chip">Google Cloud</span>
+                      <span class="ef-meta-chip">Python</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="ef-row-toggle-btn shrink-0 -mr-2"
+                      data-expand-trigger
+                      aria-expanded="false"
+                      aria-controls="drawer-cekulit"
+                      aria-label="Toggle details for CeKulit"
+                    >
+                      <span class="ef-expand-cue" aria-hidden="true">+</span>
+                    </button>
                   </div>
                 </div>
                 <p class="ef-body-md text-[var(--on-surface-variant)] mt-1">
                   6-engineer AI skin diagnostic MVP · 84%+ CNN accuracy · sub-$1/day COGS · 92.5/100 jury score.
                 </p>
-                <div class="expandable-drawer">
+                <div id="drawer-cekulit" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-3">
                       Directed a 6-engineer cross-functional squad across ML, Cloud, and Mobile tracks to deliver an AI skin diagnostic MVP on schedule.<br />
@@ -645,7 +704,7 @@ const currentYear = new Date().getFullYear();
 
 
           <!-- STOP 4: THOUGHT STATION (EDITORIAL ACCENT + HAIRLINE ROWS) -->
-          <section id="thought-station" aria-label="Thought Station" class="pt-12 border-t border-[var(--outline)] space-y-4">
+          <section id="thought-station" aria-label="Thought Station" class="pt-8 sm:pt-12 border-t border-[var(--outline)] space-y-4">
             <div class="space-y-1">
               <h2 class="ef-headline-lg">
                 My Thoughts
@@ -711,19 +770,25 @@ const currentYear = new Date().getFullYear();
 
 
           <!-- STOP 5: WHAT I STUDIED (DEGREE + IEEE THESIS) -->
-          <section id="education" aria-label="Education" class="pt-12 border-t border-[var(--outline)] space-y-4">
+          <section id="education" aria-label="Education" class="pt-8 sm:pt-12 border-t border-[var(--outline)] space-y-4">
             <h2 class="ef-headline-lg">
               What I Studied
             </h2>
 
             <div class="border-t border-[var(--outline)]">
               <!-- Universitas Sebelas Maret -->
-              <div class="group ef-row py-3" data-expandable tabindex="0" aria-expanded="false">
-                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+              <div class="group ef-row py-3" data-expand-row>
+                <button
+                  type="button"
+                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+                  data-expand-trigger
+                  aria-expanded="false"
+                  aria-controls="drawer-uns"
+                >
                   <span class="ef-title-lg shrink-0">
                     Universitas Sebelas Maret
                   </span>
-                  <div class="flex items-center gap-2.5 sm:justify-end">
+                  <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end">
                     <span class="ef-body-md text-[var(--on-surface-variant)] group-hover:text-[var(--on-surface)] group-[.is-expanded]:text-[var(--on-surface)] transition-colors">
                       B.Cs. (S.Kom.), Computer Science
                     </span>
@@ -732,9 +797,9 @@ const currentYear = new Date().getFullYear();
                       Aug 22 – Apr 26
                     </span>
                     <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
-                  </div>
-                </div>
-                <div class="expandable-drawer">
+                  </span>
+                </button>
+                <div id="drawer-uns" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline-control)] mt-2 mb-1">
                       Graduated with a 3.67 GPA in Computer Science (Informatics Major, Humanized System Minor).<br />
@@ -746,7 +811,7 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- Undergraduate Thesis Spotlight (Child) -->
-              <div class="group ef-row py-4 pl-4 border-l border-[var(--outline-control)]" data-expandable tabindex="0" aria-expanded="false">
+              <div class="group ef-row py-4 pl-4 border-l border-[var(--outline-control)]" data-expand-row>
                 <div class="space-y-2">
                   <div class="min-h-[44px] flex items-center justify-between gap-3">
                     <h3 class="ef-title-md min-w-0">
@@ -760,9 +825,18 @@ const currentYear = new Date().getFullYear();
                         <span class="text-sm text-[var(--accent)] select-none shrink-0" aria-hidden="true">↗</span>
                       </a>
                     </h3>
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-1 shrink-0">
                       <span class="ef-label-md text-[var(--on-surface-variant)]">IEEE · 2026</span>
-                      <span class="ef-expand-cue" aria-hidden="true">+</span>
+                      <button
+                        type="button"
+                        class="ef-row-toggle-btn shrink-0 -mr-2"
+                        data-expand-trigger
+                        aria-expanded="false"
+                        aria-controls="drawer-thesis"
+                        aria-label="Toggle details for Undergraduate Thesis"
+                      >
+                        <span class="ef-expand-cue" aria-hidden="true">+</span>
+                      </button>
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5">
@@ -771,11 +845,11 @@ const currentYear = new Date().getFullYear();
                     <span class="ef-meta-chip">Vision-Language</span>
                   </div>
                 </div>
-                <div class="expandable-drawer">
+                <div id="drawer-thesis" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <p class="ef-body-md text-[var(--on-surface-variant)] pl-4 border-l border-[var(--outline)] mt-3">
-                      Lead author (supporting author: Dewi Wardani) — Swin Transformer and IndoBARTv2 for Indonesian Language Image Captioning (IEEE, 2026).<br />
-                      Addresses the low-resource Indonesian multimodal gap—where English-centric captioning models degrade on localized context—by building an end-to-end Indonesian image-to-text pipeline for accessibility, assistive discovery, and localized visual search.<br />
+                      Lead author (supporting author: Dewi Wardani): Swin Transformer and IndoBARTv2 for Indonesian Language Image Captioning (IEEE, 2026).<br />
+                      Addresses the low-resource Indonesian multimodal gap (where English-centric captioning models degrade on localized context) by building an end-to-end Indonesian image-to-text pipeline for accessibility, assistive discovery, and localized visual search.<br />
                       Couples a hierarchical Swin Transformer visual encoder (shifted-window self-attention for multi-scale spatial feature extraction) with an IndoBARTv2 sequence-to-sequence language decoder for fluent, semantically grounded Indonesian generation.
                     </p>
                   </div>
@@ -786,22 +860,22 @@ const currentYear = new Date().getFullYear();
 
 
           <!-- STOP 6: ENGINEERING FOCUS & COLLAPSIBLE ATS LEDGER -->
-          <section id="arsenal" aria-label="Focus and Full Ledger" class="pt-12 border-t border-[var(--outline)] space-y-6">
+          <section id="arsenal" aria-label="Focus and Full Ledger" class="pt-8 sm:pt-12 border-t border-[var(--outline)] space-y-6">
             <h2 class="ef-headline-lg">
               How I Work &amp; Full Ledger
             </h2>
 
-            <!-- Engineering Focus (Concise, High-Signal — Always Visible) -->
+            <!-- Engineering Focus (Concise, High-Signal, Always Visible) -->
             <div class="pl-4 border-l border-[var(--outline-control)]">
               <ul class="space-y-3 ef-body-md text-[var(--on-surface-variant)]">
                 <li>
-                  <span class="ef-title-md">Agentic &amp; Multimodal AI</span> — End-to-end pipelines integrating OCR, speech transcription, image captioning, and semantic search.
+                  <span class="ef-title-md">Agentic &amp; Multimodal AI:</span> End-to-end pipelines integrating OCR, speech transcription, image captioning, and semantic search.
                 </li>
                 <li>
-                  <span class="ef-title-md">Product Engineering</span> — Spec-driven development, privacy-first architecture, and high-craft UI/UX through agent skills.
+                  <span class="ef-title-md">Product Engineering:</span> Spec-driven development, privacy-first architecture, and high-craft UI/UX through agent skills.
                 </li>
                 <li>
-                  <span class="ef-title-md">Minimalism-Focus Tooling</span> — Deterministic, bloat-free workflows, harness engineering, and evaluation suites.
+                  <span class="ef-title-md">Minimalism-Focused Tooling:</span> Deterministic, bloat-free workflows, harness engineering, and evaluation suites.
                 </li>
               </ul>
             </div>
@@ -809,20 +883,23 @@ const currentYear = new Date().getFullYear();
             <!-- Quiet Collapsible Drawers (Click-Only so Scrolling Never Triggers Walls of Text) -->
             <div class="border-t border-[var(--outline)]">
               <!-- Awards & Certifications -->
-              <div id="achievements" class="group ef-row py-3" data-expandable data-click-only tabindex="0" aria-expanded="false">
-                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="ef-title-lg">
-                      Awards &amp; Certifications
-                    </span>
-                    <span class="ef-expand-cue sm:hidden shrink-0" aria-hidden="true">+</span>
-                  </div>
-                  <div class="flex items-center gap-2.5 sm:shrink-0">
+              <div id="achievements" class="group ef-row py-3" data-expand-row>
+                <button
+                  type="button"
+                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+                  data-expand-trigger
+                  aria-expanded="false"
+                  aria-controls="drawer-achievements"
+                >
+                  <span class="ef-title-lg">
+                    Awards &amp; Certifications
+                  </span>
+                  <span class="flex items-center justify-between sm:justify-end gap-2.5 sm:shrink-0">
                     <span class="ef-label-md text-[var(--on-surface-variant)]">6 awards · 9 certs · 22+ badges</span>
-                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0" aria-hidden="true">+</span>
-                  </div>
-                </div>
-                <div class="expandable-drawer">
+                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
+                  </span>
+                </button>
+                <div id="drawer-achievements" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <div class="pt-3 space-y-4 pl-4 border-l border-[var(--outline-control)] mt-1">
                       <div>
@@ -856,30 +933,33 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <!-- Core Stack & Architecture -->
-              <div class="group ef-row py-3" data-expandable data-click-only tabindex="0" aria-expanded="false">
-                <div class="min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="ef-title-lg">
-                      Core Stack &amp; Tooling
-                    </span>
-                    <span class="ef-expand-cue sm:hidden shrink-0" aria-hidden="true">+</span>
-                  </div>
-                  <div class="flex items-center gap-2.5 sm:shrink-0">
+              <div class="group ef-row py-3" data-expand-row>
+                <button
+                  type="button"
+                  class="ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+                  data-expand-trigger
+                  aria-expanded="false"
+                  aria-controls="drawer-stack"
+                >
+                  <span class="ef-title-lg">
+                    Core Stack &amp; Tooling
+                  </span>
+                  <span class="flex items-center justify-between sm:justify-end gap-2.5 sm:shrink-0">
                     <span class="ef-label-md text-[var(--on-surface-variant)]">PM · AI · Web · Backend · Cloud</span>
-                    <span class="ef-expand-cue hidden sm:inline-flex shrink-0" aria-hidden="true">+</span>
-                  </div>
-                </div>
-                <div class="expandable-drawer">
+                    <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
+                  </span>
+                </button>
+                <div id="drawer-stack" class="expandable-drawer">
                   <div class="expandable-drawer-inner">
                     <div class="pt-3 pl-4 border-l border-[var(--outline-control)] mt-1">
                       <ul class="space-y-3 ef-body-md text-[var(--on-surface-variant)]">
                         <li>
                           <span class="block ef-title-md">Product Management &amp; Discovery</span>
-                          <span class="block mt-0.5">Product Discovery, PRD Authoring, User Story Mapping, Agile/Scrum, MoSCoW Prioritization, Backlog Grooming, GTM Strategy, UX Journey Auditing, Stakeholder Management, Jira, Trello</span>
+                          <span class="block mt-0.5">Product Discovery, PRD Authoring, Spec-Driven Development, User Story Mapping, Agile/Scrum, ICE, RICE &amp; MoSCoW Prioritization, Hypothesis Testing &amp; Experimentation, Retention &amp; Funnel Analysis, SQL / Product Analytics, Backlog Grooming, GTM Strategy, UX Journey Auditing, Stakeholder Management, Figma, Notion, Linear, Jira, Trello</span>
                         </li>
                         <li>
                           <span class="block ef-title-md">AI &amp; Agentic Systems</span>
-                          <span class="block mt-0.5">Python, Google Gemini / GenAI SDK, Google ADK, OpenAI SDK, LangChain, RAG, ChromaDB, Hugging Face, TensorFlow, PyTorch, Multi-Agent Systems, Agentic Driven Development, Harness Engineering, Context Management (MCP), Evals</span>
+                          <span class="block mt-0.5">Python, Google Gemini / GenAI SDK, Google ADK, OpenAI SDK, LangChain, RAG, ChromaDB, Hugging Face, TensorFlow, PyTorch, Multi-Agent Systems, Tool Calling &amp; Structured Outputs, Prompt Guardrails &amp; PII Masking, Agentic Driven Development, Harness Engineering, Context Management (MCP), Evals</span>
                         </li>
                         <li>
                           <span class="block ef-title-md">Frontend &amp; Product</span>
@@ -887,7 +967,7 @@ const currentYear = new Date().getFullYear();
                         </li>
                         <li>
                           <span class="block ef-title-md">Backend &amp; Services</span>
-                          <span class="block mt-0.5">Go (Clean Architecture, GORM), PHP (Laravel), Node.js, Firebase / Firestore, SQL, RESTful APIs, JSON Schema Design</span>
+                          <span class="block mt-0.5">Go (Clean Architecture, GORM), PHP (Laravel), Node.js, Firebase / Firestore, SQL, RESTful APIs, Webhooks, Server-Sent Events (SSE), JSON Schema Design</span>
                         </li>
                         <li>
                           <span class="block ef-title-md">Mobile</span>
@@ -907,18 +987,17 @@ const currentYear = new Date().getFullYear();
 
 
           <!-- CONTACT & SIGN-OFF -->
-          <section id="contact" aria-label="Contact" class="pt-12 border-t border-[var(--outline)] space-y-5">
+          <section id="contact" aria-label="Contact" class="pt-8 sm:pt-12 border-t border-[var(--outline)] space-y-5">
             <p class="ef-body-lg text-[var(--on-surface)]">
               anything to talk?
               <br />
               send to{' '}
               <a
                 href="mailto:jassonfranklyn@gmail.com"
-                class="ef-link ef-label-lg"
+                class="ef-link ef-label-lg inline-flex items-center min-h-[44px]"
               >
                 jassonfranklyn@gmail.com
               </a>
-              .
             </p>
 
             <p class="ef-editorial text-[24px] sm:text-[28px] leading-[32px] text-[var(--on-surface)] pt-2">
@@ -927,37 +1006,21 @@ const currentYear = new Date().getFullYear();
           </section>
         </article>
       </div>
-
-      <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] select-none text-[var(--on-surface-variant)]">
-        <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
-      </footer>
     </main>
 
-    <!-- Client Script: Cross-Device Predictable Drawer Expansion -->
+    <footer class="max-w-2xl md:max-w-3xl mx-auto w-full mt-16 pt-6 border-t border-[var(--outline)] select-none text-[var(--on-surface-variant)]">
+      <p class="ef-label-md">the frank&apos;s launchpad · {currentYear}</p>
+    </footer>
+
+    <!-- Client Script: Native Button Drawer Expansion -->
     <script>
-      // Universal Click / Tap / Keyboard Expansion without redirect collision
-      const expandableItems = document.querySelectorAll<HTMLElement>('[data-expandable]');
-      const toggleItem = (item: HTMLElement) => {
-        const expanded = item.classList.toggle('is-expanded');
-        item.setAttribute('aria-expanded', String(expanded));
-      };
-
-      expandableItems.forEach((item) => {
-        item.addEventListener('click', (e) => {
-          const target = e.target as HTMLElement | null;
-          if (target && target.closest('a, button')) {
-            return;
-          }
-          toggleItem(item);
-        });
-
-        item.addEventListener('keydown', (e) => {
-          const target = e.target as HTMLElement | null;
-          if (target && target.closest('a, button')) return;
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleItem(item);
-          }
+      const triggers = document.querySelectorAll<HTMLButtonElement>('[data-expand-trigger]');
+      triggers.forEach((button) => {
+        button.addEventListener('click', () => {
+          const row = button.closest<HTMLElement>('[data-expand-row]');
+          if (!row) return;
+          const expanded = row.classList.toggle('is-expanded');
+          button.setAttribute('aria-expanded', String(expanded));
         });
       });
     </script>
