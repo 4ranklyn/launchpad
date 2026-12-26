@@ -2,8 +2,9 @@
 const GOOGLE_FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&family=Oranienbaum&display=swap';
 ---
-<!-- Google Sans Flex & Oranienbaum (Exposed Frame v3 Typography) -->
+<!-- Google Sans Flex & Oranienbaum (Exposed Frame v3 Typography, CSP-safe non-blocking load) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href={GOOGLE_FONTS_URL} />
-<link rel="stylesheet" href={GOOGLE_FONTS_URL} />
+<link rel="stylesheet" href={GOOGLE_FONTS_URL} media="print" data-async-fonts />
+<noscript><link rel="stylesheet" href={GOOGLE_FONTS_URL} /></noscript>
+<script is:inline defer src="/scripts/font-loader.js"></script>

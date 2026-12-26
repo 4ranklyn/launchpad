@@ -25,8 +25,8 @@ const {
   titleClass = 'ef-title-lg sm:shrink-0',
   toggleLabel,
   mobileDate,
-  metaClass = 'flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end',
-  headerRowClass = 'min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4',
+  metaClass = 'flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2.5 sm:justify-end',
+  headerRowClass = 'min-h-[44px] flex items-center justify-between gap-3',
 } = Astro.props;
 
 const isLinkRow = Boolean(href);
@@ -36,23 +36,22 @@ const isLinkRow = Boolean(href);
   {isLinkRow ? (
     <>
       <div class={headerRowClass}>
-        <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+        <div class="min-w-0 flex-1">
           <h3 class={titleClass}>
             <a
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
+              class="ef-title-link inline-block min-h-[44px] py-2.5"
             >
-              <span>{title}</span>
-              <span class="text-sm text-[var(--accent)] select-none shrink-0" aria-hidden="true">↗</span>
+              <span>{title}</span><span class="text-sm text-[var(--accent)] select-none ml-1.5 whitespace-nowrap" aria-hidden="true">↗</span>
             </a>
           </h3>
           {mobileDate && (
-            <span class="ef-label-md text-[var(--on-surface-variant)] shrink-0 sm:hidden">{mobileDate}</span>
+            <span class="ef-label-md text-[var(--on-surface-variant)] block sm:hidden">{mobileDate}</span>
           )}
         </div>
-        <div class={metaClass}>
+        <div class={`flex items-center gap-1 shrink-0 ${metaClass}`}>
           <slot name="meta" />
           <button
             type="button"
@@ -72,18 +71,20 @@ const isLinkRow = Boolean(href);
     <h3 class="w-full">
       <button
         type="button"
-        class="expand-trigger ef-row-trigger min-h-[44px] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+        class="expand-trigger ef-row-trigger min-h-[44px] flex items-center justify-between gap-3"
         data-expand-trigger
         aria-expanded="false"
         aria-controls={drawerId}
       >
-        <span class={titleClass}>
-          {title}
+        <span class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-4">
+          <span class={titleClass}>
+            {title}
+          </span>
+          <span class={metaClass}>
+            <slot name="meta" />
+          </span>
         </span>
-        <span class={metaClass}>
-          <slot name="meta" />
-          <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
-        </span>
+        <span class="ef-expand-cue shrink-0" aria-hidden="true">+</span>
       </button>
     </h3>
   )}

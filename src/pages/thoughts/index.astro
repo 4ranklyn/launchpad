@@ -97,10 +97,9 @@ export const prerender = true;
               <h2 class="ef-title-lg min-w-0">
                 <a
                   href={`/thoughts/${thought.slug}`}
-                  class="ef-title-link inline-flex items-center gap-1.5 min-h-[44px]"
+                  class="ef-title-link inline-block min-h-[44px] py-2.5"
                 >
-                  <span>{thought.title}</span>
-                  <span class="text-sm text-[var(--accent)] select-none" aria-hidden="true">→</span>
+                  <span>{thought.title}</span><span class="text-sm text-[var(--accent)] select-none ml-1.5 whitespace-nowrap" aria-hidden="true">→</span>
                 </a>
               </h2>
               <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
